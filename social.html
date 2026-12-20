@@ -1,0 +1,2576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F5F7FC">
+<title>社会心理学</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+:root{--q:#3D3350;--a:#2F6B4F;--tip:#8A7A66;--tipbg:#FDF8EC;--tipbar:#EFD9A8;
+--acc:#6F5B93;--accD:#574573;--sunD:#C9861A;--rose:#D2534E;--roseD:#A83C39;--em:#0E9464;
+--line:#E4DCEC;--line2:#D3C8E0;--tx:#2C2537;--dim:#6B6178;--dim2:#9A91A6}
+body{background:linear-gradient(180deg,#F8F5FB 0%,#EFE9F5 58%,#E4DCEF 100%);background-attachment:fixed;
+color:var(--tx);font:16px/1.5 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+-webkit-user-select:none;user-select:none;overscroll-behavior:none;display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:calc(9px + env(safe-area-inset-top)) 12px 7px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand h1{margin:0;font-size:15.5px;font-weight:800;white-space:nowrap}
+.brand em{font-style:normal;font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.counts{display:flex;gap:4px}
+.cbox{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:4px 6px;text-align:center;min-width:40px;box-shadow:0 2px 5px rgba(74,60,96,.08)}
+.cbox span{display:block;font-size:9px;color:var(--dim)}
+.cbox b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.cbox.new b{color:var(--acc)}.cbox.hot b{color:var(--rose)}.cbox.mk b{color:var(--em)}
+.gear{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--dim);font-size:16px;display:flex;align-items:center;justify-content:center}
+.gear:active{background:#F2ECF7}
+.screen{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.screen[hidden]{display:none!important}
+#scrReview,#scrCards,#scrIndex{padding:0 12px}
+.progline{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:2px 2px 8px;font-size:11.5px;color:var(--dim)}
+.progbar{flex:1 1 auto;height:6px;border-radius:4px;background:#DED4E9;overflow:hidden}
+.progbar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6F5B93,#9A84BE)}
+.cardwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:2px 0 8px}
+.qcard{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:19px 17px;box-shadow:0 6px 20px rgba(74,60,96,.10);display:flex;flex-direction:column;gap:13px;margin-bottom:auto;cursor:pointer}
+.qcard.marked{border-color:#8FD3BA;box-shadow:0 6px 20px rgba(14,148,100,.14)}
+.tagrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;background:#EEE8F3;color:#6A5F76}
+.tag.ghost{background:#F2ECF6;color:#9B92A7;font-weight:600}
+.tag.star{letter-spacing:0;padding:3px 7px}
+.tag.code{background:#EEE8F2;color:#786E85;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;padding:3px 7px}
+.markbtn{margin-left:auto;width:30px;height:26px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line2);background:#fff;color:#B2A9BE;font-size:13px;display:flex;align-items:center;justify-content:center}
+.markbtn.on{background:var(--em);border-color:transparent;color:#fff;box-shadow:0 2px 6px rgba(14,148,100,.32)}
+.idxline{font-size:10.5px;color:var(--dim2);margin-top:-7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idxline b{color:var(--dim)}
+.qtext{font-size:21px;font-weight:700;line-height:1.62;color:var(--q);word-break:break-word}
+.askhint{display:flex;align-items:center;justify-content:center;gap:7px;padding:18px 0 6px;color:var(--dim2);font-size:13px}
+.askhint i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#F2ECF7;display:flex;align-items:center;justify-content:center;font-size:12px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.atext{font-size:19px;line-height:1.78;color:var(--a);font-weight:600;word-break:break-word}
+.qtext sub,.qtext sup,.atext sub,.atext sup,.tipbox sub,.tipbox sup{font-size:.66em;line-height:0;font-weight:700}
+.atext b{font-weight:800;background:linear-gradient(transparent 62%,rgba(239,163,43,.3) 62%)}
+.tipbox{background:var(--tipbg);border-left:3px solid var(--tipbar);border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px;line-height:1.65;color:var(--tip)}
+.tipbox u{text-decoration:none;font-weight:700;color:#8A6A3A}
+.refbox{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px dashed var(--line2);padding-top:10px}
+.refbox span{font-size:11px;color:var(--dim2);font-weight:700}
+.refchip{font:800 11px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 9px;border-radius:8px;background:#F0EAF7;color:var(--accD);border:1px solid #D9CEE6}
+.gradebar{flex:0 0 auto;padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}
+.navbtn{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--dim);font:700 13px/1 inherit}
+.navbtn:active{background:#F2ECF7}
+.navbtn:disabled{color:#BFB6C9;background:#F8F5FB;border-color:#E5DDEE}
+.navpos{font:800 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--dim2);font-variant-numeric:tabular-nums}
+.revealbtn{width:100%;height:54px;border-radius:16px;background:var(--acc);color:#fff;font:800 17px/1 inherit;letter-spacing:1px;border:0;box-shadow:0 6px 16px rgba(111,91,147,.30)}
+.revealbtn:active{background:var(--accD)}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grades.two{grid-template-columns:repeat(2,1fr)}
+.gbtn{height:58px;border-radius:16px;border:1.5px solid;font:800 16px/1.2 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff}
+.gbtn small{font-size:10px;font-weight:600;opacity:.72}
+.gbtn.f{color:var(--rose);border-color:#F1C4C2;background:#FFF6F5}
+.gbtn.o{color:var(--acc);border-color:#D5C8E3;background:#FAF7FD}
+.gbtn.e{color:var(--sunD);border-color:#F3DFB4;background:#FFFCF3}
+.gbtn.sel{box-shadow:0 0 0 2px currentColor inset}
+.gradednote{display:flex;align-items:center;justify-content:center;height:44px;border-radius:13px;background:#F2F8F5;color:#5E8B78;font:800 13.5px/1 inherit;border:1px dashed #CBE4D8}
+.state{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:22px}
+.state .big{font-size:44px;line-height:1}
+.state h2{margin:0;font-size:20px;font-weight:800}
+.state p{margin:0;color:var(--dim);font-size:14px;line-height:1.7;max-width:320px}
+.state .row{display:flex;gap:9px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+.pbtn{height:46px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;color:var(--tx);font:800 15px/1 inherit}
+.pbtn.pri{background:var(--acc);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(111,91,147,.30)}
+.pbtn:active{transform:scale(.98)}
+.donebox{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;box-shadow:0 6px 18px rgba(74,60,96,.09);width:100%;max-width:330px}
+.dstat{flex:1;text-align:center;border-right:1px solid var(--line)}
+.dstat:last-child{border:0}
+.dstat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.dstat span{font-size:11px;color:var(--dim)}
+.dstat.f b{color:var(--rose)}.dstat.o b{color:var(--acc)}.dstat.e b{color:var(--sunD)}
+.searchrow{flex:0 0 auto;display:flex;gap:8px;margin-bottom:8px}
+.searchrow input{flex:1 1 auto;height:42px;border-radius:12px;border:1px solid var(--line2);background:#fff;padding:0 13px;font:15px inherit;color:var(--tx);outline:none;-webkit-user-select:text;user-select:text;min-width:0}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:17px;color:var(--dim);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.crumb{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-bottom:8px;background:#F0EAF7;border:1px solid #D9CEE6;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--accD)}
+.crumb[hidden]{display:none!important}
+.crumb span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{font-size:11px;color:var(--dim);padding:2px 6px;border-radius:7px;background:#fff}
+.chips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:20px;border:1px solid var(--line2);background:#fff;font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap}
+.chip.on{background:var(--acc);border-color:transparent;color:#fff}
+.chip.mark{color:#0A7550;border-color:#B7E0D0}
+.chip.mark.on{background:var(--em);border-color:transparent;color:#fff}
+.listwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+.litem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:7px;display:flex;gap:10px;align-items:flex-start}
+.litem:active{background:#F9F5FC}
+.litem.marked{border-color:#A9DCC8;background:#F8FDFB}
+.ldot{width:4px;align-self:stretch;border-radius:3px;flex:0 0 auto;margin:2px 0;background:#8FA0AF}
+.lmain{flex:1 1 auto;min-width:0}
+.lq{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--q);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lmeta{margin-top:4px;font-size:11px;color:var(--dim2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lflag{color:var(--em);font-weight:800}
+.lidx{color:#A89EB3;font-size:10.5px}
+.lcode{color:#9A90A5;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:800}
+.lright{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.stage{font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:#F2ECF6;color:#756B81}
+.stage.new{background:#EDE6F4;color:var(--accD)}
+.stage.due{background:#FDECEB;color:var(--roseD)}
+.ldel{font-size:11px;color:#C0AEA8;padding:2px 4px;border-radius:6px}
+.more{width:100%;height:44px;border-radius:12px;border:1px dashed var(--line2);background:transparent;color:var(--dim);font:700 13px inherit;margin-bottom:10px}
+.more.go{border-style:solid;border-color:#B7E0D0;background:#F4FBF8;color:#0A7550;font-weight:800}
+.empty{text-align:center;padding:40px 10px;color:var(--dim2);font-size:14px}
+.idxwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
+.idxsum{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 13px;margin-bottom:10px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.idxsum b{color:var(--accD);font-weight:800}
+.idxrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:6px}
+.idxrow:active{background:#F9F5FC}
+.idxrow.l1{font-weight:800;font-size:15px;border-color:var(--line2)}
+.idxrow.l2{margin-left:12px;font-weight:700;font-size:14px;border-left:3px solid #D9CEE6}
+.idxrow.l3{margin-left:24px;font-size:13.5px;color:var(--dim);border-left:3px solid #EDE6F4}
+.idxname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idxcnt{font-size:11.5px;font-weight:800;color:var(--acc);background:#EDE6F4;border-radius:8px;padding:3px 8px;flex:0 0 auto}
+.idxarrow{color:var(--dim2);font-size:11px;width:12px;text-align:center;flex:0 0 auto}
+.idxtip{font-size:11.5px;color:var(--dim2);line-height:1.7;padding:12px 4px;border-top:1px dashed var(--line2);margin-top:8px}
+.fab{position:absolute;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:27px;font-weight:300;line-height:1;z-index:8;box-shadow:0 7px 20px rgba(111,91,147,.38);display:flex;align-items:center;justify-content:center}
+.fab[hidden]{display:none!important}
+.tabs{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 14px rgba(74,60,96,.07)}
+.tab{flex:1;height:56px;border:0;background:transparent;color:var(--dim2);font:700 12px/1.3 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tab i{font-style:normal;font-size:18px;line-height:1}
+.tab.on{color:var(--accD)}
+.tab .badge{position:absolute;top:8px;margin-left:24px;min-width:16px;height:16px;border-radius:9px;background:var(--rose);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mask{position:fixed;inset:0;background:rgba(18,32,50,.42);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.mask[hidden]{display:none!important}
+.sheet{width:100%;max-width:560px;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90vh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.sheet h3{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.sheet h3 em{font-style:normal;font-size:12px;color:var(--dim2);font-weight:600}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;color:var(--dim)}
+.field textarea,.field input{width:100%;border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font:15px/1.6 inherit;color:var(--tx);background:#FBF9FD;outline:none;-webkit-user-select:text;user-select:text}
+.cnt{font-size:11px;color:var(--dim2);text-align:right}
+.cnt.over{color:var(--rose);font-weight:700}
+.sheet .row{display:flex;gap:8px;margin-top:2px}
+.sheet .row button{flex:1;height:46px;border-radius:13px;border:1.5px solid var(--line2);background:#fff;font:800 15px inherit;color:var(--tx)}
+.sheet .row .pri{background:var(--acc);border-color:transparent;color:#fff}
+.sheet .row .danger{color:var(--rose);border-color:#F1C4C2;background:#FFF7F6}
+.optrow{display:flex;gap:6px;flex-wrap:wrap}
+.opt{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font:800 13px/1 inherit;color:var(--dim)}
+.opt.on{background:var(--acc);border-color:transparent;color:#fff}
+.opt.mk.on{background:var(--em);border-color:transparent;color:#fff}
+.idxhint{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim2)}
+.idxhint span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idxhint b{color:var(--acc);font-weight:700}
+.note{font-size:11.5px;color:var(--dim2);line-height:1.7;background:#F8F5FB;border-radius:10px;padding:9px 11px}
+.note b{color:var(--dim);font-weight:800}
+.toast{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(86px + env(safe-area-inset-bottom));background:rgba(24,38,56,.95);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:13px;z-index:60;opacity:0;transition:transform .22s,opacity .22s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+#fatal{position:fixed;inset:0;z-index:99;background:#fff;padding:20px;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#B3261E;overflow:auto;white-space:pre-wrap}
+/* ===== 工具按钮：计时 / 日历 ===== */
+.tools{display:flex;gap:5px;flex:0 0 auto}
+.tbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:#fff;
+  color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.tbtn:active{background:#EFF5FC}
+.tbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.tbtn .live{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;
+  background:var(--em);opacity:0}
+.tbtn.on{color:var(--em);border-color:#B7E0D0}
+.tbtn.on .live{opacity:1}
+
+.tool-mask{position:fixed;inset:0;background:rgba(18,32,50,.42);z-index:50;
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.tool-mask[hidden]{display:none!important}
+.tool-card{width:min(100%,380px);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;
+  padding:16px 16px 14px;box-shadow:0 20px 50px rgba(20,30,50,.28)}
+.tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tool-head h3{margin:0;font-size:16px;font-weight:800;color:var(--accD)}
+.tool-head p{margin:3px 0 0;font-size:11.5px;color:var(--dim2);line-height:1.5}
+.tool-x{border:0;background:transparent;color:var(--dim);font-size:22px;line-height:1;
+  padding:2px 6px;border-radius:8px}
+.tool-x:active{background:#EFF5FC}
+
+.tm-big{font:800 36px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--accD);
+  text-align:center;margin:18px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.tm-status{text-align:center;font-size:11.5px;color:var(--dim2)}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.tm-grid div{background:#F7FAFD;border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center}
+.tm-grid span{display:block;font-size:10.5px;color:var(--dim)}
+.tm-grid b{font-size:14px;font-variant-numeric:tabular-nums}
+.tm-actions{display:flex;gap:8px}
+.tm-actions button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line2);
+  background:#fff;font:800 14px/1 inherit;color:var(--tx)}
+.tm-actions .pri{background:var(--acc);border-color:transparent;color:#fff}
+
+.cal-nav{display:flex;align-items:center;gap:5px;margin:12px 0 10px}
+.cal-nav button{border:1px solid var(--line2);background:#fff;color:var(--dim);
+  border-radius:8px;font-family:inherit;cursor:pointer}
+.cal-prev,.cal-next{width:26px;height:28px;font-size:16px;line-height:1;padding:0}
+.cal-month{flex:1;text-align:center;font-size:12.5px;font-weight:800;color:var(--accD);white-space:nowrap}
+.cal-today{height:28px;padding:0 7px;font-size:11px;font-weight:700;color:var(--acc);
+  background:#EAF2FC!important;border-color:var(--line2)!important;white-space:nowrap}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-week span{text-align:center;font-size:10px;color:var(--dim2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  color:var(--tx);font-family:inherit;font-size:12.5px;position:relative;
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cal-day.blank{border-color:transparent;background:transparent;pointer-events:none}
+.cal-day.today{border-color:var(--acc);border-width:1.5px}
+.cal-day.has{background:#F4FBF8}
+.cal-day.sel{background:#EAF2FC;border-color:var(--acc)}
+.cal-day .d{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--em)}
+.cal-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--dim);min-height:44px;line-height:1.7}
+.cal-detail b{color:var(--tx);font-size:13px}
+
+.tabtools{flex:0 0 auto;display:flex;align-items:center;gap:5px;
+  padding:0 10px 0 6px;border-left:1px solid var(--line)}
+.tabtools .tbtn{width:32px;height:32px}
+.tabtools .tbtn svg{width:16px;height:16px}
+/* 批注 */
+.notebox{border:1px dashed var(--line2);border-radius:14px;background:#F8F8FA;padding:10px 12px 8px;transition:background .15s,border-color .15s}
+.notebox.has{border-style:solid;background:#F5F5F8}
+.notehead{display:flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:var(--dim2);margin-bottom:5px}
+.notehint{margin-left:auto;font-weight:600;color:var(--dim2)}
+.noteinput{display:block;width:100%;border:0;background:transparent;resize:none;outline:none;font:16px/1.7 inherit;color:var(--tx);min-height:42px;max-height:240px;padding:0;user-select:text;-webkit-user-select:text}
+.noteinput::placeholder{color:var(--dim2)}
+.tag.notetag{background:#FFF6DF;color:#A97A1F}
+.chip.note{color:#8A6A34;border-color:#EAD9B4}
+.chip.note.on{background:#C9861A;border-color:transparent;color:#fff}
+.lnotemark{color:#A97A1F;font-weight:800}
+.lnotetext{margin-top:4px;font-size:11.5px;line-height:1.5;color:#8C7A55;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* AI 讲解 */
+.aibox{border:1px solid #E6E0F2;border-radius:14px;background:#FAF8FE;padding:10px 12px 9px}
+.aihead{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#7A6A9A;margin-bottom:5px}
+.aihead em{margin-left:auto;font-style:normal;font-weight:600;font-size:10.5px;color:#A79DBB}
+.airow{display:flex;gap:8px;font-size:13px;line-height:1.65;color:var(--tx);margin-top:3px}
+.airow b{flex:0 0 34px;font-size:11.5px;font-weight:800;color:#7A6A9A;padding-top:1px}
+.airow span{flex:1 1 auto;min-width:0}
+/* 社会心理学主题 · 宝蓝 + 浅青答案 */
+:root{--q:#16294D;--a:#2C8C88;--tip:#7D6E58;--tipbg:#FDF8EC;--tipbar:#EFD9A8;
+--acc:#1E4FA8;--accD:#153A80;--sunD:#C9861A;--rose:#C25A50;--roseD:#9E423B;--em:#0E9464;
+--line:#D7E1F1;--line2:#BED0EA;--tx:#1E2B40;--dim:#566A8A;--dim2:#8C9DB8}
+body{background:linear-gradient(180deg,#F5F7FC 0%,#E9F0FB 58%,#DCE7F8 100%)}
+.cbox{box-shadow:0 2px 5px rgba(30,79,168,.09)}
+.gear:active{background:#E8EFFA}
+.qcard{box-shadow:0 6px 20px rgba(30,79,168,.11)}
+.tag{background:#E8EFFB;color:#566A8A}
+.tag.ghost{background:#F0F5FC;color:#93A4BC}
+.tag.code{background:#E8EFFB;color:#3E5C8A}
+.markbtn{color:#A6B6CF}
+.refchip{background:#E8EFFB;color:#153A80;border-color:#BED0EA}
+.progbar{background:#D7E1F0}
+.progbar b{background:linear-gradient(90deg,#1E4FA8,#5B8BD6)}
+.revealbtn{box-shadow:0 6px 16px rgba(30,79,168,.30)}
+.pbtn.pri{box-shadow:0 5px 14px rgba(30,79,168,.30)}
+.gbtn.o{border-color:#BED0EA;background:#EEF3FB}
+.askhint i{background:#E8EFFB}
+.navbtn:active{background:#E8EFFA}
+.stage{background:#E8EFFA;color:#566A8A}
+.stage.new{background:#E8EFFB;color:#153A80}
+.donebox{box-shadow:0 6px 18px rgba(30,79,168,.09)}
+.fab{box-shadow:0 7px 20px rgba(30,79,168,.38)}
+.tabs{box-shadow:0 -3px 14px rgba(30,79,168,.08)}
+.litem:active,.idxrow:active{background:#F3F6FC}
+.tbtn:active,.tool-x:active{background:#E8EFFA}
+.crumb{background:#E8EFFB;border-color:#BED0EA;color:#153A80}
+.idxcnt{background:#E8EFFB;color:#1E4FA8}
+.idxrow.l2{border-left-color:#BED0EA}
+.idxrow.l3{border-left-color:#D7E1F1}
+.idxsum b,.idxhint b{color:var(--acc)}
+.cal-today{background:#E8EFFB!important;color:#1E4FA8!important}
+.cal-day.sel{background:#E8EFFB}
+/* 答案中的重点：浅青底色，与答案文字协调 */
+.atext b{background:linear-gradient(transparent 62%,rgba(44,140,136,.20) 62%)}
+/* 手动高亮 / 下划线 */
+.atext{user-select:text;-webkit-user-select:text;cursor:text}
+.atext .hl{background:rgba(239,163,43,.34);border-radius:3px}
+.atext .ul{text-decoration:underline;text-decoration-color:#C0392B;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.selbar{position:fixed;z-index:80;display:flex;align-items:center;gap:2px;background:#1E2A32;border-radius:12px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:700 13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.selbar[hidden]{display:none!important}
+.selbar button{border:0;background:transparent;color:#fff;padding:8px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.selbar button:active{background:rgba(255,255,255,.18)}
+.selbar button[data-act="h"]{color:#FFD98A}
+.selbar button[data-act="u"]{color:#FF9C8E}
+.selbar button[data-act="x"]{color:#C9D3DA}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="社心记忆卡">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><h1 id="appName">记忆卡</h1><em id="hintSub">间隔复习</em></div>
+    <div class="counts">
+      <div class="cbox new"><span>新卡</span><b id="cNew">0</b></div>
+      <div class="cbox hot"><span>到期</span><b id="cDue">0</b></div>
+      <div class="cbox mk"><span>标记</span><b id="cMark">0</b></div>
+    </div>
+    <button class="gear" id="gear">⚙</button>
+  </div>
+
+  <div class="screen" id="scrReview" hidden>
+    <div class="cardwrap" id="cardwrap"></div>
+    <div class="gradebar" id="gradebar"></div>
+  </div>
+
+  <div class="screen" id="scrCards" hidden>
+    <div class="searchrow">
+      <input id="search" placeholder="搜索编号 / 问题 / 答案 / 标签" autocomplete="off">
+      <button class="iconbtn" id="btnImport">⤓</button>
+      <button class="iconbtn" id="btnExport">⤒</button>
+    </div>
+    <div class="crumb" id="crumb" hidden></div>
+    <div class="chips" id="chips"></div>
+    <div class="listwrap" id="listwrap"></div>
+  </div>
+
+  <div class="screen" id="scrIndex" hidden><div class="idxwrap" id="idxwrap"></div></div>
+
+  <button class="fab" id="fab" hidden>+</button>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="review"><i>◈</i>复习<span class="badge" id="tabBadge" hidden></span></button>
+    <button class="tab" data-tab="cards"><i>▤</i>卡片库</button>
+    <button class="tab" data-tab="index"><i>☰</i>索引</button>
+    <div class="tabtools">
+      <button class="tbtn" id="calBtn" type="button" aria-label="学习日历" title="学习日历">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="M8 14h2M14 14h2M8 18h2M14 18h2"></path></svg>
+      </button>
+      <button class="tbtn" id="timerBtn" type="button" aria-label="学习计时" title="学习计时">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 3h6"></path></svg>
+        <i class="live"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="maskSet" hidden><div class="sheet">
+  <h3><span>设置 / 自检</span><em id="setStat"></em></h3>
+  <div class="field"><label>复习模式</label>
+    <div class="optrow" id="optMode">
+      <button class="opt" data-m="srs">间隔复习</button>
+      <button class="opt" data-m="cram">突击模式</button>
+    </div></div>
+  <div class="field"><label>每日新卡额度</label>
+    <div class="optrow" id="optNew">
+      <button class="opt" data-n="20">20</button><button class="opt" data-n="50">50</button>
+      <button class="opt" data-n="100">100</button><button class="opt" data-n="200">200</button>
+      <button class="opt" data-n="500">500</button>
+    </div></div>
+  <div class="field"><label>数据自检</label><div class="note" id="todayNote"></div></div>
+  <div class="row"><button id="setSeed">补齐题库</button><button id="setReindex">重算索引</button></div>
+  <div class="row"><button id="setDup">查重清理</button><button id="setResetAll" class="danger">重置全部进度</button></div>
+  <div class="row"><button id="setClear" class="danger">清空全部卡片</button></div>
+  <div class="row">
+    <button id="setToday">学时归零</button><button id="setResetToday">重置今日计数</button>
+    <button id="setDone" class="pri">完成</button>
+  </div>
+</div></div>
+
+<div class="mask" id="maskEdit" hidden><div class="sheet">
+  <h3><span id="edTitle">新建卡片</span><em id="edStage"></em></h3>
+  <div class="field"><label>问题</label><textarea id="edQ" rows="2" maxlength="400"></textarea><div class="cnt" id="cntQ">0 / 400</div></div>
+  <div class="field"><label>答案</label><textarea id="edA" rows="5" maxlength="2000"></textarea><div class="cnt" id="cntA">0 / 2000</div></div>
+  <div class="field"><label>易错提示（可选）</label><textarea id="edT" rows="2" maxlength="500"></textarea><div class="cnt" id="cntT">0 / 500</div></div>
+  <div class="field"><label>卡片索引</label>
+    <div class="optrow" id="edIdx1"></div><div class="optrow" id="edIdx2"></div><div class="optrow" id="edIdx3"></div>
+    <div class="idxhint"><span id="edIdxHint"></span><b id="edIdxGuess">按内容自动判断</b></div></div>
+  <div class="field"><label>标签（用 :: 分隔）</label><input id="edG"></div>
+  <div class="field"><label>编号（如 T001）</label><input id="edCode"></div>
+  <div class="field"><label>关联编号（逗号分隔）</label><input id="edRefs"></div>
+  <div class="field"><label>个人标记</label>
+    <div class="optrow" id="edMark">
+      <button class="opt" data-mk="0">无</button><button class="opt mk" data-mk="1">⚑ 已标记</button>
+    </div></div>
+  <div class="field"><label>重要度</label>
+    <div class="optrow" id="edStar">
+      <button class="opt" data-s="0">无</button><button class="opt" data-s="1">★</button>
+      <button class="opt" data-s="2">★★</button><button class="opt" data-s="3">★★★</button>
+    </div></div>
+  <div class="field" id="edAiField"><label>AI 讲解（仅本机隐藏，重新生成后自动恢复）</label>
+    <div class="optrow"><button class="opt" id="edAiToggle" type="button">隐藏这张的 AI 讲解</button></div></div>
+  <div class="row">
+    <button id="edDel" class="danger" hidden>删除</button>
+    <button id="edCancel">取消</button><button id="edSave" class="pri">保存</button>
+  </div>
+</div></div>
+
+<div class="mask" id="maskImport" hidden><div class="sheet">
+  <h3><span>批量导入</span><em>文本或 JSON 备份</em></h3>
+  <div class="note">① <b>问题|答案|标签</b><br>② 表格两列直接粘（<b>问题⇥答案</b>）<br>
+  问题前写 <b>#T001</b> 保留编号；<b>★</b> 设重要度；<b>&lt;br&gt;易错：…</b> 变成提示框。<br>③ 粘贴「导出备份」的 JSON 可恢复进度与批注。</div>
+  <div class="field"><textarea id="impText" rows="9" placeholder="把卡片粘到这里……"></textarea></div>
+  <div class="row"><button id="impCancel">取消</button><button id="impOk" class="pri">导入</button></div>
+</div></div>
+
+<div class="mask" id="maskExport" hidden><div class="sheet">
+  <h3><span>导出备份</span><em id="expCount"></em></h3>
+  <div class="field"><textarea id="expText" rows="7" readonly></textarea></div>
+  <div class="row"><button id="expCopy">复制</button><button id="expFile" class="pri">下载 .json</button><button id="expClose">关闭</button></div>
+</div></div>
+
+<div class="tool-mask" id="timerMask" hidden>
+  <div class="tool-card" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="tool-head">
+      <div><h3 id="tmTitle">学习计时</h3><p>只统计停在本页且可见的时间</p></div>
+      <button class="tool-x" data-close="timerMask" aria-label="关闭">×</button>
+    </div>
+    <div class="tm-big" id="tmBig">0:00</div>
+    <div class="tm-status" id="tmStatus">计时中</div>
+    <div class="tm-grid">
+      <div><span>今日复习</span><b id="tmCount">0</b></div>
+      <div><span>连续打卡</span><b id="tmStreak">0 天</b></div>
+    </div>
+    <div class="tm-actions">
+      <button class="pri" id="tmToggle">暂停</button>
+      <button id="tmReset">重置今天</button>
+    </div>
+  </div>
+</div>
+
+<div class="tool-mask" id="calMask" hidden>
+  <div class="tool-card" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="tool-head">
+      <div><h3 id="calTitle">学习日历</h3><p>有记录的日期带一个绿点</p></div>
+      <button class="tool-x" data-close="calMask" aria-label="关闭">×</button>
+    </div>
+    <div class="cal-nav">
+      <button class="cal-prev" id="calPrev" aria-label="上个月">‹</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button class="cal-next" id="calNext" aria-label="下个月">›</button>
+      <button class="cal-today" id="calToday">今天</button>
+    </div>
+    <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-detail" id="calDetail">点一个日期看当天记录</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="ai-notes">
+/* AI 讲解（预生成），由 gen-ai-notes.js 维护 */
+const AI_NOTES = /*AI_JSON*/{}/*END*/;
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   ① 内容配置区 —— 换内容只需要改这一段
+   --------------------------------------------------------------------------
+   卡片格式（SEED_SOURCE 里每行一张）：
+       问题 | 答案 | 标签
+   · 问题前写 #T001  → 编号
+   · 问题前写 ★ / ★★ / ★★★ → 重要度
+   · 答案里写 <b>重点</b> → 加粗高亮
+   · 答案里写 <br><u>易错：…</u> → 自动拆成黄色提示框
+   · 标签用 :: 分隔，例如 马原::唯物论（最后一个显示为彩色标签）
+
+   每次改完内容，把下面的 seedVer 加 1，否则不会自动补进已有数据。
+   注意：内容里不要出现反引号 ` 和 ${ ，会破坏模板字符串。
+   ========================================================================== */
+
+const APP = {
+  name: '社会心理学',
+  sub: '侯玉波 · 第五版框架',
+  key: 'socards.social.v1',
+  cramKey: 'socards.social.v1.cram',
+  seedVer: 1,
+  contentVer: 1
+};
+
+const MAX_CARDS = 3000;
+const LIM_Q = 400, LIM_A = 2000, LIM_T = 500, LIM_NOTE = 1000;
+const INTERVALS = [0,1,2,4,7,15,30,60];
+const STAGE_MAX = INTERVALS.length - 1;
+
+/* 索引第一层（固定） */
+const TOP = '复试';
+
+/* 索引第二层：科目 */
+const SUBJECTS = ['社会心理学','其他'];
+const DEFAULT_SUBJECT = '其他';
+
+/* 关键词 → 科目（按标签前缀匹配） */
+const SUBJECT_RULES = [
+  [/^社会心理学/, '社会心理学']
+];
+
+/* 索引第三层：类型（从上往下匹配，先中先得；都不中则用 TYPES 最后一项） */
+const TYPES = ['核心概念','计算相关','关联知识','其他'];
+const TYPE_RULES = [
+  ['关联知识', /关系|区别|异同|联系|不同|为什么|为何|如何|怎样|影响|优点|缺点|局限|排序|属于|哪个|哪几|适用/],
+  ['计算相关', /怎么算|怎么分解|怎么计算|怎么求|如何算|求|计算|多少|几次|数目|配对数|自由度|平方和|等于|反推|推算/],
+  ['核心概念', /什么|定义|思想|含义|指什么|前提|假设|条件|要点|特征|原则|性质/]
+];
+
+/* 内置题库：格式 问题|答案|标签 */
+const SEED_SOURCE = `
+<b>#S001 ★★★ 社会心理学的研究对象是什么？</b>|社会心理学研究个体和群体的社会心理、社会行为及其在社会情境中的规律。核心是“情境中的个体”：他人（真实、想象或隐含）如何影响个体的思想、情感和行为。<br>范围：个体过程（社会认知、自我、态度）、人际过程（人际吸引、亲密关系、亲社会与侵犯）、群体过程（从众、服从、团体决策、偏见）。<br><u>易错：社会心理学不是“研究社会的心理学”，也不等同于社会学；它既研究共享的社会情境，也研究个体差异。</u>|社会心理学::第1章 导论
+<b>#S002 ★★ 社会心理学与社会学、人格心理学有何区别？</b>|社会学侧重社会结构、制度、群体层面的统计规律，较少用实验操控个体变量。<br>社会心理学关注社会情境如何影响个体与群体的心理和行为，常用实验、相关和调查。<br>人格心理学关注稳定、跨情境的个体差异；社会心理学更关注情境变化与即时过程。<br><u>提示：面试可用“同一现象三层看”：结构（社会学）—情境（社心）—特质（人格）。</u>|社会心理学::第1章 导论
+<b>#S003 ★★ 社会心理学的基本问题有哪些？</b>|①个体与社会：社会如何塑造个体，个体如何改变社会；②遗传与环境：生物禀赋与学习经验如何交互；③内在过程与外显行为：认知、情感如何转化为行为；④普遍性与文化差异：规律是否跨文化成立。<br><u>提示：答题时用“每一对都是交互作用，而非二选一”。</u>|社会心理学::第1章 导论
+<b>#S004 ★★★ 社会心理学发展简史分为哪三个阶段？</b>|①哲学思辨阶段（古希腊至19世纪末）：用哲学思辨讨论人性与社会；②经验描述阶段（19世纪末至20世纪20年代）：以观察、描述为主，1908年学科独立；③实证分析阶段（20世纪20年代以后）：实验、测量和统计方法进入，1924年奥尔波特《社会心理学》推动实验取向。|社会心理学::第1章 导论
+<b>#S005 ★★ 社会心理学成为独立学科的标志是什么？</b>|1908年，英国心理学家麦独孤出版《社会心理学导论》，美国社会学家罗斯出版《社会心理学》，两书同年出版，通常被视为社会心理学成为独立学科的标志。<br><u>提示：1898年特里普利特的社会助长实验常被视为第一个社会心理学实验，但学科独立标志是1908年两本书。</u>|社会心理学::第1章 导论
+<b>#S006 ★★ 社会心理学早期有哪些里程碑研究？</b>|1898 特里普利特：社会助长实验；1924 奥尔波特：实验取向教材；1930年代：瑟斯顿、李克特态度测量；1935 谢里夫：自主运动规范形成；1930—40年代：霍夫兰说服研究；1950年代：阿希从众；1960年代：米尔格拉姆服从；二战推动应用社会心理学。<br><u>提示：不要把所有经典都放进“早期”，米尔格拉姆和认知革命在二战后。</u>|社会心理学::第1章 导论
+<b>#S007 ★★ 中国社会心理学的发展脉络是什么？</b>|20世纪20年代前后从西方引入，孙本文、潘菽等有早期工作；1950年代受苏联影响一度中断；1980年代恢复重建，1982年中国社会心理学会成立，高校开设课程；此后出现本土化研究，围绕人情、面子、关系、差序格局、中庸与和谐展开。<br><u>提示：本土化不是排斥普遍规律，而是检验西方理论在中国情境的适用性。</u>|社会心理学::第1章 导论
+<b>#S008 ★★★ 社会心理学的主要理论取向有哪些？</b>|①精神分析：潜意识、早期经验、内在冲突；②行为主义与社会学习：强化、观察学习、情境决定；③认知取向：图式、归因、信息加工；④符号互动论：意义在互动中生成，自我是社会的产物；⑤社会交换：互动遵循成本—收益与互惠；⑥进化取向：适应与选择塑造社会行为；⑦社会认同与群际取向：分类、认同、比较。<br><u>提示：面试时每个取向配一个代表人物和一句评价，不要只报名称。</u>|社会心理学::第1章 导论
+<b>#S009 ★ 社会心理学的两大研究传统是什么？</b>|实证主义传统：追求可观察、可测量、可重复的因果规律，常用实验与量化方法；人文理解传统：强调意义、解释、历史与文化情境，常用质性、叙事与解释学方法。<br><u>提示：当代更强调混合方法与三角验证，而不是二选一。</u>|社会心理学::第1章 导论
+<b>#S010 ★★ 精神分析取向如何解释社会行为？</b>|弗洛伊德：行为由潜意识冲突、本能驱力和早期经验决定；社会行为常常是本我、自我、超我冲突的折中结果，防御机制用于缓解焦虑。<br>评价：贡献在于揭示无意识与早期经验；局限是概念难以证伪、过度强调性与本能、样本偏差。<br><u>提示：面试评价要具体到“可检验性”和“样本”，不要只说“太主观”。</u>|社会心理学::第2章 理论与方法
+<b>#S011 ★★ 行为主义取向如何解释社会行为？</b>|Watson、Skinner：只研究可观察的行为；行为由刺激—反应联结、强化和惩罚塑造；人格被看作条件化行为倾向的总和。<br>评价：强调环境与可操作性，发展出行为矫正技术；局限是忽视认知、情感和生物因素。<br><u>提示：社会学习理论是对行为主义的修正，加入了观察学习与替代强化。</u>|社会心理学::第2章 理论与方法
+<b>#S012 ★★ 认知取向如何解释社会行为？</b>|强调信息的选择、编码、存储、提取和解释；用图式、归因、启发式、注意与记忆解释社会判断；行为取决于个体如何解释情境，而不只是情境本身。<br>评价：解释力强、可实验检验；局限是可能忽视情绪、无意识和社会结构。|社会心理学::第2章 理论与方法
+<b>#S013 ★★ 符号互动论的核心观点是什么？</b>|米德、库利、布鲁默：社会互动通过符号（语言、姿态、角色）进行；个体在互动中学习角色、形成自我；自我是社会互动的产物；意义是在互动中协商出来的。<br><u>提示：库利“镜中我”、米德“主我/客我”常用于社会化与自我。</u>|社会心理学::第2章 理论与方法
+<b>#S014 ★★ 社会交换理论的核心假设是什么？</b>|霍曼斯、蒂博特与凯利：社会互动类似经济交换，个体追求奖赏最大化、成本最小化；关系满意度取决于结果与比较水平（CL）的比较，是否离开取决于替代比较水平（CLalt）。<br>评价：解释互惠、权力和关系维持；局限是忽视利他、长期关系和文化规范。|社会心理学::第2章 理论与方法
+<b>#S015 ★★ 进化心理学如何解释社会行为？</b>|自然选择和性选择塑造了人类的心理机制；亲缘选择、互惠利他、群体选择解释合作；择偶偏好、嫉妒、攻击等被看作适应性问题。<br>评价：能提出可检验假设；局限是适应主义叙事难以证伪、容易事后解释、忽视文化与个体差异。|社会心理学::第2章 理论与方法
+<b>#S016 ★ 角色理论的基本概念是什么？</b>|角色是个体在特定社会位置上的期望与行为规范；角色扮演、角色期望、角色冲突、角色紧张；社会结构通过角色塑造行为，个体也在互动中解释和调整角色。<br><u>提示：林顿区分地位与角色，米德强调角色采择。</u>|社会心理学::第2章 理论与方法
+<b>#S017 ★★★ 社会心理学研究的基本伦理原则有哪些？</b>|知情同意；最小风险与利益最大化；欺骗仅在必要且不增加风险时使用，事后必须解释；保护隐私与保密；被试可随时退出；特殊群体需额外保护；研究前需经伦理审查（IRB）。<br><u>易错：米尔格拉姆实验的重大争议正是欺骗、心理压力和退出权。</u>|社会心理学::第2章 理论与方法
+<b>#S018 ★★★ 什么是操作定义？为什么重要？</b>|操作定义是把抽象概念转化为可观察、可测量的指标或程序。例如“攻击”操作化为对他人施加电击的次数或强度。它使变量可测量、研究可重复，也决定构念效度。<br><u>提示：面试设计题一定要说清自变量、因变量和额外变量各自的操作定义。</u>|社会心理学::第2章 理论与方法
+<b>#S019 ★★★ 实验法、相关法和观察法各有什么优缺点？</b>|实验法：随机分配、操纵自变量，可推断因果；代价是人为性、外部效度有限。<br>相关法：测量自然发生的变量，可研究不能操纵的变量；不能推断因果，可能有第三变量。<br>观察法：自然情境、生态效度高；难以控制变量，可能有观察者偏差和反应性。<br><u>提示：面试被问“相关不等于因果”时，要能说出第三变量和方向性问题。</u>|社会心理学::第2章 理论与方法
+<b>#S020 ★★ 什么是内部效度、外部效度与构念效度？</b>|内部效度：因果推断的可靠程度，即自变量变化是否真由操纵引起；受随机分配、额外变量、成熟、历史、测验效应等威胁。<br>外部效度：结果能否推广到其他人群、情境和时间。<br>构念效度：测量是否真正反映理论构念。<br><u>提示：内部效度和外部效度常有权衡，现场实验试图兼顾。</u>|社会心理学::第2章 理论与方法
+<b>#S021 ★★ 常见的研究偏差有哪些？</b>|需求特征：被试猜测研究目的而改变行为；实验者期望：主试无意影响结果；霍桑效应：被观察本身改变行为；安慰剂效应；社会赞许性；抽样偏差。<br>控制方法：双盲、标准化程序、掩饰故事、随机抽样、对照条件。<br><u>提示：单盲控制被试，双盲同时控制被试和主试。</u>|社会心理学::第2章 理论与方法
+<b>#S022 ★★ 调查法的关键问题是什么？</b>|抽样代表性（随机抽样、样本量、无反应偏差）；问卷设计的信度与效度；社会赞许性、回忆偏差、默认倾向；因果推断有限。<br><u>提示：网络问卷最大的问题往往不是样本量，而是覆盖偏差和自选样本。</u>|社会心理学::第2章 理论与方法
+<b>#S023 ★ 观察法与档案法各有什么特点？</b>|自然观察：在自然情境看行为，生态效度高；难重复、难推断因果、可能有反应性和观察者偏差。参与观察：研究者进入群体，信息深但可能改变群体。档案法：利用现有记录，非反应性；但资料受原记录目的限制，难以操纵变量。|社会心理学::第2章 理论与方法
+<b>#S024 ★★ 什么是质性研究？它与量化研究如何互补？</b>|质性研究通过访谈、焦点小组、民族志、叙事分析理解意义和过程；优点是贴近经验、发现机制；局限是样本小、推广性有限、解释受研究者影响。<br>量化研究检验假设、估计效应和推广；二者结合可做三角验证、解释统计结果。<br><u>提示：面试谈“混合方法”时，说清顺序和整合方式（解释性、探索性、聚敛式）。</u>|社会心理学::第2章 理论与方法
+<b>#S025 ★★ 信度与效度是什么关系？</b>|信度是测量结果的稳定性、一致性；效度是测量是否测到了想测的东西。信度是效度的必要条件，不是充分条件：可靠但不一定有效；高效度必然要求一定信度。<br><u>提示：举例：每次都用不准的秤称体重，信度高、效度低。</u>|社会心理学::第2章 理论与方法
+<b>#S026 ★★ 社会心理学中的可重复性危机指什么？</b>|部分经典研究在重复实验中效应量缩小或不显著；原因包括小样本、p-hacking、选择性报告、发表偏差、研究者自由度、情境差异。<br>应对：预注册、开放数据与材料、报告效应量与置信区间、多实验室重复、区分直接复制与概念复制。<br><u>提示：可重复性危机不是“心理学全是假的”，而是方法学自我校正。</u>|社会心理学::第2章 理论与方法
+<b>#S027 ★★ 跨文化研究要防止哪些等值性问题？</b>|构念等值：同一概念在不同文化含义相同；测量等值：量表跨文化可比（翻译、测量不变性）；方法等值：程序对等；样本等值。<br><u>提示：不能把西方量表直接翻译后就比较均值，要先检验测量不变性。</u>|社会心理学::第2章 理论与方法
+<b>#S028 ★★★ 什么是自我概念？它由哪些成分构成？</b>|自我概念是个体对自己是谁、是什么样的人的整体认知表征，包括身体自我、社会自我、心理自我、可能自我等；由自我图式、自我评价、自我认同构成。<br>功能：组织经验、引导注意与记忆、调节行为、维持一致性。<br><u>提示：自我概念回答“我是谁”，自尊回答“我对自己满意吗”，自我效能回答“我能不能做成”。</u>|社会心理学::第3章 自我
+<b>#S029 ★★ 什么是自我图式？自我参照效应说明了什么？</b>|自我图式是关于自我的认知结构，影响信息的选择、解释和记忆。自我参照效应：与自我相关的信息加工更精细、记忆更好（通常比加工他人信息更好）。<br>应用：自我关联学习、广告“这与你有何关系”。<br><u>提示：自我参照效应常与深加工、组织化编码一起解释。</u>|社会心理学::第3章 自我
+<b>#S030 ★★★ 自尊与自恋有什么区别？</b>|自尊是对自我价值的整体评价；自恋包含夸大自我、需要被崇拜、缺乏共情、特权感。高自尊可以是稳定、真实的；自恋者的自我评价高但常脆弱、依赖外部肯定。<br>研究：高自尊与攻击性关系弱；自恋与攻击性、报复更相关，尤其在被羞辱后。<br><u>易错：不要把“自尊高”等同于“自恋”；关键看是否真实、稳定、是否贬低他人。</u>|社会心理学::第3章 自我
+<b>#S031 ★★ 什么是自我效能感？它有哪些来源？</b>|班杜拉：个体对自己能否成功完成特定任务的信念。来源：①掌握性经验；②替代经验；③言语说服；④生理与情绪唤醒；⑤情境条件。<br>与自尊区别：自我效能是领域特异性能力信念，自尊是整体价值评价。<br><u>提示：面试可用“同样成绩差，自我效能低的人回避挑战，自尊低的人否定自我价值”。</u>|社会心理学::第3章 自我
+<b>#S032 ★★★ 延迟满足实验说明了什么？自我控制研究有什么新进展？</b>|米歇尔棉花糖实验：能等待更久获得双倍奖励的儿童，后续在学业、健康等方面表现更好。<br>但后续研究指出效应受家庭背景、信任环境、认知策略调节；自我损耗（有限资源）模型存在重复失败争议，当前更强调动机、注意与情境策略。<br><u>提示：面试评价时既要讲经典结论，也要讲可重复性与环境解释。</u>|社会心理学::第3章 自我
+<b>#S033 ★★ 自我提升与自我验证有何冲突？</b>|自我提升：人们希望获得关于自己的正面反馈；自我验证理论（斯旺）：人们希望他人对自己的看法与自己的自我概念一致，即使是负面的。<br>冲突：低自尊者可能更愿意接受负面评价以维持一致性；高自尊者倾向于寻求正面反馈。<br><u>提示：这解释为什么“只夸人”不一定有效，反馈要匹配对方自我概念。</u>|社会心理学::第3章 自我
+<b>#S034 ★★★ 常见的自我服务偏差有哪些？</b>|①自利归因：成功归自己、失败归情境；②优于平均效应：认为自己比大多数人好；③虚假一致性：高估他人与自己态度相同；④虚假独特性：认为自己独特、与众不同；⑤控制错觉；⑥过度自信；⑦自我中心偏差。<br><u>易错：虚假一致性强调“别人和我一样”，虚假独特性强调“我与别人不同”，情境不同。</u>|社会心理学::第3章 自我
+<b>#S035 ★★ 自我知觉理论如何解释态度？它与认知失调有何不同？</b>|贝姆自我知觉理论：当内部态度模糊时，个体观察自己的行为及情境来推断态度，行为是“自我信息的来源”。<br>认知失调：已有认知冲突产生不适，促使改变态度；适用于有明确态度、行为违背态度且有责任时。<br><u>提示：自我知觉适用于态度弱、行为自由；失调适用于态度明确、行为与态度冲突。</u>|社会心理学::第3章 自我
+<b>#S036 ★★ 什么是自我展示与印象管理？</b>|戈夫曼戏剧论：社会互动像舞台表演，区分前台与后台；个体通过言语、仪表、行为管理他人对自己的印象。自我监控高的人更能根据情境调整呈现。<br>策略：讨好、自我宣传、示范、恳求、威慑；社交媒体是新的印象管理舞台。<br><u>提示：印象管理不一定是虚伪，也可以是社会适应的正常部分。</u>|社会心理学::第3章 自我
+<b>#S037 ★★★ 独立自我与互依自我有何区别？</b>|马库斯与北山（Markus & Kitayama）提出：独立自我强调自主、独特性、个人目标，常见于北美；互依自我强调关系、角色、群体和谐，常见于东亚。<br>后果：自我描述、自我提升/自我批评、归因、情绪表达、动机与关系模式不同。<br><u>易错：不是“西方人独立、中国人互依”的绝对二分；文化内差异、情境启动和全球化都会影响。</u>|社会心理学::第3章 自我
+<b>#S038 ★★ 自我差异理论如何解释情绪？</b>|希金斯：真实自我、理想自我、应该自我之间的差距。真实—理想差距产生沮丧、失望；真实—应该差距产生焦虑、内疚；差距越大，负面情绪越强。<br>应用：自我调节、抑郁与焦虑的认知机制。<br><u>提示：理想自我对应“希望成为”，应该自我对应“责任要求”。</u>|社会心理学::第3章 自我
+<b>#S039 ★ 什么是可能自我？</b>|马库斯与努里乌斯：个体对未来可能成为的自己的想象，包括希望自我、恐惧自我；可能自我提供行为动力和方向，连接自我概念与动机。<br>应用：青少年身份探索、职业规划、健康行为。|社会心理学::第3章 自我
+<b>#S040 ★★ 自我意识情绪有哪些？与基本情绪有何不同？</b>|自我意识情绪包括自豪、羞耻、内疚、尴尬、嫉妒等；需要自我意识和一定社会标准，通常出现在儿童后期。基本情绪（快乐、悲伤、恐惧、愤怒）更早出现、跨文化普遍。<br><u>提示：自豪/羞耻与自我评价有关，内疚指向行为，羞耻指向整体自我。</u>|社会心理学::第3章 自我
+<b>#S041 ★★★ 自我决定理论的基本观点是什么？</b>|德西与瑞安：人有自主、胜任、关系三种基本心理需要；满足则促进内在动机和心理健康，阻碍则导致控制性动机、疏离或适应不良。自主支持的环境比控制性环境更能激发内在动机。<br><u>提示：外在奖励不一定有害，权变奖励、控制性奖励才可能削弱内在动机。</u>|社会心理学::第3章 自我
+<b>#S042 ★ 自我概念清晰度与自我复杂性有何作用？</b>|自我概念清晰度：自我信念清晰、一致、稳定的程度；高清晰度与较低焦虑、较高自尊和更好适应相关。<br>自我复杂性：自我概念包含多个独立领域的程度；高复杂性可缓冲某领域挫折的影响（林维尔）。<br><u>提示：自我复杂性的缓冲效应有边界，过度分散也可能降低一致性。</u>|社会心理学::第3章 自我
+<b>#S043 ★★ 自我控制与自我调节有哪些策略？</b>|目标设定、监控进展、实施意图（如果—那么计划）、情境改变、注意转移、认知重评、延迟满足、习惯化、社会支持。<br>关键：不是一味靠意志力硬扛，而是提前设计环境、降低诱惑、建立自动反应。<br><u>提示：面试可联系健康行为：实施意图比“我要努力”更有效。</u>|社会心理学::第3章 自我
+<b>#S044 ★★ 什么是自我妨碍？它为什么发生？</b>|自我妨碍：在可能失败的任务前，个体故意制造障碍（拖延、熬夜、不努力、声称身体不适），以便失败时归因于外部因素，保护自我价值；成功时则提升自我价值。<br>代价：长期降低表现和适应。<br><u>提示：自我妨碍是自我价值保护的策略，不是简单的懒惰。</u>|社会心理学::第3章 自我
+<b>#S045 ★★ 自我关怀与自尊有何不同？</b>|自我关怀（Neff）：面对失败时对自己友善、承认痛苦、以正念看待；不是自怜、自我放纵或降低标准。自尊依赖自我评价和比较，自我关怀在失败时更稳定，与焦虑、抑郁负相关。<br><u>提示：自我关怀在集体主义文化中需注意测量与表达差异。</u>|社会心理学::第3章 自我
+<b>#S046 ★ 什么是自我抽离？它有什么作用？</b>|自我抽离：以第三人称或旁观者视角看待自己的经历和情绪（例如“我现在很紧张”改为“海上现在很紧张”）。<br>作用：降低情绪唤醒、促进冷静归因和问题解决；与情绪调节、社会评价任务表现相关。<br><u>提示：不是压抑情绪，而是改变视角距离。</u>|社会心理学::第3章 自我
+<b>#S047 ★★ 自我与记忆有什么关系？</b>|自我参照效应：自我相关材料记忆更好；自我生成效应：自己生成的信息比被动接受记忆更好；情绪与自我相关的事件更易被记住（自传体记忆）。<br>应用：学习时把新知识与自己的经验联系，能提高编码深度。|社会心理学::第3章 自我
+<b>#S048 ★ 自我发展有哪些阶段？</b>|婴儿期出现自我识别（镜子测试约18—24个月）；儿童期发展自我描述、社会比较；青少年期身份探索与自我同一性；成人期自我概念更整合、稳定，可能自我与视角发展。<br><u>提示：埃里克森“同一性对角色混乱”是青少年期的核心任务。</u>|社会心理学::第3章 自我
+<b>#S049 ★★ 文化如何影响自我评价？</b>|北美文化中自我提升偏差更明显；东亚文化中自我批评、谦虚、关系和谐更受重视；但自我提升并非西方独有，不同领域和情境有差异。<br><u>提示：跨文化比较要区分自我报告、外显行为和情境；不要简单本质化。</u>|社会心理学::第3章 自我
+<b>#S050 ★★★ 什么是社会认知？</b>|社会认知研究人们如何选择、编码、存储、提取和运用社会信息，包括对他人、群体、关系和自我的知觉、判断与解释。核心假设：人是“认知吝啬鬼”，常用图式和启发式节省认知资源。<br><u>提示：社会认知是社心认知取向的核心，连接普心认知过程与社心社会判断。</u>|社会心理学::第4章 社会认知
+<b>#S051 ★★★ 什么是图式？它有哪些类型和功能？</b>|图式是关于某一对象、角色、事件或群体的有组织知识结构。类型：个人图式、自我图式、角色图式、事件图式（脚本）、群体图式（刻板印象）。<br>功能：选择注意、解释信息、记忆组织、自动补全信息；也会导致刻板印象和确认偏误。<br><u>提示：图式既提高效率又有偏差，面试要从“双刃剑”评价。</u>|社会心理学::第4章 社会认知
+<b>#S052 ★★ 自动化加工与控制加工有何区别？</b>|自动化加工：快速、无意识、耗费资源少、难以中止，如读字、刻板印象激活；控制加工：慢、有意识、耗费资源、可调整，如反驳偏见。<br>关系：长期练习使技能自动化；压力、时间不足、醉酒会减少控制加工，增加自动化偏差。|社会心理学::第4章 社会认知
+<b>#S053 ★★ 印象形成中首因效应与近因效应如何区分？</b>|首因效应：最先获得的信息对印象影响更大，常因注意和解释框架；近因效应：最近获得的信息影响更大，常在新信息更突出、动机更高或信息间隔时出现。<br>经典：阿希中心特质实验显示“热情—冷淡”这类中心特质影响整体印象。|社会心理学::第4章 社会认知
+<b>#S054 ★★★ 阿希的中心特质实验说明了什么？</b>|阿希（Asch, 1946）：用“热情—冷淡”与“礼貌—粗鲁”等词描述同一个人，中心特质（热情/冷淡）对整体印象影响最大，边缘特质影响较小。<br>结论：印象形成不是简单相加，而是有结构的加权整合；中心特质改变整体解释框架。|社会心理学::第4章 社会认知
+<b>#S055 ★★ 晕轮效应与恶魔效应是什么？</b>|晕轮效应：对一个人某一突出正面特征的好印象扩散到其他无关特征（如“长得好看的人更善良、更聪明”）；恶魔效应则因一个负面特征形成整体负面评价。<br>应用：招聘、教学评价、广告；警示：避免以偏概全。|社会心理学::第4章 社会认知
+<b>#S056 ★★ 内隐人格理论是什么？</b>|人们关于“哪些特质倾向一起出现”的朴素理论，如“善良的人一般也诚实”；它使人们用少量特质推断整体人格。<br>后果：自动补全、维持一致性、刻板印象；影响第一印象和人际判断。|社会心理学::第4章 社会认知
+<b>#S057 ★★★ 自我实现预言是什么？皮格马利翁效应如何证明？</b>|自我实现预言：对他人的错误期望导致其行为符合该期望。罗森塔尔与雅各布森（1968）课堂实验：教师被告知某些学生“即将绽放”，这些学生后来的成绩或表现确实提高。<br>机制：教师态度、更多互动、更高期望，学生内化。<br>争议：效应量、实验设计与教师期望操纵受到批评；但期望影响行为的基本结论仍受支持。|社会心理学::第4章 社会认知
+<b>#S058 ★★★ 常见的认知启发式有哪些？</b>|①代表性启发：根据与典型原型的相似程度判断概率；②可得性启发：根据容易回忆的程度判断频率或概率；③锚定与调整：从初始值出发调整不足；④模拟启发：想象事情如何发生来判断情绪或因果关系；⑤情感启发：根据喜好判断风险与收益。<br><u>提示：面试时每个启发式配一个偏差例子，如代表性→基率忽视，可得性→媒体高估风险。</u>|社会心理学::第4章 社会认知
+<b>#S059 ★★ 什么是代表性启发式？它导致哪些偏差？</b>|根据对象与典型原型的相似性判断其类别或概率，忽略基率和样本信息。<br>偏差：基率忽视、合取谬误（琳达问题：认为“女权主义者且银行职员”比“银行职员”更可能）、小数定律、赌徒谬误。<br><u>提示：合取谬误违反概率论，但看似更“具体真实”。</u>|社会心理学::第4章 社会认知
+<b>#S060 ★★ 可得性启发式如何影响判断？</b>|人们根据事件在记忆中容易提取的程度估计其频率或概率。生动、近期、情绪强烈、媒体报道多的事件更容易被高估（如空难比车祸更可怕）。<br>应用：风险沟通、医疗决策、政策判断。|社会心理学::第4章 社会认知
+<b>#S061 ★★ 锚定效应是什么？</b>|人们从初始值（锚）出发做调整，但调整往往不足，最终判断偏向锚。经典：转盘随机数字影响随后估计非洲国家比例；谈判先开价、商品原价。<br>机制：注意锚点、调整不足、确认性搜索。|社会心理学::第4章 社会认知
+<b>#S062 ★ 反事实思维是什么？</b>|对已经发生的事实进行“如果……那么……”的替代想象。上行反事实（如果当时做得更好）产生后悔和改善动机；下行反事实（如果更糟）产生庆幸和安慰。<br>近失效应（铜牌比银牌更开心）与反事实方向有关。|社会心理学::第4章 社会认知
+<b>#S063 ★★★ 归因是什么？海德如何划分归因？</b>|归因是推断行为原因的过程。海德（Heider）认为人是朴素心理学家，把行为原因分为内部归因（人格、动机、能力）和外部归因（情境、任务、运气）。<br>归因影响情绪、期望和后续行为。<br><u>提示：内部/外部是最基本维度，后来维纳加入稳定性和可控性。</u>|社会心理学::第4章 社会认知
+<b>#S064 ★★★ 琼斯与戴维斯的对应推断理论是什么？</b>|对应推断：从行为推断稳定特质。推断强度受三个因素影响：①自由选择（行为是否自愿）；②非共同效果（该行为产生的独特结果）；③低社会赞许性（行为越不符合社会期望，越能反映真实特质）。<br><u>提示：面试常问“为什么自由选择时更能推断特质”，答“因为排除情境强制”。</u>|社会心理学::第4章 社会认知
+<b>#S065 ★★★ 凯利的三度协变模型如何归因？</b>|凯利认为人们像科学家一样比较三类信息：一致性（consensus，他人是否也这样）、一贯性（consistency，此人跨时间是否总这样）、区别性（distinctiveness，此人对此对象是否特别）。<br>典型：高一致性、高一贯性、高区别性→外部归因（刺激或对象）；低一致性、高一贯性、低区别性→内部归因（人）；高一致性、低一贯性→情境或时间特殊。<br><u>易错：三高不是“归因于人”，而是归因于外部对象；低一致、高一贯、低区别才是归因于人。</u>|社会心理学::第4章 社会认知
+<b>#S066 ★★ 维纳的归因理论有哪些维度？</b>|维纳：归因分为三个维度：内外源、稳定性、可控性；常见原因有能力（内部、稳定、不可控）、努力（内部、不稳定、可控）、任务难度（外部、稳定、不可控）、运气（外部、不稳定、不可控）。<br>后果：归因影响成功期望、情绪（自豪、内疚、羞愧）和坚持性。|社会心理学::第4章 社会认知
+<b>#S067 ★★★ 基本归因错误是什么？</b>|罗斯（Ross）：人们在解释他人行为时高估人格、态度等内部因素，低估情境因素；解释自己时更关注情境。<br>原因：观察者视角（他人是焦点、情境是背景）、显著性、文化（个体主义更明显）。<br><u>提示：基本归因错误与行动者—观察者偏差相关但不等同：前者强调“低估情境”，后者强调“自我—他人归因差异”。</u>|社会心理学::第4章 社会认知
+<b>#S068 ★★ 行动者—观察者偏差与自利偏差有何区别？</b>|行动者—观察者偏差：解释自己行为偏情境，解释他人行为偏人格；自利偏差：对成功做内部归因、对失败做外部归因。<br><u>提示：两者可同时出现：自己失败怪情境，他人失败怪人格；自己成功归能力，他人成功靠运气。</u>|社会心理学::第4章 社会认知
+<b>#S069 ★★ 防御性归因与公平世界信念是什么？</b>|防御性归因：当他人遭遇不幸时，为维持“世界可控”的信念，倾向于把责任归给受害者（“他活该”）。<br>公平世界信念（勒纳）：人们相信世界是公正的，好人有好报、坏人有坏报；可导致受害者责备，也提供控制感。<br><u>提示：解释欺凌、性侵受害者污名化时常用。</u>|社会心理学::第4章 社会认知
+<b>#S070 ★★ 习得性无助与归因风格有什么关系？</b>|塞利格曼：反复经历不可控的负面事件后，个体学会“无论怎么做都没用”，出现动机、认知和情绪缺陷。<br>归因解释：将失败归为内部、稳定、普遍的原因（悲观解释风格）更容易抑郁；归因再训练可改善。<br><u>提示：不要绝对化“习得性无助”，后续研究发现可控性知觉和情境很重要。</u>|社会心理学::第4章 社会认知
+<b>#S071 ★★★ 什么是内隐社会认知？如何测量？</b>|内隐社会认知指个体无法内省或未意识到的社会信息加工，如内隐态度、内隐刻板印象、内隐自尊。<br>测量：内隐联想测验（IAT）、评价性启动、GNAT、EAST；基于反应时和自动化联想。<br>争议：IAT 信度与预测效度、情境敏感性、能否代表个人态度；不能仅凭 IAT 判断一个人是否歧视。|社会心理学::第4章 社会认知
+<b>#S072 ★★ 刻板印象威胁是什么？</b>|斯蒂尔与阿伦森：当个体担心自己的表现会验证所属群体的负面刻板印象时，焦虑和认知负荷增加，表现下降（如黑人学生、女性数学）。<br>机制：焦虑、工作记忆占用、自我监控、归因不确定性；干预：自我肯定、榜样、成长型思维、改变测验情境。<br><u>提示：刻板印象威胁不是“能力差”，而是情境压力造成的表现波动。</u>|社会心理学::第4章 社会认知
+<b>#S073 ★★★ 文化如何影响社会认知？</b>|尼斯贝特等：东亚更偏整体思维（注意背景、关系、辩证），西方更偏分析思维（注意焦点、类别、形式逻辑）；归因上东亚更关注情境，西方更关注个人特质。<br>解释：社会结构与哲学传统；争议：效应量、样本、情境启动、文化内差异。<br><u>提示：这是第五版强化的中国学者相关议题，可接“文化与自我”专题。</u>|社会心理学::第4章 社会认知
+<b>#S074 ★★ 人类社会行为的基础有哪些？</b>|生物基础：进化、遗传、神经、激素；心理基础：认知、情绪、学习；社会文化基础：规范、角色、文化。社会行为是生物禀赋与社会环境交互作用的结果。<br><u>提示：避免“本能决定论”和“环境决定论”两个极端。</u>|社会心理学::第5章 社会行为
+<b>#S075 ★★★ 什么是侵犯？它有哪些分类？</b>|侵犯是故意伤害他人身心或损害他人利益的行为。分类：敌对性侵犯（情绪驱动、以伤害为目的）与工具性侵犯（为达成其他目标）；主动或被动、直接或间接、身体或言语或关系侵犯。<br><u>提示：关键在“故意”，意外伤害不算侵犯。</u>|社会心理学::第5章 社会行为
+<b>#S076 ★★★ 侵犯的本能论与挫折—侵犯假说有何不同？</b>|本能论：弗洛伊德死本能、洛伦茨攻击本能，认为侵犯是先天能量积累后释放；批评：难以检验、跨文化差异、宣泄不能有效减少侵犯。<br>挫折—侵犯假说（多拉德等）：挫折导致攻击驱力，攻击是主要反应；伯科威茨修正：负面情绪和攻击线索共同作用，攻击并非唯一反应。<br><u>易错：挫折不必然导致攻击，攻击也不一定来自挫折。</u>|社会心理学::第5章 社会行为
+<b>#S077 ★★★ 侵犯的社会学习理论如何解释攻击？</b>|班杜拉：攻击行为通过观察、模仿和替代强化习得；波波娃娃实验显示儿童会模仿成人攻击行为，且受奖励或惩罚影响。<br>一般攻击模型（安德森与布什曼）：输入（个人与情境因素）→当前内部状态（认知、情绪、唤醒）→评价与决策→行为。<br><u>提示：社会学习强调环境与榜样，也解释媒体暴力的短期影响。</u>|社会心理学::第5章 社会行为
+<b>#S078 ★★ 侵犯的影响因素有哪些？</b>|生物因素：睾酮、血清素、杏仁核、前额叶、遗传；挫折、疼痛、炎热、酒精、饥饿；媒体暴力、暴力游戏；家庭教养、同伴群体、文化荣誉规范；去个体化与群体情境。<br><u>提示：相关不等于因果，酒精和温度有实验证据，媒体暴力效应量存在争议。</u>|社会心理学::第5章 社会行为
+<b>#S079 ★★ 媒体暴力与暴力游戏对攻击的影响如何评价？</b>|短期：启动攻击性认知、情绪和生理唤醒，模仿效应；长期：一般攻击模型预测认知脚本、去敏化、人格倾向变化。<br>元分析显示小到中等效应，但因果方向、出版偏差、测量（实验室攻击指标）和外部效度仍受批评。<br><u>提示：面试回答要区分“短期实验效应”“长期相关”和“真实暴力犯罪”，不要夸大。</u>|社会心理学::第5章 社会行为
+<b>#S080 ★★ 如何减少侵犯行为？</b>|宣泄证据不足，可能反而增加；惩罚只在及时、确定、适度且被理解为正当时有效；更有效的是认知重评、共情训练、问题解决与社会技能训练、媒体素养、改善环境（减少炎热、拥挤、噪音）、家庭与学校干预。<br><u>提示：不要把“打沙袋发泄”当成有效干预，研究显示可能提高攻击。</u>|社会心理学::第5章 社会行为
+<b>#S081 ★★ 什么是去个体化？</b>|群体中个体自我意识、自我约束和责任感降低，出现平时不会做的行为。津巴多：匿名、群体规模、责任分散、唤醒和去个体化环境增加攻击或冒险。<br>网络去抑制（苏勒）：匿名、不可见、异步、缺乏反馈等导致在线行为更放纵。<br><u>提示：去个体化不是“群体让人疯狂”，而是自我调节和责任感下降。</u>|社会心理学::第5章 社会行为
+<b>#S082 ★★★ 什么是亲社会行为与利他行为？</b>|亲社会行为：自愿帮助他人、有益社会的行为，可能包含自利动机；利他行为：不期望外部回报、以他人利益为目的的行为。<br>分类：帮助、分享、合作、安慰、志愿服务、献血、见义勇为。<br><u>易错：亲社会是上位概念，利他更强调动机的无私性。</u>|社会心理学::第5章 社会行为
+<b>#S083 ★★★ 利他行为的理论解释有哪些？</b>|①进化：亲缘选择（汉密尔顿）、互惠利他、群体选择；②社会交换：帮助是为了减少自身不适或获得回报；③共情—利他假说（巴特森）：共情关怀产生真正利他动机；④社会规范：互惠规范、社会责任规范；⑤学习：强化与榜样。<br><u>提示：面试常问“有没有真正利他”，可从巴特森的实验与进化解释争论展开。</u>|社会心理学::第5章 社会行为
+<b>#S084 ★★★ 旁观者效应是什么？为什么人越多越不帮？</b>|达利与拉塔内（1968）：紧急情况下旁观者越多，个体越不可能帮助，且反应越慢；原因：责任分散、多元无知（看别人不行动以为不是紧急）、评价恐惧、社会比较。<br>助人五步：注意事件→解释为紧急→承担责任→知道如何帮助→决定实施。<br><u>易错：旁观者效应不是“人越多越冷漠”，而是情境性抑制；单独在场时助人率更高。</u>|社会心理学::第5章 社会行为
+<b>#S085 ★★ 影响助人行为的因素有哪些？</b>|情境：紧急程度、旁观者人数、城市规模、时间压力、噪音、天气；助人者：心情、人格、宗教、能力、相似性、性别；受助者：吸引力、是否值得帮助、责任归因；文化与社会规范。<br>经典：古德撒玛利亚人研究——赶时间的人更少帮助。|社会心理学::第5章 社会行为
+<b>#S086 ★★ 如何促进亲社会行为？</b>|明确责任（指定某人帮助）、提供榜样和社会规范信息、共情训练、志愿服务与社区参与、奖励与认可、减少时间压力、设计便利的助人渠道（一键捐款、急救培训）。<br><u>提示：单纯宣传“请助人”效果有限，具体、可执行的指令更有效。</u>|社会心理学::第5章 社会行为
+<b>#S087 ★★ 青少年问题行为与社会适应如何理解？</b>|问题行为分为外化问题（攻击、违纪、欺凌、物质使用）和内化问题（焦虑、抑郁、退缩）；受个体（气质、自我控制）、家庭（冲突、教养）、同伴（偏差同伴）、学校（归属感）和社会环境交互影响。<br>保护因素：支持性家庭、学校联结、自我调节、亲社会同伴、成年导师。<br><u>提示：第五版新增中国学者相关研究，可联系“发展性匹配”和预防干预。</u>|社会心理学::第5章 社会行为
+<b>#S088 ★★ 欺凌的角色与干预有哪些？</b>|欺凌是重复、故意、权力不对等的伤害行为，包括身体、言语、关系和网络欺凌；角色：欺凌者、受欺凌者、助手、强化者、旁观者、保护者。<br>干预：奥维斯反欺凌项目、全校政策、旁观者训练、共情与社交技能训练、家长参与、明确规则。<br><u>提示：旁观者转为保护者是干预关键。</u>|社会心理学::第5章 社会行为
+<b>#S089 ★ 网络亲社会行为与网络暴力有何特点？</b>|网络亲社会：众筹、转发求助、志愿服务、在线支持；特点：低门槛、传播快、匿名或弱关系。网络暴力：去抑制、群体极化、责任分散、羞辱文化、算法放大。<br>干预：平台规范、实名与匿名平衡、举报机制、数字素养、旁观者干预。|社会心理学::第5章 社会行为
+<b>#S090 ★★ 亲社会行为是否存在“冷热”效应？</b>|“热共情”：面对具体、可识别的受害者更愿帮助（可识别受害者效应）；“冷计算”：统计性生命与具体个体形成对比（“一个女孩对统计数字”）。<br>解释：共情、情绪唤起、心理距离；影响慈善募捐与政策沟通。|社会心理学::第5章 社会行为
+<b>#S091 ★ 社会生物学如何解释攻击与利他？</b>|攻击：资源竞争、地位、配偶竞争、保护亲属；利他：亲缘选择、互惠、群体选择。批评：适应主义故事难证伪、忽视文化与情境、基因决定论风险。<br><u>提示：评价进化解释时，问“能否提出可检验预测”，而不是只讲故事。</u>|社会心理学::第5章 社会行为
+<b>#S092 ★ 什么是宣泄假说？研究支持吗？</b>|宣泄假说认为攻击能量可以通过攻击或替代性发泄释放，从而减少后续攻击。研究并不支持：发泄可能增加攻击性认知和习惯化，尤其是报复和攻击性榜样。<br><u>提示：情绪调节更有效的是认知重评、离开情境、放松与问题解决。</u>|社会心理学::第5章 社会行为
+<b>#S093 ★★ 社会行为研究中的“情境”为何重要？</b>|同一人在不同情境下行为不同；情境的规范、线索、他人存在、责任分配和时间压力会显著改变行为。米尔格拉姆、阿希、旁观者效应都说明情境的力量。<br><u>提示：面试谈“人格与情境”时，可引米歇尔情境论与交互作用论。</u>|社会心理学::第5章 社会行为
+<b>#S094 ★★★ 什么是态度？它由哪些成分构成？</b>|态度是对特定对象（人、群体、事件、观念）相对稳定的评价性反应倾向。ABC 成分：认知（信念与知识）、情感（好恶评价）、行为倾向（行动准备）。<br>特点：对象性、稳定性、评价性、内隐性；态度不等同于行为。|社会心理学::第6章 态度与偏见
+<b>#S095 ★★ 态度有哪些功能？</b>|卡茨：①适应或功利功能（获得奖励、避免惩罚）；②自我防御功能（保护自尊、减少焦虑）；③价值表达功能（表达核心价值观与身份）；④知识或认知功能（组织信息、理解世界）。<br>应用：理解消费者态度、政治态度、群体偏见。|社会心理学::第6章 态度与偏见
+<b>#S096 ★★★ 态度一定能预测行为吗？拉皮埃尔研究说明了什么？</b>|拉皮埃尔（1934）：携中国夫妇旅行，餐馆和旅馆实际接待良好，但事后问卷显示多数表示不欢迎中国人。说明态度与行为可能不一致。<br>影响因素：态度具体性、可及性、强度、稳定性、情境压力、行为成本、自我监控、社会规范。<br>计划行为理论：态度、主观规范、知觉行为控制→行为意图→行为。|社会心理学::第6章 态度与偏见
+<b>#S097 ★★ 什么是计划行为理论？</b>|阿耶兹：行为意图是行为的最直接预测变量；意图由态度（对行为的评价）、主观规范（重要他人期望）、知觉行为控制（自认执行难易）共同决定；知觉行为控制也可直接影响行为。<br>应用：健康行为、环保行为、学习计划。<br><u>提示：批评：意图—行为差距大，习惯和情感因素常被低估。</u>|社会心理学::第6章 态度与偏见
+<b>#S098 ★★ 态度是如何形成的？</b>|经典条件反射：与正面或负面刺激配对形成评价；操作条件反射：态度表达得到强化；观察学习：模仿父母、同伴、媒体；直接经验：接触对象形成态度；社会比较与参照群体；文化与社会规范。<br>应用：广告、品牌、政治社会化。|社会心理学::第6章 态度与偏见
+<b>#S099 ★★★ 霍夫兰耶鲁说服模型包括哪些要素？</b>|说服者（来源）：可信度、专业性、可靠性、吸引力、相似性、意图；信息：论据质量、恐惧诉求、双面论证、框架、顺序；渠道：面对面、媒体、传播方式；受众：卷入度、动机、能力、人格、前置态度。<br>特点：强调态度改变的外部沟通变量；后续认知取向补充了受众主动加工。|社会心理学::第6章 态度与偏见
+<b>#S100 ★★★ 精细加工可能性模型（ELM）的核心是什么？</b>|佩蒂与卡乔波：说服有两条路径。中心路径：受众动机和能力高，仔细加工论据质量，态度改变持久、抗反驳；边缘路径：动机或能力低，依赖启发线索（专家、吸引力、数量、情绪），态度改变短暂、易变。<br>调节变量：卷入度、知识、认知需求、时间压力、情绪。<br><u>易错：中心与边缘不是信息类型，而是加工深度；同一信息可被两条路径加工。</u>|社会心理学::第6章 态度与偏见
+<b>#S101 ★★ 恐惧诉求如何有效说服？</b>|中等程度恐惧最有效；高恐惧若缺乏可行建议会导致否认或回避。有效要素：威胁严重性、易感性、反应效能（建议有效）、自我效能（我能做到）；例如戒烟广告配具体戒烟热线。<br><u>提示：恐惧诉求的关键不是吓人，而是“吓到之后知道怎么办”。</u>|社会心理学::第6章 态度与偏见
+<b>#S102 ★★ 单面论证与双面论证如何选择？</b>|单面论证只呈现支持一方；双面论证同时呈现正反并反驳。受众初始同意、教育程度低、单向传播时单面更好；受众初始反对、教育程度高、可能接触反信息时双面更有效、更抗反驳。<br>经典：霍夫兰二战宣传研究。|社会心理学::第6章 态度与偏见
+<b>#S103 ★★★ 认知失调理论的核心是什么？</b>|费斯汀格：当个体同时持有两个不一致的认知，或行为与态度不一致时，会产生心理不适（失调），并试图减少失调：改变行为、改变认知、增加新认知、贬低信息来源、选择性接触信息。<br>关键条件：行为是自由选择的、有承诺、有不可逆性、后果可预见、引起不适。<br><u>提示：失调是“言行不一”时最典型，但也可来自决策后或努力付出。</u>|社会心理学::第6章 态度与偏见
+<b>#S104 ★★★ 不充分理由实验说明了什么？</b>|费斯汀格与卡尔史密斯（1959）：让被试完成枯燥任务后撒谎说有趣。获得1美元者比获得20美元者更认为任务有趣。<br>解释：1美元不足以成为外部理由，产生失调，被试改变态度使行为合理化；20美元提供充分外部理由，无失调。<br>意义：外部奖励过强会抑制态度改变；认知失调是主动合理化过程。|社会心理学::第6章 态度与偏见
+<b>#S105 ★★ 努力合理化效应是什么？</b>|阿伦森与米尔斯（1959）：加入团体需经历严格筛选或尴尬程序的人，比容易加入者更认为团体有价值。<br>解释：付出越多，失调越大，个体会提高对团体的评价来合理化付出。<br>应用：入会仪式、军训、消费会员。<br><u>提示：与“沉没成本”相关，但强调态度改变而非仅继续投入。</u>|社会心理学::第6章 态度与偏见
+<b>#S106 ★★ 决策后失调如何表现？</b>|做出选择后，个体会贬低未选选项、提高对已选选项的评价，以减少后悔和失调；不可逆、重要性高、选项相似时更强。<br>应用：消费者购后满意、投票、择校。<br><u>提示：决策前信息搜索更开放，决策后更偏向确认已选。</u>|社会心理学::第6章 态度与偏见
+<b>#S107 ★★ 自我知觉理论与认知失调理论如何区分适用条件？</b>|自我知觉理论适用于态度不清楚、行为轻微、无强烈冲突时，个体像旁观者推断自己的态度；认知失调适用于态度明确、行为与态度冲突、自由选择且产生不适时，个体会改变态度以减少不适。<br><u>提示：面试时用“态度强度”和“是否产生不适”两个条件区分。</u>|社会心理学::第6章 态度与偏见
+<b>#S108 ★★ 什么是态度免疫与心理抗拒？</b>|态度免疫（麦圭尔）：先让个体接触弱化版的反面论点和反驳，使其对后续强说服产生“抗体”。<br>心理抗拒（布雷姆）：当自由或选择权受威胁时，个体会产生反抗动机，更坚持原有选择；审查、禁止、强推常引发逆反。<br>应用：预防吸烟、广告、公共沟通。|社会心理学::第6章 态度与偏见
+<b>#S109 ★★★ 偏见、刻板印象与歧视有何区别？</b>|刻板印象：对群体的认知性信念（常过度概括、固定化）；偏见：对群体的负面或正面评价和情感；歧视：针对群体的不公正行为。<br>关系：刻板印象为偏见提供认知基础，偏见可能导致歧视，但三者不必同时出现。<br><u>易错：三者分别是认知、情感、行为，不要混答。</u>|社会心理学::第6章 态度与偏见
+<b>#S110 ★★★ 偏见的主要来源有哪些？</b>|①社会学习：父母、同伴、媒体、文化规范；②认知：社会分类、内群体偏好、外群体同质效应、刻板印象、归因偏差；③动机：现实冲突理论（竞争资源）、社会认同理论（自尊与群际比较）、权威人格、系统正当化；④制度与文化：结构性不平等、刻板印象传播。<br><u>提示：面试题“如何减少偏见”要先归类来源，再对应干预。</u>|社会心理学::第6章 态度与偏见
+<b>#S111 ★★ 社会认同理论如何解释偏见？</b>|泰弗尔与特纳：①社会分类（我群与他群）；②社会认同（从群体获得自我概念和自尊）；③社会比较（内群体优于外群体）。即使是最小群体，被试也偏向内群、贬低外群。<br>评价：解释内群体偏好和群际偏见；局限是低估现实利益冲突和个体差异。|社会心理学::第6章 态度与偏见
+<b>#S112 ★★ 现实冲突理论与罗伯斯洞穴实验说明了什么？</b>|谢里夫等（1954）：两组男孩在夏令营先竞争稀缺资源，产生敌意；设置共同目标（合作修水渠、修车）后敌意下降。<br>现实冲突理论：群体间偏见来自对有限资源、权力、地位的竞争；共同目标与合作能减少冲突。<br><u>提示：联系接触假说：合作需要平等地位和制度支持。</u>|社会心理学::第6章 态度与偏见
+<b>#S113 ★★ 外群体同质效应与终极归因错误是什么？</b>|外群体同质效应：认为外群体成员彼此更相似、内群体更多样（“他们都一样”）；原因：信息少、类别化、内群体个体化加工。<br>终极归因错误（佩蒂格鲁）：解释外群体负面行为归因于群体特质，解释内群体同样行为归因于情境。<br><u>提示：这是基本归因错误的群际版本。</u>|社会心理学::第6章 态度与偏见
+<b>#S114 ★★ 权威人格与偏见有什么关系？</b>|阿多诺等：权威人格特征包括对权威的顺从、对下属的敌意、僵化思维、对模糊的不能容忍、传统价值观；与种族偏见相关。<br>评价：贡献是关注人格动机；局限是测量偏差（F量表）、忽视情境与社会结构、样本偏差。|社会心理学::第6章 态度与偏见
+<b>#S115 ★★★ 内隐偏见与外显偏见有何区别？</b>|外显偏见：能被意识到并自陈；内隐偏见：自动化、难以内省的态度联想（IAT 测量）。<br>二者可分离：有人外显平等但内隐有偏差。争议：IAT 重测信度、情境依存、是否预测个体行为；更适合群体层面研究，不宜作为个人诊断。|社会心理学::第6章 态度与偏见
+<b>#S116 ★★★ 接触假说如何减少偏见？需要哪些条件？</b>|奥尔波特：群体接触能减少偏见，但需四个条件：①平等地位；②共同目标；③合作而非竞争；④制度或权威支持。<br>佩蒂格鲁与特罗普元分析：接触与偏见负相关，效应稳定但中等；最佳是结构化接触。<br>机制：增进知识、降低焦虑、增强共情、促进跨群体友谊与自我暴露、改变群际评价。<br><u>提示：单纯把人放在一起不够，条件不满足可能加剧冲突。</u>|社会心理学::第6章 态度与偏见
+<b>#S117 ★★ 拼图课堂与共同内群体认同如何减少偏见？</b>|拼图课堂（阿伦森）：把学习材料分成拼图块，每个学生必须依赖他人才能完成任务，促进合作、平等和相互依赖。<br>共同内群体认同（Gaertner 与 Dovidio）：把“我们”和“他们”重新分类为更大的“我们”，如共同国家或人类身份；可减少偏见，但也可能掩盖真实群体差异。|社会心理学::第6章 态度与偏见
+<b>#S118 ★★ 如何减少刻板印象与偏见？</b>|①教育与社会学习：提供反刻板印象榜样、媒体素养；②认知干预：训练分类灵活性、共情、观点采择、刻板印象抑制（但可能反弹）；③群际接触：结构化、合作、共同目标；④制度与政策：反歧视法、平等机会、问责；⑤内隐偏差训练：证据有限，需配合结构性改变。<br><u>提示：只做“内隐偏见培训”效果有限，制度和接触更关键。</u>|社会心理学::第6章 态度与偏见
+<b>#S119 ★ 歧视在行为层面如何测量？</b>|自陈歧视、行为实验（招聘简历法、审计研究、假申请）、现场实验（租房、服务）、社会距离量表、工资与晋升数据。<br>优点：行为指标更接近现实；局限：伦理、生态效度、隐蔽歧视难测量。|社会心理学::第6章 态度与偏见
+<b>#S120 ★★ 刻板印象如何影响记忆与判断？</b>|刻板印象引导注意和解释、偏好确认信息、忽视不一致信息；导致记忆扭曲、归因偏差、自我实现预言；也能简化认知、节省资源。<br>应用：目击者证词、招聘、医疗诊断。<br><u>提示：刻板印象不是“看到事实”，而是“带着框架看”。</u>|社会心理学::第6章 态度与偏见
+<b>#S121 ★★ 什么是刻板印象反弹效应？</b>|试图压抑刻板印象时，若认知资源不足或后续释放，刻板印象可能反弹（更易出现）。<br>研究：Macrae 等“白熊”范式；解释：监控过程需要资源，替代想法失败。<br>启示：单纯“不要想偏见”不够，需培养替代性归因和结构化接触。|社会心理学::第6章 态度与偏见
+<b>#S122 ★★★ 人际吸引受哪些因素影响？</b>|①接近性：物理距离、曝光效应；②熟悉性；③相似性：态度、价值观、背景；④互补性：需求或角色互补；⑤外貌吸引力：晕轮、匹配假设；⑥互惠喜欢：我们喜欢喜欢我们的人；⑦能力与温暖；⑧障碍或罗密欧朱丽叶效应；⑨情境与情绪唤醒。<br><u>提示：面试问“相似还是互补”，答“多数维度相似更重要，互补在特定需求或角色上起作用”。</u>|社会心理学::第7章 人际关系
+<b>#S123 ★★ 曝光效应是什么？</b>|扎荣茨：重复接触某一刺激会提高对该刺激的喜爱程度，即使没有意识记忆；熟悉带来安全感、加工流畅性。<br>条件：初始中性或略正面；过度重复、初始负面、审美疲劳会减弱或反转。|社会心理学::第7章 人际关系
+<b>#S124 ★★ 外貌吸引力为何重要？</b>|晕轮效应使人们认为外貌好的人更聪明、善良、社交能力强；匹配假设：人们倾向与外貌相当的人配对；演化视角讨论健康和繁殖线索，文化标准差异大。<br>评价：外貌影响第一印象，但长期关系更看重相似性、温暖和互惠。|社会心理学::第7章 人际关系
+<b>#S125 ★★ 相似性与互补性在亲密关系中各起什么作用？</b>|相似性：态度、价值观、人格、兴趣相似→吸引、理解、减少冲突；长期关系更稳定。<br>互补性：需求互补（控制与顺从）、角色互补（照顾者与被照顾者）在特定关系中有作用；但“相反相吸”证据弱，互补需求可能随时间变化。|社会心理学::第7章 人际关系
+<b>#S126 ★★★ 依恋理论的基本观点是什么？</b>|鲍尔比：婴儿与照顾者的依恋是进化适应的生存机制；内部工作模型（对自己是否值得被爱、他人是否可靠的信念）影响后续关系。<br>安斯沃斯陌生情境：安全型、回避型、焦虑—矛盾型、混乱型；成人依恋（哈赞与谢弗）：安全、焦虑、回避、恐惧—回避。<br>评价：类型与维度、稳定性与变化、测量（AAI、ECR）存在争议。|社会心理学::第7章 人际关系
+<b>#S127 ★★ 成人依恋类型如何影响亲密关系？</b>|安全型：信任、亲密、冲突处理较好；焦虑型：担心被抛弃、过度寻求确认、嫉妒；回避型：强调独立、回避亲密、压抑情绪；恐惧—回避型：既渴望又害怕亲密。<br>争议：依恋类型并非固定不变，关系经历可改变；连续维度比四类型更受支持。|社会心理学::第7章 人际关系
+<b>#S128 ★★ 自我扩展模型如何解释爱情？</b>|阿伦等：人们通过亲密关系将他人的身份、资源、视角纳入自我，实现自我扩展；新关系初期扩展快、激情高，长期关系需共同新体验维持扩展感。<br>应用：约会、婚姻维持、共同活动。|社会心理学::第7章 人际关系
+<b>#S129 ★★★ 斯腾伯格的爱情三角理论是什么？</b>|爱情由亲密（情感连接、温暖）、激情（浪漫吸引、性驱力）、承诺（短期决定与长期责任）三个成分构成。<br>组合：喜欢（亲密）、迷恋（激情）、空爱（承诺）、浪漫爱（亲密加激情）、伴侣爱（亲密加承诺）、愚爱（激情加承诺）、完美爱（三者）。<br><u>提示：面试可评价：类型学直观但测量、文化适用性、成分随时间变化需纵向研究。</u>|社会心理学::第7章 人际关系
+<b>#S130 ★★ 激情爱与伴侣爱有何区别？</b>|激情爱：强烈情绪唤醒、迷恋、理想化、生理唤醒，关系早期高；伴侣爱：温暖、信任、亲密、承诺，长期关系更稳定。爱情随时间从激情转向伴侣爱，但并非必然。|社会心理学::第7章 人际关系
+<b>#S131 ★★★ 社会渗透理论如何描述关系发展？</b>|奥尔特曼与泰勒：关系发展通过自我表露逐步深入，从表浅信息到核心信息；表露的广度（话题范围）和深度（亲密程度）增加；互惠表露促进关系；退行也可能发生。<br>应用：交友、恋爱、咨询。|社会心理学::第7章 人际关系
+<b>#S132 ★★ 投资模型如何解释承诺？</b>|鲁斯布尔特：承诺由满意度、替代质量（CLalt）、投资大小决定；满意度高、替代少、投资多→承诺高；承诺预测关系维持、包容和牺牲。<br>评价：解释力强，但文化差异和长期关系中的义务规范需考虑。|社会心理学::第7章 人际关系
+<b>#S133 ★★ 亲密关系中的冲突如何产生？如何处理？</b>|冲突来源：目标、期望、价值观、资源、沟通、归因差异；破坏性模式：批评、鄙视、辩护、冷战（戈特曼四骑士）；建设性：表达需求、倾听、共情、妥协、修复尝试。<br>冲突不必然有害，适度任务冲突可促进理解；关键在于方式和归因。|社会心理学::第7章 人际关系
+<b>#S134 ★★ 嫉妒是什么？有哪些解释？</b>|嫉妒是对重要关系可能失去的复合情绪（焦虑、愤怒、悲伤）；类型：认知与情感、反应性与猜疑性；性别差异（进化：男性更在意性不忠，女性更在意情感不忠）证据不一致，社会角色和文化影响大。<br>依恋焦虑、低自尊、关系不确定性增加嫉妒。|社会心理学::第7章 人际关系
+<b>#S135 ★★★ 中国人际关系有哪些本土概念？</b>|费孝通“差序格局”：以自我为中心，按亲疏远近形成差序关系；人情：互惠、回报、情感与面子；面子：社会声望与尊严；关系：基于个人联系的社会资本；工具性与情感性关系；圈子、自己人。<br>评价：有助于理解中国社会互动，但要避免文化本质化。|社会心理学::第7章 人际关系
+<b>#S136 ★★ 网络人际关系有何特点？</b>|超人际模型（沃尔瑟）：在线交流可利用异步、选择性自我呈现、理想化，形成“超人际”亲密；弱关系扩展信息与机会；社交媒体增加联系但可能降低面对面深度。<br>问题：网络欺凌、比较焦虑、隐私、关系断裂；研究需区分平台和使用方式。|社会心理学::第7章 人际关系
+<b>#S137 ★ 孤独是什么？如何干预？</b>|孤独是主观感到社会关系不足或不满，不等于独处；类型：社会性孤独（缺乏网络）与情感性孤独（缺乏亲密）；与抑郁、健康风险相关。<br>干预：认知重构（减少负面归因）、社交技能训练、增加社会支持、正念、团体活动。|社会心理学::第7章 人际关系
+<b>#S138 ★★ 关系维护策略有哪些？</b>|积极性、开放、保证、共同活动、分享社交网络、宽恕、分担家务、冲突修复；戈特曼：5比1的积极互动与消极互动比例可预测婚姻稳定，但需谨慎应用。|社会心理学::第7章 人际关系
+<b>#S139 ★ 什么是人际吸引中的“匹配假设”？</b>|人们倾向于与自己外貌吸引力、社会地位、资源等相当的人建立关系，以避免不匹配带来的成本；高吸引力者也可能与低吸引力但其他资源高者配对（资源交换）。<br>评价：解释约会市场；局限是简化、忽视情感与长期关系。|社会心理学::第7章 人际关系
+<b>#S140 ★★ 亲密关系中的自我表露有何作用？</b>|自我表露增加亲密、信任和被理解感；表露互惠促进关系发展；但过度表露、负面表露、时机不当可能有害；文化差异影响表露规范和边界。<br>研究：表露深度与关系满意度正相关，但因果方向双向。|社会心理学::第7章 人际关系
+<b>#S141 ★ 远距离关系与网络恋爱有何研究结论？</b>|远距离关系不一定更差，部分研究显示满意度相近或更高（理想化、沟通努力）；挑战：时间差、缺乏共同活动、不确定性；网络恋爱初期信息验证和欺骗风险。<br><u>提示：别把“网恋不靠谱”当结论，要看关系过程与个体差异。</u>|社会心理学::第7章 人际关系
+<b>#S142 ★★ 亲密关系中的依恋与人格有何关系？</b>|依恋焦虑与神经质、低自尊相关；回避与低宜人性、低外倾相关；安全依恋与高宜人性、低神经质相关；大五预测关系质量但效应中等。<br><u>提示：人格与关系是双向的，关系也会改变人格和依恋。</u>|社会心理学::第7章 人际关系
+<b>#S143 ★ 爱情类型论有哪些内容？</b>|李的爱情类型论：浪漫型、游戏型、友谊型、现实型、占有型、利他型；爱情态度量表；依恋理论；自我扩展；投资模型；社会交换；文化视角（集体主义中的家庭安排与爱情）。<br>评价：西方理论多基于个体主义样本，需跨文化检验。|社会心理学::第7章 人际关系
+<b>#S144 ★★★ 社会交换理论的核心概念有哪些？</b>|奖赏、成本、结果（奖赏减成本）、比较水平（CL，个体认为应得的结果）、替代比较水平（CLalt，离开关系可得的最佳结果）、依赖（结果高于 CL 但低于 CLalt 时仍可能留下）。<br>应用：亲密关系、帮助、权力、组织交换。<br><u>提示：满意度看结果与 CL，稳定性或依赖看 CLalt。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S145 ★★ 公平理论如何解释关系？</b>|亚当斯：人们比较自己的投入产出比与他人的投入产出比；不公平产生紧张，个体通过改变投入、改变产出、改变认知或离开恢复公平。<br>类型：分配公平（结果）、程序公平（过程）、互动公平（尊重与信息）；公平与关系满意度、信任相关。|社会心理学::第8章 社会交换与社会影响
+<b>#S146 ★★ 如何评价社会交换理论？</b>|贡献：简洁、可检验，解释互惠、依赖、权力和关系维持；局限：把人视为理性经济人，忽视情感、利他、文化规范、长期关系和公平道德；CL 难以测量。|社会心理学::第8章 社会交换与社会影响
+<b>#S147 ★★★ 社会助长与社会惰化有何区别？</b>|社会助长：他人在场提高简单或熟练任务表现，降低复杂或新任务表现（扎荣茨优势反应说；评价顾虑、分心）；社会惰化：群体中个体努力下降，尤其个人贡献不可识别时（林格尔曼；责任分散、评价不足）。<br><u>易错：他人在场既可能促进也可能抑制，取决于任务难度和评价；社会惰化是群体任务中的动机损失。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S148 ★★ 从众、顺从与服从有何区别？</b>|从众：在群体压力下改变行为或信念以与群体一致，不一定有直接请求；顺从：回应直接请求而改变行为，内心可能不同意；服从：对权威命令的顺从。<br>例子：阿希线段（从众）、登门槛（顺从）、米尔格拉姆电击（服从）。|社会心理学::第8章 社会交换与社会影响
+<b>#S149 ★★★ 阿希从众实验说明了什么？</b>|阿希（1951、1956）：被试判断线段长度，在多数人给出错误答案时，约37%的回答从众，约75%的被试至少一次从众。<br>条件：群体一致、公开回答、任务难度；社会支持（一个同盟）显著降低从众；私下回答减少从众。<br>解释：信息性影响（认为他人更准）与规范性影响（害怕被排斥）。|社会心理学::第8章 社会交换与社会影响
+<b>#S150 ★★ 从众的影响因素有哪些？</b>|群体规模（约3至4人后趋于稳定）、群体一致性、社会支持、任务难度或模糊性、公开性、匿名性、文化（集体主义更高）、个性、性别（差异小）、权威与地位。<br><u>提示：从众不总是坏事，社会规范维持秩序；关键是能否独立判断。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S151 ★★ 信息性社会影响与规范性社会影响如何区分？</b>|信息性影响：当个体不确定时，把他人信息当作现实证据，导致私下接受（真正相信）；规范性影响：为获得接纳、避免排斥而公开顺从，私下可能不同意。<br>研究：谢里夫自主运动（信息性）、阿希公开实验（规范性为主）、私下回答减少从众。|社会心理学::第8章 社会交换与社会影响
+<b>#S152 ★★★ 米尔格拉姆服从实验的基本发现是什么？</b>|米尔格拉姆（1963、1974）：被试在“教师”角色中，对“学生”施加电击，在实验者命令下约65%达到最高450伏。<br>影响因素：合法权威、权威接近与监督、受害者距离、缓冲（隔着墙）、群体支持或反抗、渐进承诺。<br>伦理争议：欺骗、心理压力、退出权；但揭示了普通人在强情境中的服从。|社会心理学::第8章 社会交换与社会影响
+<b>#S153 ★★ 如何解释米尔格拉姆实验的服从？</b>|合法权威与权威解释责任；渐进承诺与脚本（从15伏开始）；代理状态（把责任交给实验者）；情境规范；受害者的非人化或距离；社会支持的反抗榜样。<br>批评：样本偏差、实验者偏差、部分档案分析质疑实际服从率；伦理上不可重复。|社会心理学::第8章 社会交换与社会影响
+<b>#S154 ★★★ 顺从的经典技术有哪些？</b>|①登门槛：先小请求后大请求（弗里德曼与弗雷泽）；②留面子或以退为进：先大请求被拒后小请求（西奥迪尼）；③低球技术：先承诺后提高成本；④互惠：先给好处再请求；⑤承诺与一致；⑥社会证明；⑦喜好；⑧权威；⑨稀缺。<br>解释：自我知觉、互惠规范、一致性压力、参照信息。|社会心理学::第8章 社会交换与社会影响
+<b>#S155 ★★★ 西奥迪尼的影响力六原则是什么？</b>|互惠、承诺与一致、社会证明、喜好、权威、稀缺。<br>每项配防御：识别意图、延迟决定、要求证据、拒绝不合理请求。后来作者增加“共同体（unity）”作为第七原则。<br><u>提示：六原则是经典版；新版增加共同体原则。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S156 ★★ 社会规范有哪些类型？如何用规范促进行为？</b>|描述性规范：人们实际上怎么做；命令性规范：人们应该怎么做；规范焦点理论（西奥迪尼）：突出描述性规范常更有效（如“多数人节约能源”），但需避免“多数人不环保”的负面暗示。<br>应用：环保、投票、健康行为、税收遵从。|社会心理学::第8章 社会交换与社会影响
+<b>#S157 ★★ 心理抗拒理论是什么？</b>|布雷姆：当个体感到自由被剥夺或威胁时，会产生恢复自由的动机，表现为拒绝建议、选择被禁止选项、贬低说服者。<br>应用：禁止广告、逆反心理、青少年冒险、强制干预；减少抗拒：提供选择、尊重自主、解释理由。|社会心理学::第8章 社会交换与社会影响
+<b>#S158 ★★★ 社会影响如何影响网络行为？</b>|网络去抑制（匿名、不可见、异步）使攻击或披露增加；算法推荐导致信息茧房与回音室，强化群体极化；社会证明（点赞、转发）影响态度；网络动员降低参与成本；平台设计改变规范。<br>争议：回音室效应大小、算法责任、因果关系需研究。<br><u>提示：第五版新增互联网与AI议题，可联系青少年和网络暴力。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S159 ★★★ 人工智能对社会心理有哪些影响？</b>|拟人化：人们把 AI 当作有意图、有情感的存在；算法偏见：训练数据反映并放大社会偏见；自动化偏误：过度信任算法；AI 陪伴与孤独、信任、自主性；人机互动中的自我表露与印象管理。<br>研究问题：AI 是否改变社会规范、关系与自我？需要伦理和可检验设计。|社会心理学::第8章 社会交换与社会影响
+<b>#S160 ★★ 社会助长理论有哪些解释？</b>|优势反应说（扎荣茨）：他人在场提高唤醒，增强主导或优势反应，简单任务表现更好、复杂任务更差；评价顾虑说；分心冲突说；注意资源分配。<br>研究：特里普利特自行车和绕线实验；社会助长与社会抑制。|社会心理学::第8章 社会交换与社会影响
+<b>#S161 ★★ 社会惰化如何减少？</b>|明确个人责任与可识别贡献、任务有意义、群体规模小、发挥个人专长、外部监督、同伴评价、奖励与目标设定、增强群体凝聚力。<br><u>提示：群体任务设计比“多招人”重要。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S162 ★★ 什么是社会影响中的“少数派影响”？</b>|莫斯科维奇：少数派若保持一致、坚持、自信、灵活，能改变多数；少数派提供替代观点，促进创造性思维；与从众不同，少数派影响常表现为直接与间接、公开与私下差异。<br><u>提示：从众研究多数压力，少数派研究创新与社会变迁。</u>|社会心理学::第8章 社会交换与社会影响
+<b>#S163 ★★ 权力如何影响社会行为？</b>|权力基础（French 与 Raven）：奖赏、强制、合法、专家、参照、信息权力；高权力者更倾向行动、抽象思维、忽视他人视角、去抑制；高权力也促进目标追求和冒险。<br>“权力悖论”：带来行动力与自控，也带来腐蚀和共情下降。|社会心理学::第8章 社会交换与社会影响
+<b>#S164 ★★ 社会交换理论如何解释权力？</b>|依赖—权力：A 对 B 的权力取决于 B 对 A 资源的依赖程度和替代资源质量；替代少、资源重要→权力大；权力使用影响公平与关系稳定。|社会心理学::第8章 社会交换与社会影响
+<b>#S165 ★★ 什么是互惠规范？</b>|我们应该回报他人给予的好处；互惠可以是直接或间接、即时或延迟；跨文化普遍但形式不同；先给好处可提高顺从（互惠原则）。<br>应用：免费试吃、礼物、谈判让步。|社会心理学::第8章 社会交换与社会影响
+<b>#S166 ★★ 承诺与一致原则如何影响行为？</b>|人们倾向保持行为、言语与自我形象一致；一旦做出承诺（尤其公开、主动、努力），后续更可能坚持；低球技术利用此。<br>应用：投票承诺、健身承诺、销售；防御：识别小承诺的后续捆绑。|社会心理学::第8章 社会交换与社会影响
+<b>#S167 ★★ 社会影响研究有哪些伦理争议？</b>|米尔格拉姆、阿希等使用欺骗、诱导压力；当代伦理要求知情同意、最小风险、事后解释、退出权；但强情境研究仍可能造成心理不适；替代方法：档案、自然实验、伦理审查。|社会心理学::第8章 社会交换与社会影响
+<b>#S168 ★★ 什么是团体？团体有哪些类型？</b>|团体是两个或以上相互互动、相互依赖、共享目标与规范的个体集合。类型：正式或非正式、成员团体或参照团体、初级或次级团体、面对面或虚拟团体。<br>要素：互动、相互依赖、共同目标、规范、角色、凝聚力。|社会心理学::第9章 团体与领导
+<b>#S169 ★★ 团体规范、角色与凝聚力各有什么作用？</b>|规范：群体共享的行为标准，维持秩序、预测行为；角色：对特定位置的行为期望，可能产生角色冲突；凝聚力：成员相互吸引和群体归属感，影响沟通、合作与绩效，但高凝聚力若规范不良也可能导致群体思维。|社会心理学::第9章 团体与领导
+<b>#S170 ★ 塔克曼团体发展五阶段是什么？</b>|形成期（不确定、依赖）、震荡期（冲突、角色争夺）、规范期（形成规范与凝聚力）、执行期（高效合作）、解散期（任务结束、分离）。<br><u>提示：不是所有团体都线性经过，虚拟团队可能循环。</u>|社会心理学::第9章 团体与领导
+<b>#S171 ★★★ 群体极化是什么？如何解释？</b>|群体讨论后，成员初始倾向会变得更极端（冒险或保守）。解释：信息影响（讨论产生更多支持初始方向的论据）、社会比较或规范影响（为获得认同表现更极端）；群体极化也出现在网络中。<br><u>易错：群体极化不是“平均化”，而是“向初始倾向的极端移动”。</u>|社会心理学::第9章 团体与领导
+<b>#S172 ★★★ 群体思维是什么？有哪些症状？</b>|贾尼斯：高凝聚力团体在压力下为维持一致而忽视异议，导致决策缺陷。症状：无懈可击错觉、集体合理化、道德优越感、对外群体的刻板印象、直接压力、自我审查、一致错觉、心理卫士。<br>前因：高凝聚力、与外界隔离、指挥型领导、决策压力、缺乏程序。<br>预防：魔鬼代言人、外部专家、分头讨论、第二次机会、领导不先表态、匿名投票。<br><u>提示：面试常问“高凝聚力好不好”，要答“取决于规范与异议机制”。</u>|社会心理学::第9章 团体与领导
+<b>#S173 ★ 头脑风暴为什么常常不如预期？</b>|奥斯本规则：延迟评判、追求数量、鼓励新奇、组合改进。问题：评价顾虑、社会惰化、生产阻塞（一次只能一人发言）、从众；团体头脑风暴常不如同数量个人独立思考。<br>改进：名义群体技术、电子头脑风暴、先独立写再分享。|社会心理学::第9章 团体与领导
+<b>#S174 ★★ 领导理论的发展脉络是什么？</b>|特质论（领导特质，如智力、自信、外向，但预测弱）→行为论（任务导向与关系导向；俄亥俄、密歇根）→权变论（费德勒、路径—目标、情境领导）→新领导理论（变革型、交易型、魅力型、服务型、伦理型）。<br>趋势：从“领导者是谁”到“行为、情境、追随者与关系”。|社会心理学::第9章 团体与领导
+<b>#S175 ★★★ 费德勒权变模型的核心是什么？</b>|领导效能取决于领导风格与情境控制的匹配。领导风格：任务导向（LPC低）与关系导向（LPC高）；情境控制由领导—成员关系、任务结构、职位权力决定。最有利和最不利情境→任务导向更有效；中等有利→关系导向更有效。<br><u>提示：LPC 量表低分是任务导向，高分是关系导向，容易记反。</u>|社会心理学::第9章 团体与领导
+<b>#S176 ★★ 领导—成员交换理论（LMX）是什么？</b>|领导与不同下属发展不同质量的关系：圈内成员获得更多信任、支持和资源，圈外成员较少；高质量 LMX 与工作满意度、绩效、组织公民行为相关；过程强调角色协商和互惠。<br>批评：可能造成不公平和圈子文化。|社会心理学::第9章 团体与领导
+<b>#S177 ★★ 变革型领导与交易型领导有何区别？</b>|交易型领导：基于交换和奖惩，关注任务、监控、例外管理；变革型领导：愿景激励、智力激发、个性化关怀、理想化影响，激发超越个人利益的动机；变革型常建立在交易型基础上，效果受文化和情境影响。<br>评价：测量相关、绩效归因、魅力型领导的阴暗面。|社会心理学::第9章 团体与领导
+<b>#S178 ★ 团体沟通网络有哪些类型？</b>|中心化网络（轮式、星式）：效率高、领导集中，适合简单任务；去中心化网络（链式、全通道）：满意度高、适应复杂任务，但协调成本高；虚拟团队依赖网络工具，需信任与规范。<br><u>提示：沟通网络与任务复杂度匹配。</u>|社会心理学::第9章 团体与领导
+<b>#S179 ★★ 团体中的任务冲突与关系冲突有何区别？</b>|任务冲突：关于任务、观点、方案的争论，适度可提高决策质量、减少群体思维；关系冲突：人际情绪、敌意，通常损害绩效和满意度。关键是把冲突控制在任务层面，建立安全表达规范。|社会心理学::第9章 团体与领导
+<b>#S180 ★★★ 什么是社会惰化与搭便车？如何在团体中避免？</b>|社会惰化：个体在团体中减少努力；搭便车：享受团体成果但不付出。避免：可识别个人贡献、明确责任、缩小团体、任务有意义、增加监督与反馈、建立公平规范。|社会心理学::第9章 团体与领导
+<b>#S181 ★★ 团体决策有哪些常见偏差？</b>|群体思维、群体极化、社会惰化、承诺升级（继续错误项目）、信息分享偏差（偏好共享信息、忽视独特信息）、权威影响、从众压力。<br>改进：结构化程序、异议角色、匿名投票、外部信息、预演失败。|社会心理学::第9章 团体与领导
+<b>#S182 ★ 什么是承诺升级？如何避免？</b>|承诺升级：即使项目失败，仍继续投入资源以证明先前决策正确；原因：沉没成本、自我辩护、社会压力、领导面子。<br>避免：事前设定退出标准、独立审计、更换决策者、关注新信息。|社会心理学::第9章 团体与领导
+<b>#S183 ★ 领导力中的性别差异研究怎么说？</b>|元分析：男女领导风格差异小，女性略偏民主或参与式、变革型，男性略偏指导式；评价存在双重标准（女性更严厉评价、角色不一致）；差异受情境、行业、文化调节。玻璃天花板与结构性因素更重要。|社会心理学::第9章 团体与领导
+<b>#S184 ★ 虚拟团队有何特点与挑战？</b>|优势：跨地域、灵活性、多元信息；挑战：沟通异步、信任建立慢、社会惰化、文化差异、技术故障、工作与生活边界；对策：明确目标与角色、定期沟通、建立规范、选择合适媒体、线下见面。|社会心理学::第9章 团体与领导
+<b>#S185 ★ 什么是参照群体？</b>|个体用来比较和评价自己的群体（家庭成员、同伴、榜样群体）；参照群体影响态度、消费、自我评价；可以是成员群体，也可以是非成员群体（向往群体或排斥群体）。|社会心理学::第9章 团体与领导
+<b>#S186 ★★ 团体凝聚力与绩效是什么关系？</b>|通常正相关，但受群体规范、任务相互依赖、领导、群体规模影响；高凝聚力加高绩效规范→高绩效；高凝聚力加低规范→可能更低；凝聚力也可能导致从众和群体思维。|社会心理学::第9章 团体与领导
+<b>#S187 ★★★ 什么是健康心理学？生物心理社会模型是什么？</b>|健康心理学研究心理、行为与社会因素如何影响健康、疾病和医疗；生物心理社会模型（Engel）认为健康由生物、心理、社会三方面交互决定，反对单纯生物医学模式。<br>应用：压力管理、健康行为、医患沟通、慢性病适应。|社会心理学::第10章 健康心理学
+<b>#S188 ★★★ 压力是什么？拉扎罗夫的认知评价模型如何解释？</b>|压力是个体与环境之间关系的评价过程，当环境要求超出个体资源并威胁幸福时产生。初级评价：判断事件是伤害、威胁或挑战；次级评价：评估应对资源；再评价：根据新信息调整。<br><u>提示：同一事件对不同人压力不同，关键在认知评价和资源。</u>|社会心理学::第10章 健康心理学
+<b>#S189 ★★ 塞利的一般适应综合征（GAS）三阶段是什么？</b>|警觉期（战斗或逃跑、交感兴奋）、抵抗期（适应、皮质醇等）、衰竭期（资源耗竭、疾病）。<br>贡献：强调压力反应的系统性；局限：忽略认知评价、个体差异、压力源类型。|社会心理学::第10章 健康心理学
+<b>#S190 ★ 常见压力源有哪些？如何测量？</b>|压力源：生活事件（社会再适应量表）、日常麻烦、创伤、慢性压力（工作、照顾、贫困）、环境压力；测量：生活事件量表、感知压力量表（PSS）、每日经验抽样、生理指标（皮质醇、心率变异性）。<br><u>提示：生活事件量表计分与健康相关，但个体主观评价很重要。</u>|社会心理学::第10章 健康心理学
+<b>#S191 ★★ 应对方式有哪些？哪种更有效？</b>|问题聚焦应对（解决问题、计划、寻求信息）与情绪聚焦应对（宣泄、回避、认知重评、寻求支持）；逃避应对短期缓解、长期可能更差；应对灵活性：根据情境选择合适策略最健康。<br>评价：没有“万能应对”，要匹配压力源可控性。|社会心理学::第10章 健康心理学
+<b>#S192 ★★ 社会支持如何影响健康？</b>|类型：情感支持、工具支持、信息支持、评价支持；主效应模型：社会支持普遍有益；缓冲模型：高压力时保护作用更明显；机制：降低生理应激、促进健康行为、增强控制感、提供意义。<br><u>提示：支持不是越多越好，支持质量、匹配和支持网络重要。</u>|社会心理学::第10章 健康心理学
+<b>#S193 ★★★ 人格与健康有什么关系？</b>|A型行为：竞争、时间紧迫、敌意；敌意成分与冠心病风险更相关，而非整个A型；C型（压抑情绪）与癌症关系证据弱；乐观、尽责性、坚韧性与健康行为、较低风险相关；神经质与压力反应、症状报告相关。<br><u>提示：不要把复杂疾病简单归因于“癌症人格”，证据不足。</u>|社会心理学::第10章 健康心理学
+<b>#S194 ★★ 健康行为理论有哪些？</b>|健康信念模型（易感性、严重性、收益、障碍、行动线索、自我效能）；计划行为理论；跨理论模型（前意向、意向、准备、行动、维持）；HAPA 模型（意向形成、意向—行为差距、行动计划、应对计划、自我效能）。<br>应用：戒烟、运动、筛查、服药依从。|社会心理学::第10章 健康心理学
+<b>#S195 ★★ 如何促进健康行为？</b>|实施意图（如果—那么计划）、自我监测、目标设定、社会支持、环境设计（默认选项、便利性）、激励与反馈、自我效能、社会规范沟通、移动健康干预。<br><u>提示：行为改变不是“意志力”问题，环境与习惯设计很关键。</u>|社会心理学::第10章 健康心理学
+<b>#S196 ★★ 什么是儒家式应对？它有何特点？</b>|第五版新增：儒家文化中的应对强调修身、克己、尽人事听天命、关系和谐、忍耐与道德修养；面对压力时既主动修养与尽责，也接受不可控结果；与西方问题聚焦或情绪聚焦应对有交叉，但更重伦理与关系。<br><u>提示：面试可把它作为本土应对研究，评价其测量与文化边界。</u>|社会心理学::第10章 健康心理学
+<b>#S197 ★★ 积极情绪、正念与健康有什么关系？</b>|积极情绪扩展认知与行动、建构社会资源、缓冲压力；正念（注意当下、不评判）与降低焦虑、改善情绪调节相关；效应量中等，干预研究需注意方法质量与对照。<br><u>提示：不要把正念说成万能，要讲证据强度和适用人群。</u>|社会心理学::第10章 健康心理学
+<b>#S198 ★ 医患沟通与治疗依从性受什么影响？</b>|信息清晰、共情、共享决策、信任、患者参与、文化语言匹配；医患沟通不良导致误解、依从性低、满意度低；健康素养、污名、费用和可及性也影响依从。<br><u>提示：社会心理学在医疗中的应用，可联系态度改变与说服。</u>|社会心理学::第10章 健康心理学
+<b>#S199 ★★★ 什么是文化心理学？它与跨文化心理学有何区别？</b>|文化心理学研究文化与心理的相互建构，强调心理过程受文化情境塑造；跨文化心理学比较不同文化中的心理现象，检验普遍性与差异。方法不同：跨文化常比较均值，文化心理更重视意义、情境和过程。<br><u>提示：文化不是外部变量，而是心理的一部分。</u>|社会心理学::第11章 文化心理学
+<b>#S200 ★★ 霍夫斯泰德文化维度有哪些？</b>|个体主义与集体主义、权力距离、不确定性规避、男性气质与女性气质、长期取向与短期取向、放纵与约束；经典为六维。<br>应用：跨文化管理、沟通、组织；批评：国家层面均值不能代表个体、样本（IBM员工）、生态谬误。|社会心理学::第11章 文化心理学
+<b>#S201 ★★★ 自我建构研究有哪些证据与争议？</b>|马库斯与北山：独立自我强调自主、独特、个人目标；互依自我强调关系、角色、和谐；影响自我描述、归因、情绪、动机、自我提升与自我批评、关系。经典比较：美国与日本。<br>证据：二十句测验、自我提升偏差、归因差异、脑成像与文化启动；争议：文化内差异、情境启动、全球化、测量等值性、二元对立简化。|社会心理学::第11章 文化心理学
+<b>#S202 ★★ 水平与垂直个体主义、集体主义如何区分？</b>|特里安迪斯：水平个体主义（平等、独立）、垂直个体主义（等级、竞争）；水平集体主义（平等、内群和谐）、垂直集体主义（内群等级、服从）。四类影响合作、地位、面子与冲突。<br><u>提示：把“个体主义等于独立”“集体主义等于和谐”过于简单，垂直与水平更细。</u>|社会心理学::第11章 文化心理学
+<b>#S203 ★★★ 东西方思维差异有哪些研究证据？</b>|尼斯贝特等：整体思维与分析思维；注意：东亚更多注意背景与关系，西方更多注意焦点对象；归因：东亚更多情境归因；分类：按关系与按类别；推理：辩证与形式逻辑；起源：哲学、社会结构、语言。<br>评价：效应量中等、样本代表性和可重复性；文化内差异大。|社会心理学::第11章 文化心理学
+<b>#S204 ★★ 文化如何影响归因与自我服务偏差？</b>|东亚更倾向情境归因、自我批评、较少自我提升；北美更倾向内部归因、自我提升、个人主义；但差异受情境、领域、测量和现代化影响。<br><u>提示：联系基本归因错误的文化差异。</u>|社会心理学::第11章 文化心理学
+<b>#S205 ★ 文化如何影响情绪？</b>|情绪表达规则（展示规则）、情绪抑制与表达、自我意识情绪、情感价值（理想情感：北美偏高唤醒积极，东亚偏低唤醒平和）；情绪识别受文化影响；情绪调节策略差异。<br>评价：跨文化情绪普遍性与建构论之争。|社会心理学::第11章 文化心理学
+<b>#S206 ★★ 中国人的批判性思维有何特点？</b>|第五版新增：中国学者相关研究发现，中国学生的批判性思维并非“缺失”，而受儒家传统、关系和谐、辩证思维、教育方式影响，表现方式与西方不同；测量工具需文化适配；教育干预可提升。<br>评价：避免“文化缺陷”叙事，区分能力、倾向与表达情境。|社会心理学::第11章 文化心理学
+<b>#S207 ★★★ 儒家式应对与君子人格是什么？</b>|儒家式应对：通过修身、克己、尽责、关系和谐、尽人事听天命应对压力；君子人格：以仁、义、礼、智、信为核心理想人格，强调道德修养、责任、节制与终身学习。<br>研究：本土量表、与心理健康和应对的关系；评价：文化特异性与普适性。|社会心理学::第11章 文化心理学
+<b>#S208 ★★ 差序格局与关系主义如何影响社会行为？</b>|费孝通：差序格局以自我为中心，按亲疏远近分配信任、资源与义务；关系主义：关系网络是社会资本，讲究人情、面子、互惠；影响合作、组织、冲突处理与心理健康。<br><u>提示：可联系中国人际关系一章，避免文化本质化。</u>|社会心理学::第11章 文化心理学
+<b>#S209 ★★ 文化适应有哪些策略？</b>|贝里：整合（保持原文化并接触新文化）、同化（放弃原文化并接触新文化）、分离（保持原文化但不接触）、边缘化（既不保持也不接触）；整合通常适应最好；受个人、群体、社会政策影响。<br><u>提示：文化适应压力、歧视、社会支持是调节因素。</u>|社会心理学::第11章 文化心理学
+<b>#S210 ★★ 跨文化研究如何保证等值性？</b>|构念等值、测量等值（翻译回译、测量不变性）、方法等值、样本等值；避免生态谬误；文化启动与情境抽样；多方法（自陈、行为、生理）；预注册与开放数据。<br><u>提示：不能直接把西方量表翻译后比较均值。</u>|社会心理学::第11章 文化心理学
+<b>#S211 ★ 文化、自我与健康行为有何关系？</b>|文化影响健康信念、污名、求助方式、医患沟通、应对；集体主义中家庭和社会支持重要，个人主义中自主与自我效能重要；文化适配干预更有效。<br><u>提示：健康行为理论多源于西方，需检验文化适用性。</u>|社会心理学::第11章 文化心理学
+<b>#S212 ★ 全球化与互联网如何影响文化心理？</b>|全球化带来文化接触、文化混搭、身份协商；互联网既促进全球连接也强化本地认同；平台算法可能放大文化差异或刻板印象；研究需区分使用方式、内容与情境。<br><u>提示：第五版新增互联网议题，可联系文化认同。</u>|社会心理学::第11章 文化心理学
+<b>#S213 ★ 本土心理学与普适心理学有何争论？</b>|本土心理学强调研究特定文化中的心理现象，使用本土概念与方法；普适心理学追求跨文化普遍规律。争论：文化特异性与普遍性；本土研究可检验西方理论、丰富理论。<br>评价：不是非此即彼，而是“普遍性假设需跨文化检验”。|社会心理学::第11章 文化心理学
+<b>#S214 ★ 文化心理学对人格研究有什么启示？</b>|人格特质跨文化有一定普遍性（大五），但特质表达、自我概念、理想人格、评鉴方式受文化影响；本土人格概念（君子人格、人情、面子）补充西方模型；避免把西方量表当作唯一标准。<br><u>提示：可连接人格心理学“人格与文化”。</u>|社会心理学::第11章 文化心理学
+<b>#S215 ★★★ 积极心理学是什么？它的研究范围有哪些？</b>|塞利格曼与契克森米哈伊（2000）：研究人类优势与美德、积极情绪、积极关系、意义与成就，促进幸福和良好生活；不是否认负面，而是纠正心理学过度关注病理的偏向。<br>范围：积极体验、积极人格、积极关系、积极制度与应用。<br>评价：贡献与批评（过度乐观、文化偏见、方法质量）。|社会心理学::第12章 积极心理学
+<b>#S216 ★★★ 主观幸福感与心理幸福感有何区别？</b>|主观幸福感（SWB）：生活满意度、积极情绪、消极情绪（享乐取向）；心理幸福感（Ryff）：自我接受、积极关系、自主、环境掌控、生活目标、个人成长（实现取向）。<br>两者相关但不同；幸福不仅是快乐，也包括意义与成长。|社会心理学::第12章 积极心理学
+<b>#S217 ★★ 幸福感的设定点理论是什么？</b>|幸福感受遗传设定点影响，生活事件后趋于回归；但重大事件、慢性压力和主动干预可长期改变；适应不是完全，贫困、丧失、慢性疾病影响长期幸福。<br>评价：设定点理论解释稳定性，但不应否认改变可能。|社会心理学::第12章 积极心理学
+<b>#S218 ★★★ 积极情绪的扩展—建构理论是什么？</b>|弗雷德里克森：积极情绪扩展注意和认知—行动范围，促进探索、创造、社交，进而建构持久的个人资源（身体、智力、社会、心理），形成上升螺旋；消极情绪则窄化行动范围。<br>应用：正念、感恩、积极关系、韧性。|社会心理学::第12章 积极心理学
+<b>#S219 ★★★ 心流是什么？产生条件有哪些？</b>|契克森米哈伊：心流是高度投入、忘我的最佳体验。条件：挑战与技能平衡、明确目标、即时反馈、注意力集中、控制感、时间扭曲、自我意识消失、活动本身有奖赏。<br>应用：学习、工作、运动、游戏设计；批评：挑战—技能模型测量和因果。|社会心理学::第12章 积极心理学
+<b>#S220 ★★ VIA 性格优势与美德有哪些？</b>|彼得森与塞利格曼：6种美德（智慧、勇气、仁爱、正义、节制、超越）及24项性格优势；研究优势的使用与幸福、韧性、学业和工作表现相关；跨文化研究支持一定普遍性，但结构与排序有差异。<br>应用：优势识别、积极干预。|社会心理学::第12章 积极心理学
+<b>#S221 ★★ 习得性乐观与解释风格是什么？</b>|塞利格曼：乐观可以通过学习形成；悲观解释风格把坏事归为永久的、普遍的、个人的，把好事归为暂时的、具体的、外部的；乐观则相反。<br>应用：归因再训练、抑郁预防；注意“现实乐观”与“盲目乐观”区别。|社会心理学::第12章 积极心理学
+<b>#S222 ★ 希望理论是什么？</b>|斯奈德：希望等于目标导向的路径思维（找到实现目标的方法）加动力思维（相信自己能执行）；影响学业、运动、健康与应对；可测量与干预。<br><u>提示：与自我效能、乐观相关但不同，强调目标与路径。</u>|社会心理学::第12章 积极心理学
+<b>#S223 ★★ 心理韧性（复原力）是什么？</b>|个体在逆境、创伤、压力后维持或恢复功能的过程；不是少数人的特质，而是普通适应系统（支持、意义、自我调节、掌控感）的结果；保护因素与风险因素交互。<br>干预：社会支持、认知重评、问题解决、意义建构、正念。|社会心理学::第12章 积极心理学
+<b>#S224 ★ 感恩与善意干预有效吗？</b>|感恩日记、感恩信、善举实验（Emmons 与 McCullough）与积极情绪、幸福感、亲社会行为相关；效应量小到中等，短期、自陈为主；长期效果、文化差异和出版偏差需注意。<br><u>提示：积极心理学干预不是万能，需严谨对照。</u>|社会心理学::第12章 积极心理学
+<b>#S225 ★ 正念是什么？效果如何评价？</b>|正念：有意识地把注意放在当下，并以不评判的态度接纳体验；MBSR 与 MBCT 用于压力、焦虑、抑郁复发；元分析显示小到中等效果；方法质量、安慰剂、长期效果有争议。<br><u>提示：区分正念训练与宗教或哲学背景，关注机制（注意、情绪调节、自我关怀）。</u>|社会心理学::第12章 积极心理学
+<b>#S226 ★ 快乐论与实现论幸福有何区别？</b>|快乐论：幸福等于快乐最大化、痛苦最小化（主观幸福感、积极情绪）；实现论：幸福等于实现潜能、意义、德性与成长（心理幸福感、eudaimonia）。<br><u>提示：两者相关但不同，好的生活需要兼顾。</u>|社会心理学::第12章 积极心理学
+<b>#S227 ★ 积极心理学有哪些批评与局限？</b>|过度积极、忽视负面情绪和结构性不平等；西方与个体主义文化偏见；概念模糊、测量依赖自陈；干预效应量小、发表偏差、可重复性；积极心理学应结合临床、社会结构与文化。<br>评价：批评推动积极心理学向更严谨、多元发展。|社会心理学::第12章 积极心理学
+`;
+
+/* ==========================================================================
+   ② 以下是引擎，正常情况下不用改
+   ========================================================================== */
+
+const D = id => document.getElementById(id);
+const DAY = 86400000;
+const KEY = APP.key, CRAM_KEY = APP.cramKey;
+
+const now = () => Date.now();
+const pad = n => String(n).padStart(2,'0');
+function todayKey(t){ t = t || now(); const d = new Date(t);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function endOfToday(t){ t = t || now(); const d = new Date(t);
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59,999).getTime(); }
+const uid = () => 'c'+now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+function mmss(sec){ sec = Math.max(0, Math.floor(sec||0));
+  const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  return h ? h+':'+pad(m)+':'+pad(s) : m+':'+pad(s); }
+
+/* 反转义（最多四层） */
+function unesc(s){
+  s = String(s||'');
+  for (let i=0;i<4;i++){
+    const t = s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+               .replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+    if (t === s) break;
+    s = t;
+  }
+  return s;
+}
+/* 清洗行内 HTML：只保留 b/i/u/br */
+function cleanInline(html){
+  const src = unesc(html); let out = '';
+  const re = /<\/?([a-zA-Z]+)[^>]*>|([^<]+)/g;
+  const allow = {b:1,strong:1,i:1,em:1,u:1,sub:1,sup:1}; let m;
+  while ((m = re.exec(src))){
+    if (m[2] !== undefined){ out += esc(m[2]); continue; }
+    const tag = m[1].toLowerCase(), closing = m[0][1] === '/';
+    if (tag === 'br'){ if (!closing) out += '<br>'; continue; }
+    if (!allow[tag]) continue;
+    const t = tag === 'strong' ? 'b' : tag === 'em' ? 'i' : tag;
+    out += closing ? '</'+t+'>' : '<'+t+'>';
+  }
+  return out.replace(/<b>\s+/g,'<b>').replace(/\s+<\/b>/g,'</b>').replace(/(<br>\s*)+$/,'').trim();
+}
+/* 取纯文本 */
+function plain(h){
+  let s = String(h||'');
+  for (let i=0;i<4;i++){
+    const t = unesc(s.replace(/<[^>]*>/g,''));
+    if (t === s) break;
+    s = t;
+  }
+  return s.trim();
+}
+/* 判重用的归一化键：只留中英文数字 */
+function key(h){
+  return plain(h).replace(/\s+/g,'').replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g,'').toLowerCase();
+}
+function extractStar(q){
+  const m = String(q).match(/★+/);
+  return { star: m ? Math.min(3, m[0].length) : 0, q: String(q).replace(/★+/g,'') };
+}
+function extractCode(q){
+  const m = String(q).match(/^\s*#\s*([A-Za-z0-9\-]{1,12})\s*/);
+  return m ? { code: m[1], q: String(q).slice(m[0].length) } : { code:'', q:String(q) };
+}
+
+/* 索引推断 */
+function guessIndex(q, a, tags){
+  const ts = (tags||[]).join('/');
+  const qT = plain(q);
+  let subj = '';
+  for (const r of SUBJECT_RULES) if (r[0].test(ts)){ subj = r[1]; break; }
+  if (!subj) for (const r of SUBJECT_RULES) if (r[0].test(qT)){ subj = r[1]; break; }
+  if (!subj) subj = DEFAULT_SUBJECT;
+  let type = TYPES[TYPES.length-1];
+  for (const r of TYPE_RULES) if (r[1].test(qT)){ type = r[0]; break; }
+  return [TOP, subj, type];
+}
+
+/* 章节索引：有标签时用最后一个标签作第三层 */
+function chapterIndex(q, a, tags){
+  const g = guessIndex(q, a, tags);
+  if (Array.isArray(tags) && tags.length) g[2] = tags[tags.length-1];
+  return g;
+}
+
+/* 标签配色：按名字自动分配，无需配置 */
+const PALETTE = [
+  ['#EFEBFB','#6A55BE'],['#E4F1FA','#1E7EAE'],['#FCE9F1','#B84A7E'],['#FDF1DC','#B47A1B'],
+  ['#E7F0FB','#2E6BA8'],['#EAF6EE','#3E8A5B'],['#E6F4F6','#1B7A8C'],['#E2F1ED','#2A7A66'],
+  ['#E9F3E3','#4A7A36'],['#E0EFF2','#1E6B78'],['#FBE7E3','#AC3B24'],['#EEEAF9','#574AA0'],
+  ['#F8F1DE','#8A6420'],['#FDEDEC','#B85450']
+];
+function lastTag(c){
+  return (c.tags && c.tags.length) ? c.tags[c.tags.length-1] : '';
+}
+function tagHash(t){
+  let h = 0; const s = String(t||'');
+  for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0;
+  return h % PALETTE.length;
+}
+function tagColor(t){ return PALETTE[tagHash(t)][1]; }
+function tagStyle(t){ const p = PALETTE[tagHash(t)]; return 'background:'+p[0]+';color:'+p[1]; }
+const STAR_STYLE = { 3:'background:#FDECE9;color:#B3261E',
+                     2:'background:#FDF2DF;color:#A9620C',
+                     1:'background:#E8EFF7;color:#2C5A87' };
+
+/* 状态 */
+let state = { cards:[], seeded:false, seedVer:0, idxVer:0, codeVer:0, aiMute:{}, contentVer:0,
+  settings:{ dailyNew:100, mode:'srs' },
+  today:{ date:todayKey(), newCount:0, reviewed:0, seconds:0 },
+  history:{}, timerPaused:false };
+
+function ensureToday(){
+  const k = todayKey();
+  if (!state.today || state.today.date !== k)
+    state.today = { date:k, newCount:0, reviewed:0, seconds:0 };
+  if (!Number.isFinite(state.today.seconds)) state.today.seconds = 0;
+}
+function sanitizeCard(o){
+  if (!o || typeof o.q !== 'string' || typeof o.a !== 'string') return null;
+  const q = cleanInline(String(o.q).slice(0,LIM_Q));
+  const a = cleanInline(String(o.a).slice(0,LIM_A));
+  if (!plain(q) || !plain(a)) return null;
+  let idx = null;
+  if (Array.isArray(o.idx) && o.idx.length === 3) idx = o.idx.map(x => String(x).slice(0,20));
+  return {
+    id: (typeof o.id === 'string' && o.id) ? o.id : uid(),
+    q:q, a:a, tip: cleanInline(String(o.tip||'').slice(0,LIM_T)),
+    code: typeof o.code === 'string' ? o.code.slice(0,12) : '',
+    note: typeof o.note === 'string' ? o.note.slice(0, LIM_NOTE) : '',
+    hl: Array.isArray(o.hl) ? o.hl.filter(x => x && Number.isInteger(x.s) && Number.isInteger(x.e) && x.e > x.s && (x.t === 'h' || x.t === 'u')).slice(0, 60).map(x => ({ s: Math.max(0, x.s), e: x.e, t: x.t })) : [],
+    refs: Array.isArray(o.refs) ? o.refs.slice(0,6).map(x => String(x).slice(0,12)) : [],
+    tags: Array.isArray(o.tags) ? o.tags.slice(0,8).map(x => String(x).slice(0,24)) : [],
+    star: Number.isInteger(o.star) ? clamp(o.star,0,3) : 0,
+    mark: !!o.mark,
+    idx: idx, idxAuto: !!o.idxAuto,
+    stage: Number.isInteger(o.stage) ? clamp(o.stage,0,STAGE_MAX) : 0,
+    due: Number.isFinite(o.due) ? o.due : 0,
+    reps: Number.isFinite(o.reps) ? Math.max(0,Math.floor(o.reps)) : 0,
+    lapses: Number.isFinite(o.lapses) ? Math.max(0,Math.floor(o.lapses)) : 0,
+    created: Number.isFinite(o.created) ? o.created : now(),
+    lastAt: Number.isFinite(o.lastAt) ? o.lastAt : 0
+  };
+}
+function normalizeAll(){
+  let n = 0;
+  for (const c of state.cards){
+    const q = cleanInline(c.q), a = cleanInline(c.a), t = cleanInline(c.tip);
+    if (q !== c.q || a !== c.a || t !== c.tip){ c.q=q; c.a=a; c.tip=t; n++; }
+  }
+  return n;
+}
+
+/* 解析题库文本 */
+function parseSource(text, autoCode){
+  const out = [];
+  const lines = String(text).split(/\r?\n/);
+  let seq = 0;
+  for (let i = 0; i < lines.length; i++){
+    const line = lines[i].trim();
+    if (!line || /^(<br\s*\/?>|\/\/)$/i.test(line)) continue;
+    let qRaw, aRaw, meta = '';
+    if (line.indexOf('|') > -1){
+      const parts = line.split('|');
+      if (parts.length >= 3 && /::/.test(parts[parts.length-1])) meta = parts.pop();
+      qRaw = parts[0] || ''; aRaw = parts.slice(1).join('|');
+    } else if (line.indexOf('\t') > -1){
+      const parts = line.split('\t');
+      qRaw = parts[0]; aRaw = parts[1] || ''; if (parts[2]) meta = parts[2];
+    } else continue;
+
+    const st = extractStar(qRaw);
+    const aClean = cleanInline(aRaw);
+    const segs = aClean.split(/<br\s*\/?>/i);
+    const main = [], tip = [];
+    segs.forEach((s,k) => {
+      if (k > 0 && /^\s*(易错|注意|提示|误区|考点|辨析)/.test(plain(s))) tip.push(s);
+      else main.push(s);
+    });
+    const tags = meta ? meta.split('::').map(x => x.trim()).filter(Boolean) : [];
+    const cd = extractCode(plain(st.q));
+    let qNoCode = st.q;
+    if (cd.code){
+      const at = qNoCode.indexOf('#' + cd.code);
+      if (at > -1) qNoCode = qNoCode.slice(0, at) + qNoCode.slice(at + cd.code.length + 1);
+    }
+    let qc = cleanInline(qNoCode);
+    seq++;
+    const aa = main.join('<br>');
+    const c = sanitizeCard({
+      q: qc, a: aa, tip: tip.join('<br>'), tags: tags, star: st.star,
+      code: autoCode ? ('T'+String(seq).padStart(3,'0')) : cd.code,
+      idx: chapterIndex(qc, aa, tags), idxAuto: true
+    });
+    if (c) out.push(c);
+  }
+  return { cards: out };
+}
+
+let seedCache = null;
+function seedParsed(){
+  if (seedCache) return seedCache;
+  seedCache = parseSource(SEED_SOURCE, false);
+  return seedCache;
+}
+
+/* 存储 */
+let saveTimer = null, saveDirty = false;
+function save(){ saveDirty = true; if (!saveTimer) saveTimer = setTimeout(flushSave, 400); }
+function flushSave(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!saveDirty) return;
+  saveDirty = false;
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ v:1, cards:state.cards, seeded:state.seeded,
+      seedVer:state.seedVer, idxVer:state.idxVer, codeVer:state.codeVer,
+      contentVer:state.contentVer,
+      aiMute:state.aiMute,
+      settings:state.settings, today:state.today,
+      history:state.history, timerPaused:!!state.timerPaused }));
+  } catch(e){ toast('保存失败：空间不足，请先导出备份'); }
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return false;
+    const o = JSON.parse(raw);
+    if (!o || !Array.isArray(o.cards)) return false;
+    const arr = [];
+    for (const it of o.cards){ const c = sanitizeCard(it); if (c) arr.push(c); }
+    if (!arr.length && !o.seeded) return false;
+    state.cards = arr;
+    state.seeded = !!o.seeded;
+    state.seedVer = Number(o.seedVer) || 0;
+    state.idxVer = Number(o.idxVer) || 0;
+    state.codeVer = Number(o.codeVer) || 0;
+    state.contentVer = Number(o.contentVer) || 0;
+    const st = o.settings || {};
+    state.settings = { dailyNew: clamp(Number(st.dailyNew) || 100, 0, 1000),
+      mode: st.mode === 'cram' ? 'cram' : 'srs' };
+    if (o.today && o.today.date === todayKey()){
+      state.today = { date:o.today.date, newCount:Number(o.today.newCount)||0,
+        reviewed:Number(o.today.reviewed)||0, seconds:Number(o.today.seconds)||0 };
+    }
+    if (o.history && typeof o.history === 'object' && !Array.isArray(o.history)) state.history = o.history;
+    state.aiMute = {};
+    if (o.aiMute && typeof o.aiMute === 'object' && !Array.isArray(o.aiMute)){
+      for (const k in o.aiMute) if (typeof o.aiMute[k] === 'string') state.aiMute[k] = o.aiMute[k];
+    }
+    state.timerPaused = !!o.timerPaused;
+    return true;
+  } catch(e){ return false; }
+}
+/* 内容修订：按编号把题库的最新内容同步到本地卡片，保留复习进度 */
+function applyContentUpdates(){
+  if ((state.contentVer || 0) >= (APP.contentVer || 0)) return 0;
+  const byCode = new Map();
+  for (const sc of seedParsed().cards) if (sc.code) byCode.set(sc.code, sc);
+  let n = 0;
+  for (const c of state.cards){
+    const sc = byCode.get(c.code);
+    if (!sc) continue;
+    if (c.q === sc.q && c.a === sc.a && c.tip === sc.tip) continue;
+    if (c.a !== sc.a) c.hl = [];
+    c.q = sc.q; c.a = sc.a; c.tip = sc.tip;
+    c.tags = sc.tags.slice();
+    c.star = sc.star;
+    if (c.idxAuto !== false){ c.idx = sc.idx.slice(); c.idxAuto = true; }
+    n++;
+  }
+  state.contentVer = APP.contentVer;
+  return n;
+}
+
+function mergeSeed(){
+  const p = seedParsed();
+  const have = new Set(state.cards.map(c => key(c.q)));
+  let added = 0;
+  for (const c of p.cards){
+    const k = key(c.q);
+    if (!k || have.has(k)) continue;
+    if (state.cards.length >= MAX_CARDS) break;
+    state.cards.push(JSON.parse(JSON.stringify(c)));
+    have.add(k); added++;
+  }
+  state.seeded = true;
+  state.seedVer = APP.seedVer;
+  return added;
+}
+function applyIndexMigration(){
+  let n = 0;
+  for (const c of state.cards){
+    if (c.idxAuto === false) continue;
+    const g = chapterIndex(c.q, c.a, c.tags);
+    if (!c.idx || c.idx.join('|') !== g.join('|')){ c.idx = g; c.idxAuto = true; n++; }
+  }
+  state.idxVer = 1;
+  return n;
+}
+function reindexAuto(){
+  let n = 0;
+  for (const c of state.cards){
+    if (c.idxAuto === false) continue;
+    const g = chapterIndex(c.q, c.a, c.tags);
+    if (!c.idx || c.idx.join('|') !== g.join('|')){ c.idx = g; n++; }
+  }
+  return n;
+}
+
+/* 查重 */
+function findDupes(){
+  const m = new Map();
+  for (const c of state.cards){
+    const k = key(c.q);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(c);
+  }
+  const out = [];
+  m.forEach(arr => { if (arr.length > 1) out.push(arr); });
+  return out;
+}
+function dedupe(){
+  const groups = findDupes();
+  let removed = 0;
+  for (const g of groups){
+    g.sort((a,b) => (b.reps-a.reps) || (b.stage-a.stage) ||
+      ((b.mark?1:0)-(a.mark?1:0)) || (b.star-a.star));
+    const keep = g[0];
+    for (const c of g.slice(1)){
+      if (c.mark) keep.mark = true;
+      if (c.star > keep.star) keep.star = c.star;
+      if (!keep.code && c.code) keep.code = c.code;
+      keep.refs = Array.from(new Set((keep.refs||[]).concat(c.refs||[]))).slice(0,6);
+      const i = state.cards.indexOf(c);
+      if (i > -1){ state.cards.splice(i,1); removed++; }
+    }
+  }
+  return removed;
+}
+
+/* 计时 */
+let timerHandle = null;
+function startTimer(){
+  if (timerHandle) return;
+  timerHandle = setInterval(() => {
+    if (document.hidden || curTab !== 'review' || state.timerPaused) return;
+    ensureToday();
+    state.today.seconds = (state.today.seconds || 0) + 1;
+    logDay();
+    paintTime();
+    if (state.today.seconds % 20 === 0) save();
+  }, 1000);
+}
+function paintTime(){
+  ensureToday();
+  const t = mmss(state.today.seconds);
+  const mode = state.settings.mode === 'cram' ? '突击模式' : APP.sub;
+  if (D('hintSub')) D('hintSub').textContent = mode + ' · ' + state.cards.length + ' 张 · 今日 ' + t;
+  if (D('cramTime')) D('cramTime').textContent = t;
+}
+
+/* 计数与队列 */
+function counts(){
+  ensureToday();
+  const end = endOfToday();
+  let due = 0, fresh = 0;
+  for (const c of state.cards){
+    if (c.reps === 0) fresh++;
+    else if (c.due <= end) due++;
+  }
+  const quota = Math.max(0, state.settings.dailyNew - state.today.newCount);
+  return { due:due, fresh:fresh, quota:quota };
+}
+const markedCount = () => state.cards.filter(c => c.mark).length;
+const notedCount = () => state.cards.filter(c => c.note && c.note.trim()).length;
+function buildList(){
+  ensureToday();
+  const end = endOfToday();
+  const due = state.cards.filter(c => c.reps > 0 && c.due <= end)
+    .sort((a,b) => (b.star-a.star) || (a.due-b.due) || (a.stage-b.stage));
+  const quota = Math.max(0, state.settings.dailyNew - state.today.newCount);
+  const fresh = state.cards.filter(c => c.reps === 0).slice(0, quota);
+  return due.concat(fresh).map(c => c.id);
+}
+
+/* 复习会话 */
+let session = { list:[], pos:0, revealed:false, hist:{}, fin:{}, orig:{}, custom:false };
+const getCard = id => state.cards.find(c => c.id === id);
+const getByCode = code => state.cards.find(c => c.code === code);
+const curCard = () => getCard(session.list[session.pos]);
+function newSession(ids){
+  session = { list:ids.slice(), pos:0, revealed:false, hist:{}, fin:{}, orig:{}, custom:false };
+}
+function finalTally(){
+  const d = { f:0, o:0, e:0 };
+  for (const k in session.fin){ const v = session.fin[k]; if (d[v] !== undefined) d[v]++; }
+  return d;
+}
+function skipFinal(from){
+  let i = from;
+  while (i < session.list.length && session.fin[session.list[i]]) i++;
+  return i;
+}
+function grade(kind){
+  const c = curCard();
+  if (!c) return;
+  ensureToday();
+  if (!session.orig[c.id])
+    session.orig[c.id] = { stage:c.stage, due:c.due, reps:c.reps, lapses:c.lapses };
+  const o = session.orig[c.id];
+  if (!session.hist[c.id]) session.hist[c.id] = [];
+  const h = session.hist[c.id];
+
+  c.stage = o.stage; c.due = o.due; c.reps = o.reps; c.lapses = o.lapses;
+
+  const t = now();
+  if (kind === 'f'){ c.stage = 0; c.due = t; c.lapses++; c.reps++; }
+  else {
+    const step = kind === 'e' ? 2 : 1;
+    c.stage = clamp(c.stage + step, 0, STAGE_MAX);
+    c.due = t + INTERVALS[c.stage] * DAY;
+    c.reps++;
+  }
+  c.lastAt = t;
+  h.push(kind);
+
+  if (h.length === 1){
+    if (o.reps === 0) state.today.newCount++;
+    state.today.reviewed++;
+    logDay();
+  }
+
+  const fc = h.filter(x => x === 'f').length;
+  if (kind === 'f' && fc < 3){
+    session.list.push(c.id);
+    delete session.fin[c.id];
+  } else {
+    session.fin[c.id] = kind;
+  }
+
+  Sound.tap(kind);
+  session.revealed = false;
+  session.pos = skipFinal(session.pos + 1);
+  save(); render(); renderHeader(); renderBadge();
+}
+function goPrev(){
+  if (state.settings.mode === 'cram'){
+    if (cram.pos > 0){ cram.pos--; cram.revealed = false; render(); }
+  } else if (session.pos > 0){ session.pos--; session.revealed = false; render(); }
+}
+function goNext(){
+  if (state.settings.mode === 'cram'){
+    if (cram.pos < cram.list.length - 1){ cram.pos++; cram.revealed = false; render(); }
+  } else if (session.pos < session.list.length - 1){ session.pos++; session.revealed = false; render(); }
+}
+
+/* 突击模式 */
+let cram = { list:[], pos:0, revealed:false, doneSet:{}, unknownSet:{}, retry:{} };
+function cramSave(){
+  try {
+    localStorage.setItem(CRAM_KEY, JSON.stringify({ l:cram.list, p:cram.pos,
+      d:cram.doneSet, u:cram.unknownSet, r:cram.retry }));
+  } catch(e){}
+}
+let cramT = null;
+function cramSaveSoon(){
+  if (cramT) return;
+  cramT = setTimeout(() => { cramT = null; cramSave(); }, 400);
+}
+function cramLoad(){
+  try {
+    const raw = localStorage.getItem(CRAM_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    cram.list = Array.isArray(o.l) ? o.l.filter(id => getCard(id)) : [];
+    cram.pos = Number(o.p) || 0;
+    if (cram.pos > cram.list.length) cram.pos = cram.list.length;
+    cram.doneSet = (o.d && typeof o.d === 'object') ? o.d : {};
+    cram.unknownSet = (o.u && typeof o.u === 'object') ? o.u : {};
+    cram.retry = (o.r && typeof o.r === 'object') ? o.r : {};
+  } catch(e){}
+}
+function cramStart(fresh){
+  if (fresh || !cram.list.length){
+    cram.list = state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id);
+    cram.pos = 0; cram.revealed = false;
+    cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+    cramSave();
+  }
+}
+const cramCur = () => getCard(cram.list[cram.pos]);
+function cramGrade(kind){
+  const c = cramCur();
+  if (!c) return;
+  if (kind === 'k'){ cram.doneSet[c.id] = 1; delete cram.unknownSet[c.id]; }
+  else {
+    cram.unknownSet[c.id] = 1; delete cram.doneSet[c.id];
+    const n = cram.retry[c.id] || 0;
+    if (n < 2){ cram.retry[c.id] = n + 1; cram.list.push(c.id); }
+  }
+  cram.revealed = false;
+  cram.pos++;
+  Sound.tap(kind === 'k' ? 'o' : 'f');
+  cramSaveSoon(); render(); renderHeader(); renderBadge();
+}
+function cramToSRS(){
+  const set = new Set(Object.keys(cram.unknownSet));
+  const picked = state.cards.filter(c => set.has(c.id));
+  for (const c of picked){ c.stage = 0; c.reps = 0; c.due = 0; }
+  state.cards = picked.concat(state.cards.filter(c => !set.has(c.id)));
+  cram.list = []; cram.pos = 0; cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+  cramSave();
+  state.settings.mode = 'srs';
+  newSession([]);
+  saveDirty = true; flushSave(); renderAll();
+  toast('已把 ' + picked.length + ' 张转入间隔复习');
+}
+
+/* 音效 */
+const Sound = (function(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null;
+  function init(){
+    if (ctx || !AC) return ctx;
+    try {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.4; master.connect(ctx.destination);
+    } catch(e){ ctx = null; }
+    return ctx;
+  }
+  function blip(f, dur, gain, type, t){
+    if (!init()) return;
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch(e){} }
+    const t0 = ctx.currentTime + (t || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  return {
+    unlock(){ const c = init(); if (c && c.state === 'suspended') { try { c.resume(); } catch(e){} } },
+    flip(){ blip(880, 0.09, 0.10); blip(1320, 0.08, 0.05, 'sine', 0.04); },
+    tap(k){
+      if (k === 'f'){ blip(300, 0.14, 0.10, 'triangle'); blip(220, 0.18, 0.07, 'sine', 0.05); }
+      else if (k === 'o'){ blip(660, 0.12, 0.11); blip(990, 0.14, 0.06, 'sine', 0.05); }
+      else { blip(784, 0.10, 0.10); blip(1046, 0.12, 0.08, 'sine', 0.05); blip(1568, 0.16, 0.05, 'sine', 0.10); }
+    }
+  };
+})();
+
+/* 渲染 */
+const GL = { f:'忘了', o:'一般', e:'很熟' };
+
+function renderHeader(){
+  const k = counts();
+  if (state.settings.mode === 'cram'){
+    D('cNew').textContent = state.cards.length - Object.keys(cram.doneSet).length;
+    D('cDue').textContent = Object.keys(cram.doneSet).length;
+  } else {
+    D('cNew').textContent = k.fresh;
+    D('cDue').textContent = k.due;
+  }
+  D('cMark').textContent = markedCount();
+  paintTime();
+}
+function renderBadge(){
+  const b = D('tabBadge');
+  let n;
+  if (state.settings.mode === 'cram'){
+    n = state.cards.length - Object.keys(cram.doneSet).length;
+  } else {
+    const k = counts(); n = k.due + Math.min(k.fresh, k.quota);
+  }
+  if (n > 0){ b.hidden = false; b.textContent = n > 99 ? '99+' : n; }
+  else b.hidden = true;
+}
+function render(){ return state.settings.mode === 'cram' ? renderCram() : renderSrs(); }
+
+function navHTML(done, total, atStart, atEnd){
+  return '<div class="navrow">'
+    + '<button class="navbtn" id="navPrev"' + (atStart ? ' disabled' : '') + '>‹ 上一张</button>'
+    + '<span class="navpos">已评 ' + done + ' / ' + total + '</span>'
+    + '<button class="navbtn" id="navNext"' + (atEnd ? ' disabled' : '') + '>下一张 ›</button>'
+    + '</div>';
+}
+function bindNav(){
+  const p = D('navPrev'), n = D('navNext');
+  if (p) p.onclick = goPrev;
+  if (n) n.onclick = goNext;
+}
+function doneBox(d){
+  return '<div class="donebox">'
+    + '<div class="dstat f"><b>' + d.f + '</b><span>忘了</span></div>'
+    + '<div class="dstat o"><b>' + d.o + '</b><span>一般</span></div>'
+    + '<div class="dstat e"><b>' + d.e + '</b><span>很熟</span></div></div>';
+}
+
+function renderSrs(){
+  const wrap = D('cardwrap'), bar = D('gradebar');
+  if (!state.cards.length){
+    wrap.innerHTML = '<div class="state"><div class="big">▤</div><h2>还没有卡片</h2>'
+      + '<p>去「卡片库」新建，或在设置里点「补齐题库」。</p><div class="row">'
+      + '<button class="pbtn pri" id="goAdd">新建卡片</button>'
+      + '<button class="pbtn" id="goCards">去卡片库</button></div></div>';
+    bar.innerHTML = '';
+    if (D('goAdd')) D('goAdd').onclick = () => openEditor(null);
+    if (D('goCards')) D('goCards').onclick = () => switchTab('cards');
+    return;
+  }
+  if (!session.list.length) newSession(buildList());
+
+  if (!session.list.length){
+    const k = counts(), d = finalTally(), sum = d.f + d.o + d.e;
+    let h = '<div class="state">';
+    if (k.due === 0 && k.fresh > 0 && k.quota === 0){
+      h += '<div class="big">◷</div><h2>今日新卡额度已用完</h2>'
+        + '<p>还有 <b>' + k.fresh + '</b> 张没学过的新卡。今日已学 '
+        + state.today.newCount + ' / ' + state.settings.dailyNew + '。</p>'
+        + '<div class="row"><button class="pbtn pri" id="btnMore">再学 50 张新卡</button>'
+        + '<button class="pbtn" id="btnCram">突击模式</button></div>';
+    } else {
+      h += '<div class="big">✦</div><h2>' + (sum ? '今天这一轮完成了' : '现在没有要复习的卡') + '</h2>'
+        + '<p>' + (sum ? '已按记忆曲线排好下次复习时间，明天再来。'
+                       : '没有到期卡，也没有待学新卡。可以「自由过一轮」或进突击模式。') + '</p>'
+        + (sum ? doneBox(d) : '')
+        + '<div class="row"><button class="pbtn pri" id="btnFree">自由过一轮</button>'
+        + '<button class="pbtn" id="btnCram">突击模式</button></div>';
+    }
+    wrap.innerHTML = h + '</div>';
+    bar.innerHTML = '';
+    if (D('btnMore')) D('btnMore').onclick = () => {
+      state.settings.dailyNew = Math.min(1000, state.settings.dailyNew + 50);
+      save(); newSession(buildList()); renderAll();
+      toast('额度已提高到 ' + state.settings.dailyNew);
+    };
+    if (D('btnFree')) D('btnFree').onclick = () => {
+      newSession(state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id));
+      renderSrs();
+    };
+    if (D('btnCram')) D('btnCram').onclick = () => {
+      state.settings.mode = 'cram'; cramStart(true); save(); renderAll();
+    };
+    return;
+  }
+
+  if (session.pos >= session.list.length){
+    const d = finalTally();
+    const uniq = new Set(session.list).size;
+    wrap.innerHTML = '<div class="state"><div class="big">✦</div><h2>本轮完成</h2>'
+      + '<p>共处理 <b>' + uniq + '</b> 张' + (session.custom ? '（自定义筛选）' : '')
+      + '，今日累计 ' + mmss(state.today.seconds) + '。</p>'
+      + doneBox(d)
+      + '<div class="row"><button class="pbtn pri" id="btnRound">再过一轮</button>'
+      + (session.custom ? '<button class="pbtn" id="btnNorm">回到正常复习</button>'
+                        : '<button class="pbtn" id="btnFree">自由过一轮</button>')
+      + '</div></div>';
+    bar.innerHTML = '';
+    if (D('btnRound')) D('btnRound').onclick = () => {
+      newSession(Array.from(new Set(session.list))); render();
+    };
+    if (D('btnNorm')) D('btnNorm').onclick = () => { newSession(buildList()); render(); };
+    if (D('btnFree')) D('btnFree').onclick = () => {
+      newSession(state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id)); render();
+    };
+    return;
+  }
+
+  const c = curCard();
+  if (!c){ session.pos++; return renderSrs(); }
+
+  wrap.innerHTML = cardHTML(c, session.revealed);
+  wrap.scrollTop = 0;
+
+  const uniq = new Set(session.list).size;
+  const done = Object.keys(session.fin).length;
+  const g = session.fin[c.id];
+  let h = navHTML(done, uniq, session.pos <= 0, session.pos >= session.list.length - 1);
+  if (!session.revealed){
+    h += '<button class="revealbtn" id="reveal">显示答案</button>';
+  } else if (g){
+    h += '<div class="gradednote">本轮已评为「' + GL[g] + '」· 点同档位可重评</div>'
+      + '<div class="grades" style="margin-top:8px">'
+      + ['f','o','e'].map(k => '<button class="gbtn ' + k + (k === g ? ' sel' : '') + '" data-g="' + k + '">'
+          + GL[k] + '<small>' + (k === 'f' ? '今天再来' : k === 'o' ? '+1 阶' : '+2 阶') + '</small></button>').join('')
+      + '</div>';
+  } else {
+    h += '<div class="grades">'
+      + '<button class="gbtn f" data-g="f">忘了<small>稍后再来</small></button>'
+      + '<button class="gbtn o" data-g="o">一般<small>+1 阶</small></button>'
+      + '<button class="gbtn e" data-g="e">很熟<small>+2 阶</small></button></div>';
+  }
+  bar.innerHTML = h;
+  bindNav();
+  if (D('reveal')) D('reveal').onclick = reveal;
+  bindCard(c, session.revealed ? null : reveal);
+  bar.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => grade(b.dataset.g); });
+}
+
+function renderCram(){
+  const wrap = D('cardwrap'), bar = D('gradebar');
+  if (!state.cards.length){
+    wrap.innerHTML = '<div class="state"><div class="big">▤</div><h2>还没有卡片</h2>'
+      + '<div class="row"><button class="pbtn pri" id="goCards">去卡片库</button></div></div>';
+    bar.innerHTML = '';
+    if (D('goCards')) D('goCards').onclick = () => switchTab('cards');
+    return;
+  }
+  if (!cram.list.length) cramStart(true);
+
+  const total = state.cards.length;
+  const done = Object.keys(cram.doneSet).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const head = '<div class="progline"><span>已认 ' + done + ' / ' + total + '</span>'
+    + '<span class="progbar"><b style="width:' + pct + '%"></b></span>'
+    + '<span id="cramTime">' + mmss(state.today.seconds) + '</span></div>';
+
+  if (cram.pos >= cram.list.length){
+    const unk = Object.keys(cram.unknownSet).length;
+    wrap.innerHTML = head + '<div class="state"><div class="big">✦</div><h2>全部过完了</h2>'
+      + '<p>共 ' + total + ' 张，其中标记「不认识」的 <b>' + unk + ' 张</b>。</p>'
+      + '<div class="row"><button class="pbtn pri" id="cToSrs">转入间隔复习（' + unk + '）</button>'
+      + '<button class="pbtn" id="cBack">回到第一张</button>'
+      + '<button class="pbtn" id="cRestart">重头再突击</button></div></div>';
+    bar.innerHTML = '';
+    if (D('cToSrs')) D('cToSrs').onclick = cramToSRS;
+    if (D('cBack')) D('cBack').onclick = () => { cram.pos = 0; cram.revealed = false; render(); };
+    if (D('cRestart')) D('cRestart').onclick = () => { cramStart(true); renderAll(); };
+    return;
+  }
+
+  const c = cramCur();
+  if (!c){ cram.pos++; return renderCram(); }
+
+  wrap.innerHTML = head + cardHTML(c, cram.revealed);
+  wrap.scrollTop = 0;
+
+  let h = navHTML(done, total, cram.pos <= 0, cram.pos >= cram.list.length - 1);
+  if (!cram.revealed){
+    h += '<button class="revealbtn" id="reveal">显示答案</button>';
+  } else {
+    h += '<div class="grades two">'
+      + '<button class="gbtn f" data-g="n">不认识<small>稍后再来</small></button>'
+      + '<button class="gbtn o" data-g="k">认识<small>标记通过</small></button></div>';
+  }
+  bar.innerHTML = h;
+  bindNav();
+  const fn = () => { cram.revealed = true; Sound.unlock(); Sound.flip(); renderCram(); };
+  if (D('reveal')) D('reveal').onclick = fn;
+  bindCard(c, cram.revealed ? null : fn);
+  bar.querySelectorAll('[data-g]').forEach(b => {
+    b.onclick = () => cramGrade(b.dataset.g === 'k' ? 'k' : 'n');
+  });
+}
+
+function bindCard(c, revealFn){
+  selCard = c; hideSelBar();
+  const qc = D('qcard');
+  if (qc) qc.onclick = e => {
+    if (e.target.closest && e.target.closest('.notebox')) return;
+    const r = e.target.closest ? e.target.closest('[data-ref]') : null;
+    if (r){
+      e.stopPropagation();
+      const t = getByCode(r.dataset.ref);
+      if (t) openEditor(t.id); else toast('找不到卡片 ' + r.dataset.ref);
+      return;
+    }
+    if (revealFn) revealFn();
+  };
+  const mb = D('markBtn');
+  if (mb) mb.onclick = e => { e.stopPropagation(); toggleMark(c); };
+  bindNote(c);
+}
+function bindNote(c){
+  const ta = D('noteInput');
+  if (!ta) return;
+  const box = D('notebox'), tag = D('noteTag');
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(240, ta.scrollHeight) + 'px'; };
+  grow();
+  ta.addEventListener('input', () => {
+    if (ta.value.length > LIM_NOTE) ta.value = ta.value.slice(0, LIM_NOTE);
+    const has = !!ta.value.trim();
+    if (has) c.note = ta.value; else delete c.note;
+    if (tag) tag.hidden = !has;
+    if (box) box.classList.toggle('has', has);
+    save(); grow();
+  });
+  ta.addEventListener('blur', flushSave);
+}
+function toggleMark(c){
+  if (!c) return;
+  c.mark = !c.mark;
+  save(); render(); renderHeader();
+  if (navigator.vibrate) navigator.vibrate(10);
+  toast(c.mark ? '已加入个人标记' : '已取消标记');
+}
+function aiSig(an){ return (an.kao||'') + '\u0001' + (an.hook||'') + '\u0001' + (an.mix||''); }
+function aiOf(c){
+  if (!c || !c.code || typeof AI_NOTES === 'undefined') return null;
+  const an = AI_NOTES[c.code];
+  if (!an || !(an.kao || an.hook || an.mix)) return null;
+  if (state.aiMute && state.aiMute[c.code] === aiSig(an)) return null;
+  return an;
+}
+function refreshAiEditor(){
+  const btn = D('edAiToggle'); if (!btn) return;
+  const c = editAiCard;
+  const an = (c && c.code && typeof AI_NOTES !== 'undefined') ? AI_NOTES[c.code] : null;
+  if (!an || !(an.kao || an.hook || an.mix)){
+    btn.textContent = '这张卡没有 AI 讲解';
+    btn.disabled = true; btn.classList.remove('on');
+    return;
+  }
+  btn.disabled = false;
+  const muted = !!(state.aiMute && state.aiMute[c.code] === aiSig(an));
+  btn.textContent = muted ? '恢复显示 AI 讲解' : '隐藏这张的 AI 讲解';
+  btn.classList.toggle('on', muted);
+}
+let editAiCard = null;
+/* ===== 手动高亮 / 下划线 ===== */
+let selCard = null, selState = null, selBarEl = null, selHold = false, selHideT = null;
+function hlNorm(hl, total){
+  const out = [];
+  if (!Array.isArray(hl)) return out;
+  for (const m of hl){
+    if (!m || (m.t !== 'h' && m.t !== 'u')) continue;
+    let s = Math.max(0, Math.floor(Number(m.s) || 0));
+    let e = Math.min(total, Math.floor(Number(m.e) || 0));
+    if (e > s) out.push({ s:s, e:e, t:m.t });
+  }
+  out.sort((a,b) => a.s - b.s || a.e - b.e);
+  return out;
+}
+function ansHTML(aHtml, hl){
+  if (!Array.isArray(hl) || !hl.length) return aHtml;
+  const box = document.createElement('div');
+  box.innerHTML = aHtml;
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let total = 0;
+  while (walker.nextNode()){
+    const n = walker.currentNode;
+    nodes.push({ node:n, start:total, end:total + n.nodeValue.length });
+    total += n.nodeValue.length;
+  }
+  const marks = hlNorm(hl, total);
+  if (!marks.length) return aHtml;
+  for (const it of nodes){
+    const txt = it.node.nodeValue;
+    const segs = [];
+    for (const m of marks){
+      if (m.e <= it.start || m.s >= it.end) continue;
+      segs.push({ a: Math.max(m.s, it.start) - it.start, b: Math.min(m.e, it.end) - it.start, t: m.t });
+    }
+    if (!segs.length) continue;
+    const cuts = new Set([0, txt.length]);
+    for (const g of segs){ cuts.add(g.a); cuts.add(g.b); }
+    const arr = Array.from(cuts).sort((x,y) => x - y);
+    const frag = document.createDocumentFragment();
+    for (let k = 0; k < arr.length - 1; k++){
+      const a = arr[k], b = arr[k+1];
+      if (b <= a) continue;
+      const part = txt.slice(a, b);
+      let h = false, u = false;
+      for (const g of segs){
+        if (g.t === 'h' && g.a <= a && g.b >= b) h = true;
+        if (g.t === 'u' && g.a <= a && g.b >= b) u = true;
+      }
+      if (!h && !u){ frag.appendChild(document.createTextNode(part)); continue; }
+      const sp = document.createElement('span');
+      sp.className = h && u ? 'hl ul' : (h ? 'hl' : 'ul');
+      sp.textContent = part;
+      frag.appendChild(sp);
+    }
+    it.node.parentNode.replaceChild(frag, it.node);
+  }
+  return box.innerHTML;
+}
+function markAdd(c, s, e, t){
+  if (!Array.isArray(c.hl)) c.hl = [];
+  const total = plain(c.a).length;
+  s = Math.max(0, Math.min(total, s));
+  e = Math.max(0, Math.min(total, e));
+  if (e <= s) return false;
+  const arr = hlNorm(c.hl, total).filter(m => m.t !== t || m.e <= s || m.s >= e);
+  arr.push({ s:s, e:e, t:t });
+  arr.sort((a,b) => a.s - b.s || a.e - b.e);
+  c.hl = arr.slice(0, 60);
+  return true;
+}
+function markClear(c, s, e){
+  if (!Array.isArray(c.hl)) return false;
+  const before = c.hl.length;
+  c.hl = c.hl.filter(m => !(m && m.s < e && m.e > s));
+  return c.hl.length !== before;
+}
+function selBar(){
+  if (selBarEl) return selBarEl;
+  const b = document.createElement('div');
+  b.className = 'selbar';
+  b.id = 'selbar';
+  b.hidden = true;
+  b.innerHTML = '<button type="button" data-act="h">高亮</button><button type="button" data-act="u">下划线</button><button type="button" data-act="x">清除</button>';
+  b.addEventListener('pointerdown', e => {
+    selHold = true;
+    clearTimeout(selHideT);
+    e.preventDefault();
+    setTimeout(() => { selHold = false; }, 500);
+  });
+  b.addEventListener('click', e => {
+    const btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn || !selState) return;
+    e.preventDefault(); e.stopPropagation();
+    const st = selState, c = st.card;
+    const act = btn.dataset.act;
+    if (act === 'x') markClear(c, st.s, st.e);
+    else markAdd(c, st.s, st.e, act);
+    save();
+    if (st.atext && st.atext.isConnected) st.atext.innerHTML = ansHTML(c.a, c.hl);
+    hideSelBar();
+    try { window.getSelection().removeAllRanges(); } catch(err){}
+    toast(act === 'x' ? '已清除标记' : (act === 'h' ? '已高亮' : '已加下划线'));
+  });
+  document.body.appendChild(b);
+  selBarEl = b;
+  return b;
+}
+function hideSelBar(){
+  selState = null;
+  if (selBarEl) selBarEl.hidden = true;
+}
+function selOffsets(atext, range){
+  const pre = document.createRange();
+  pre.selectNodeContents(atext);
+  pre.setEnd(range.startContainer, range.startOffset);
+  let s = pre.toString().length;
+  pre.setEnd(range.endContainer, range.endOffset);
+  let e = pre.toString().length;
+  return [s, e];
+}
+function updateSelBar(){
+  if (selHold) return;
+  const sel = window.getSelection ? window.getSelection() : null;
+  if (!sel || !sel.rangeCount || sel.isCollapsed){ hideSelBar(); return; }
+  const range = sel.getRangeAt(0);
+  const atext = document.querySelector('#qcard .atext');
+  if (!atext || !selCard || !selCard.a){ hideSelBar(); return; }
+  if (!atext.contains(range.startContainer) || !atext.contains(range.endContainer)){ hideSelBar(); return; }
+  let off = selOffsets(atext, range);
+  let s = off[0], e = off[1];
+  const txt = atext.textContent || '';
+  while (s < e && /\s/.test(txt.charAt(s))) s++;
+  while (e > s && /\s/.test(txt.charAt(e - 1))) e--;
+  if (e <= s){ hideSelBar(); return; }
+  selState = { card:selCard, atext:atext, s:s, e:e };
+  const bar = selBar();
+  bar.hidden = false;
+  const rect = range.getBoundingClientRect();
+  const bw = bar.offsetWidth, bh = bar.offsetHeight;
+  let left = rect.left + rect.width / 2 - bw / 2;
+  left = Math.max(8, Math.min(window.innerWidth - bw - 8, left));
+  let top = rect.bottom + 14;
+  if (top + bh > window.innerHeight - 8){
+    top = rect.top - bh - 14;
+    if (top < 8) top = Math.max(8, window.innerHeight - bh - 8);
+  }
+  bar.style.left = Math.round(left) + 'px';
+  bar.style.top = Math.round(top) + 'px';
+}
+document.addEventListener('selectionchange', () => {
+  clearTimeout(selHideT);
+  if (selHold) return;
+  selHideT = setTimeout(updateSelBar, 80);
+});
+window.addEventListener('scroll', () => { if (selBarEl) selBarEl.hidden = true; }, true);
+window.addEventListener('resize', hideSelBar);
+
+function cardHTML(c, revealed){
+  let tags = '<div class="tagrow">';
+  if (c.star) tags += '<span class="tag star" style="' + STAR_STYLE[c.star] + '">'
+    + '★★★'.slice(0, c.star) + '</span>';
+  if (c.code) tags += '<span class="tag code">#' + esc(c.code) + '</span>';
+  if (c.tags && c.tags.length){
+    tags += '<span class="tag" style="' + tagStyle(lastTag(c)) + '">' + esc(lastTag(c)) + '</span>';
+    c.tags.slice(0, -1).forEach(t => { tags += '<span class="tag ghost">' + esc(t) + '</span>'; });
+  }
+  if (state.settings.mode === 'srs') tags += '<span class="tag ghost">第 ' + c.stage + ' 阶</span>';
+  tags += '<span class="tag notetag"' + (c.note ? '' : ' hidden') + ' id="noteTag">✎ 已批注</span>';
+  tags += '<button class="markbtn' + (c.mark ? ' on' : '') + '" id="markBtn">⚑</button></div>';
+
+  const idx = (c.idx && c.idx.length === 3)
+    ? '<div class="idxline"><b>' + esc(c.idx[0]) + '</b> › ' + esc(c.idx[1]) + ' › ' + esc(c.idx[2]) + '</div>'
+    : '';
+
+  let h = '<div class="qcard' + (c.mark ? ' marked' : '') + '" id="qcard">'
+    + tags + idx + '<div class="qtext">' + c.q + '</div>';
+  if (revealed){
+    h += '<div class="divider"></div><div class="atext">' + ansHTML(c.a, c.hl) + '</div>';
+    if (c.tip) h += '<div class="tipbox">' + c.tip + '</div>';
+    if (c.refs && c.refs.length){
+      h += '<div class="refbox"><span>关联</span>'
+        + c.refs.map(r => '<button class="refchip" data-ref="' + esc(r) + '">#' + esc(r) + '</button>').join('')
+        + '</div>';
+    }
+    h += '<div class="notebox' + (c.note ? ' has' : '') + '" id="notebox">'
+      + '<div class="notehead"><span>✎ 批注</span><span class="notehint">自动保存</span></div>'
+      + '<textarea class="noteinput" id="noteInput" rows="2" placeholder="疑问、补充、易混点……随手写">'
+      + esc(c.note || '') + '</textarea></div>';
+    const an = aiOf(c);
+    if (an){
+      h += '<div class="aibox"><div class="aihead"><span>✦ AI 讲解</span><em>预生成 · 供参考</em></div>'
+        + (an.kao ? '<div class="airow"><b>考法</b><span>' + esc(an.kao) + '</span></div>' : '')
+        + (an.hook ? '<div class="airow"><b>钩子</b><span>' + esc(an.hook) + '</span></div>' : '')
+        + (an.mix ? '<div class="airow"><b>易混</b><span>' + esc(an.mix) + '</span></div>' : '')
+        + '</div>';
+    }
+  } else {
+    h += '<div class="askhint"><i>◔</i>轻点卡片显示答案</div>';
+  }
+  return h + '</div>';
+}
+function reveal(){
+  if (session.revealed) return;
+  session.revealed = true; Sound.unlock(); Sound.flip(); renderSrs();
+}
+
+/* 卡片库 */
+let filter = { kind:'all', val:null };
+let keyword = '', shown = 50;
+function tagSet(){
+  const s = new Set();
+  for (const c of state.cards){ const t = lastTag(c); if (t) s.add(t); }
+  return Array.from(s);
+}
+function matchIdx(c, path){
+  if (!path || !path.length) return true;
+  const p = c.idx || [];
+  for (let i = 0; i < path.length; i++) if (p[i] !== path[i]) return false;
+  return true;
+}
+function renderChips(){
+  const crumb = D('crumb');
+  if (filter.kind === 'idx' && filter.val && filter.val.length){
+    crumb.hidden = false;
+    crumb.innerHTML = '<span>' + filter.val.map(esc).join(' › ') + '</span><b id="crumbX">清除</b>';
+    D('crumbX').onclick = () => { filter = { kind:'all', val:null }; renderChips(); renderList(); };
+  } else crumb.hidden = true;
+
+  let h = '<button class="chip' + (filter.kind === 'all' ? ' on' : '') + '" data-k="all">全部</button>';
+  const mn = markedCount();
+  if (mn) h += '<button class="chip mark' + (filter.kind === 'mark' ? ' on' : '')
+    + '" data-k="mark">⚑ 标记 ' + mn + '</button>';
+  const nn = notedCount();
+  if (nn) h += '<button class="chip note' + (filter.kind === 'note' ? ' on' : '')
+    + '" data-k="note">✎ 批注 ' + nn + '</button>';
+  if (state.cards.some(c => c.star > 0)){
+    [3,2,1].forEach(n => {
+      h += '<button class="chip' + (filter.kind === 'star' && filter.val === n ? ' on' : '')
+        + '" data-k="star" data-v="' + n + '">' + '★★★'.slice(0, n) + '</button>';
+    });
+  }
+  tagSet().forEach(t => {
+    h += '<button class="chip' + (filter.kind === 'tag' && filter.val === t ? ' on' : '')
+      + '" data-k="tag" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+  });
+  D('chips').innerHTML = h;
+  D('chips').querySelectorAll('[data-k]').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.k;
+      if (k === 'all') filter = { kind:'all', val:null };
+      else if (k === 'mark') filter = { kind:'mark', val:null };
+      else if (k === 'note') filter = { kind:'note', val:null };
+      else if (k === 'star') filter = { kind:'star', val:Number(b.dataset.v) };
+      else filter = { kind:'tag', val:b.dataset.v };
+      shown = 50; renderChips(); renderList();
+    };
+  });
+}
+function filtered(){
+  const kw = keyword.trim().toLowerCase();
+  return state.cards.filter(c => {
+    if (filter.kind === 'mark' && !c.mark) return false;
+    if (filter.kind === 'note' && !(c.note && c.note.trim())) return false;
+    if (filter.kind === 'tag' && lastTag(c) !== filter.val) return false;
+    if (filter.kind === 'star' && c.star !== filter.val) return false;
+    if (filter.kind === 'idx' && !matchIdx(c, filter.val)) return false;
+    if (!kw) return true;
+    const hay = (plain(c.q) + ' ' + plain(c.a) + ' ' + (c.tags||[]).join(' ') + ' '
+      + (c.idx||[]).join(' ') + ' ' + (c.code||'') + ' ' + (c.refs||[]).join(' ')
+      + ' ' + (c.note||'')).toLowerCase();
+    return hay.indexOf(kw) > -1;
+  });
+}
+function filterLabel(){
+  if (filter.kind === 'mark') return '个人标记';
+  if (filter.kind === 'note') return '有批注';
+  if (filter.kind === 'tag') return filter.val || '';
+  if (filter.kind === 'star') return '★★★'.slice(0, filter.val);
+  if (filter.kind === 'idx' && filter.val && filter.val.length) return filter.val[filter.val.length - 1];
+  if (filter.kind === 'all' && keyword.trim()) return '搜索“' + keyword.trim().slice(0, 10) + '”';
+  return '';
+}
+function stageLabel(c){
+  if (c.reps === 0) return { txt:'新卡', cls:'new' };
+  if (c.due <= endOfToday()) return { txt:'到期', cls:'due' };
+  const d = Math.max(1, Math.ceil((c.due - now()) / DAY));
+  return { txt:'+' + d + 'd', cls:'' };
+}
+function renderList(){
+  const list = filtered(), box = D('listwrap');
+  if (!list.length){ box.innerHTML = '<div class="empty">没有匹配的卡片</div>'; return; }
+  let h = '<div class="idxsum" style="margin-bottom:8px">筛选结果 <b>' + list.length
+    + '</b> 张 · 全部 <b>' + state.cards.length + '</b> 张</div>';
+  const fl = filterLabel();
+  if (fl){
+    h += '<button class="more go" id="reviewList">只复习这 ' + list.length + ' 张（' + esc(fl) + '）</button>';
+  }
+  list.slice(0, shown).forEach(c => {
+    const st = stageLabel(c), t = lastTag(c);
+    h += '<div class="litem' + (c.mark ? ' marked' : '') + '" data-id="' + c.id + '">'
+      + '<div class="ldot"' + (t ? ' style="background:' + tagColor(t) + '"' : '') + '></div>'
+      + '<div class="lmain"><div class="lq">' + c.q + '</div><div class="lmeta">'
+      + (c.mark ? '<span class="lflag">⚑</span>' : '')
+      + (c.note ? '<span class="lnotemark">✎</span>' : '')
+      + (c.code ? '<span class="lcode">#' + esc(c.code) + '</span>' : '')
+      + (c.star ? '<span class="tag star" style="' + STAR_STYLE[c.star] + '">'
+          + '★★★'.slice(0, c.star) + '</span>' : '')
+      + '<span>' + esc((c.tags||[]).slice(0,-1).join(' · ') || '未分类') + '</span>'
+      + (c.idx ? '<span class="lidx">' + esc(c.idx[1] + '·' + c.idx[2]) + '</span>' : '')
+      + '<span>' + (c.reps ? '复习 ' + c.reps : '未学') + '</span>'
+      + (c.lapses ? '<span>错 ' + c.lapses + '</span>' : '')
+      + '</div>'
+      + (c.note ? '<div class="lnotetext">' + esc(String(c.note).replace(/\n+/g, ' ')) + '</div>' : '')
+      + '</div>'
+      + '<div class="lright"><span class="stage ' + st.cls + '">' + st.txt + '</span>'
+      + '<span class="ldel" data-del="' + c.id + '">删</span></div></div>';
+  });
+  if (list.length > shown)
+    h += '<button class="more" id="moreBtn">还有 ' + (list.length - shown) + ' 张，点击加载</button>';
+  box.innerHTML = h;
+
+  if (D('reviewList')) D('reviewList').onclick = () => {
+    newSession(list.map(c => c.id));
+    session.custom = true;
+    switchTab('review');
+  };
+  box.querySelectorAll('.litem').forEach(el => {
+    el.onclick = e => { if (e.target.dataset && e.target.dataset.del) return; openEditor(el.dataset.id); };
+  });
+  box.querySelectorAll('[data-del]').forEach(el => {
+    el.onclick = e => { e.stopPropagation(); removeCard(el.dataset.del); };
+  });
+  if (D('moreBtn')) D('moreBtn').onclick = () => { shown += 100; renderList(); };
+}
+function removeCard(id){
+  const i = state.cards.findIndex(c => c.id === id);
+  if (i < 0) return;
+  const back = state.cards[i];
+  state.cards.splice(i,1); save(); renderAll();
+  toast('已删除', '撤销', () => { state.cards.splice(i,0,back); save(); renderAll(); });
+}
+
+/* 索引 */
+const idxOpen = new Set();
+function renderIndex(){
+  const box = D('idxwrap');
+  if (!state.cards.length){ box.innerHTML = '<div class="empty">还没有卡片</div>'; return; }
+  const tree = new Map();
+  for (const c of state.cards){
+    const p = (c.idx && c.idx.length === 3) ? c.idx : ['未分类','未分类','未分类'];
+    if (!tree.has(p[0])) tree.set(p[0], new Map());
+    const m2 = tree.get(p[0]);
+    if (!m2.has(p[1])) m2.set(p[1], new Map());
+    const m3 = m2.get(p[1]);
+    m3.set(p[2], (m3.get(p[2]) || 0) + 1);
+  }
+  const k = counts();
+  const auto = state.cards.filter(c => c.idxAuto).length;
+  let h = '<div class="idxsum">共 <b>' + state.cards.length + '</b> 张 · 未学 <b>' + k.fresh
+    + '</b> · 到期 <b>' + k.due + '</b> · 标记 <b>' + markedCount() + '</b><br>'
+    + tree.size + ' 个学科，' + Array.from(tree.values()).reduce((s,m) => s + m.size, 0) + ' 个科目'
+    + (auto ? '，其中 <b>' + auto + '</b> 张索引自动判断' : '') + '</div>';
+
+  tree.forEach((m2, l1) => {
+    let n1 = 0;
+    m2.forEach(m3 => { m3.forEach(v => { n1 += v; }); });
+    const open1 = idxOpen.has(l1);
+    h += '<div class="idxrow l1" data-nv="1" data-k="' + esc(l1) + '">'
+      + '<span class="idxarrow">' + (open1 ? '▾' : '▸') + '</span>'
+      + '<span class="idxname">' + esc(l1) + '</span><span class="idxcnt">' + n1 + '</span></div>';
+    if (!open1) return;
+    m2.forEach((m3, l2) => {
+      const key2 = l1 + '/' + l2;
+      let n2 = 0;
+      m3.forEach(v => { n2 += v; });
+      const open2 = idxOpen.has(key2);
+      h += '<div class="idxrow l2" data-nv="2" data-v="' + esc(key2) + '">'
+        + '<span class="idxarrow">' + (open2 ? '▾' : '▸') + '</span>'
+        + '<span class="idxname">' + esc(l2) + '</span><span class="idxcnt">' + n2 + '</span></div>';
+      if (!open2) return;
+      m3.forEach((n3, l3) => {
+        h += '<div class="idxrow l3" data-nv="3" data-v=\'' + esc(JSON.stringify([l1, l2, l3])) + '\'>'
+          + '<span class="idxarrow">›</span><span class="idxname">' + esc(l3) + '</span>'
+          + '<span class="idxcnt">' + n3 + '</span></div>';
+      });
+    });
+  });
+  h += '<div class="idxtip">点第三层进入卡片库筛选；<b>长按</b>科目可看该科目全部卡片。</div>';
+  box.innerHTML = h;
+
+  box.querySelectorAll('.idxrow').forEach(el => {
+    const lv = el.dataset.nv;
+    if (lv === '1'){
+      const kk = el.dataset.k;
+      el.onclick = () => { idxOpen.has(kk) ? idxOpen.delete(kk) : idxOpen.add(kk); renderIndex(); };
+    } else if (lv === '2'){
+      const kk = el.dataset.v, path = kk.split('/');
+      let timer = null;
+      el.onclick = () => {
+        if (timer){ clearTimeout(timer); timer = null; return; }
+        idxOpen.has(kk) ? idxOpen.delete(kk) : idxOpen.add(kk); renderIndex();
+      };
+      el.addEventListener('pointerdown', () => {
+        timer = setTimeout(() => {
+          timer = null;
+          filter = { kind:'idx', val:path }; shown = 50;
+          switchTab('cards'); renderChips(); renderList();
+        }, 520);
+      });
+      ['pointerup','pointercancel','pointerleave'].forEach(ev => {
+        el.addEventListener(ev, () => { if (timer){ clearTimeout(timer); timer = null; } });
+      });
+    } else {
+      el.onclick = () => {
+        try { filter = { kind:'idx', val:JSON.parse(el.dataset.v) }; } catch(e){ return; }
+        shown = 50; switchTab('cards'); renderChips(); renderList();
+      };
+    }
+  });
+}
+
+/* 编辑器 */
+let editingId = null, editStar = 0, editMark = false;
+let editIdx = [TOP, SUBJECTS[0], TYPES[0]];
+function renderIdxPick(){
+  const mk = (arr, cur, lv) => arr.map(v =>
+    '<button class="opt' + (v === cur ? ' on' : '') + '" data-lv="' + lv + '" data-v="' + esc(v) + '">'
+    + esc(v) + '</button>').join('');
+  D('edIdx1').innerHTML = mk([TOP], editIdx[0], 0);
+  D('edIdx2').innerHTML = mk(SUBJECTS, editIdx[1], 1);
+  D('edIdx3').innerHTML = mk(TYPES, editIdx[2], 2);
+  D('edIdxHint').textContent = editIdx.join(' › ');
+}
+function paintStar(){
+  D('edStar').querySelectorAll('[data-s]').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.s) === editStar);
+  });
+}
+function paintMark(){
+  D('edMark').querySelectorAll('[data-mk]').forEach(b => {
+    b.classList.toggle('on', (b.dataset.mk === '1') === editMark);
+  });
+}
+function updateCounts(){
+  const set = (el, n, lim) => { el.textContent = n + ' / ' + lim; el.classList.toggle('over', n > lim); };
+  set(D('cntQ'), D('edQ').value.length, LIM_Q);
+  set(D('cntA'), D('edA').value.length, LIM_A);
+  set(D('cntT'), D('edT').value.length, LIM_T);
+}
+function openEditor(id){
+  editingId = id || null;
+  const c = id ? getCard(id) : null;
+  D('edTitle').textContent = c ? '编辑卡片' : '新建卡片';
+  D('edStage').textContent = c ? ('第 ' + c.stage + ' 阶 · 已复习 ' + c.reps + ' 次')
+    : ('剩余可添加 ' + Math.max(0, MAX_CARDS - state.cards.length) + ' 张');
+  D('edQ').value = c ? plain(c.q) : '';
+  D('edA').value = c ? plain(c.a).replace(/<br>/g, '\n') : '';
+  D('edT').value = c ? plain(c.tip) : '';
+  D('edG').value = c ? (c.tags || []).join('::') : (SUBJECTS[0] ? '' : '');
+  D('edCode').value = c ? c.code : '';
+  D('edRefs').value = (c && c.refs) ? c.refs.join(', ') : '';
+  editStar = c ? c.star : 0;
+  editMark = c ? !!c.mark : false;
+  editIdx = (c && c.idx && c.idx.length === 3) ? c.idx.slice() : [TOP, SUBJECTS[0], TYPES[0]];
+  paintStar(); paintMark(); renderIdxPick(); updateCounts();
+  D('edDel').hidden = !c;
+  editAiCard = c;
+  refreshAiEditor();
+  D('edAiField').style.display = c ? '' : 'none';
+  D('maskEdit').hidden = false;
+}
+D('edStar').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-s]') : null;
+  if (!b) return;
+  editStar = Number(b.dataset.s); paintStar();
+};
+D('edMark').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-mk]') : null;
+  if (!b) return;
+  editMark = b.dataset.mk === '1'; paintMark();
+};
+D('edAiToggle').onclick = () => {
+  const c = editAiCard; if (!c || !c.code || typeof AI_NOTES === 'undefined') return;
+  const an = AI_NOTES[c.code]; if (!an) return;
+  if (!state.aiMute || typeof state.aiMute !== 'object') state.aiMute = {};
+  if (state.aiMute[c.code] === aiSig(an)){ delete state.aiMute[c.code]; toast('已恢复这张的 AI 讲解'); }
+  else { state.aiMute[c.code] = aiSig(an); toast('已隐藏这张的 AI 讲解'); }
+  save(); refreshAiEditor(); render();
+};
+['edIdx1','edIdx2','edIdx3'].forEach(id => {
+  D(id).onclick = e => {
+    const b = e.target.closest ? e.target.closest('[data-lv]') : null;
+    if (!b) return;
+    editIdx[Number(b.dataset.lv)] = b.dataset.v; renderIdxPick();
+  };
+});
+D('edIdxGuess').onclick = () => {
+  editIdx = guessIndex(D('edQ').value, D('edA').value, D('edG').value.split('::'));
+  renderIdxPick(); toast('已按内容判断，可再手改');
+};
+['edQ','edA','edT'].forEach(id => { D(id).addEventListener('input', updateCounts); });
+
+D('edSave').onclick = () => {
+  const q = cleanInline(D('edQ').value.replace(/\n/g, '<br>'));
+  const a = cleanInline(D('edA').value.replace(/\n/g, '<br>'));
+  const tip = cleanInline(D('edT').value.replace(/\n/g, '<br>'));
+  const tags = D('edG').value.split('::').map(s => s.trim()).filter(Boolean);
+  const code = D('edCode').value.trim().replace(/^#/, '').toUpperCase().slice(0, 12);
+  const refs = D('edRefs').value.split(/[,，\s]+/)
+    .map(s => s.replace(/^#/,'').toUpperCase()).filter(Boolean).slice(0, 6);
+  if (!plain(q)){ toast('问题不能为空'); return; }
+  if (!plain(a)){ toast('答案不能为空'); return; }
+  if (editingId){
+    const c = getCard(editingId);
+    if (c){
+      if (c.a !== a) c.hl = [];
+      c.q = q; c.a = a; c.tip = tip; c.tags = tags; c.star = editStar; c.mark = editMark;
+      c.code = code; c.refs = refs; c.idx = editIdx.slice(); c.idxAuto = false;
+    }
+  } else {
+    if (state.cards.length >= MAX_CARDS){ toast('已达上限'); return; }
+    state.cards.push(sanitizeCard({ q:q, a:a, tip:tip, tags:tags, star:editStar, mark:editMark,
+      code:code, refs:refs, idx:editIdx.slice(), idxAuto:false, stage:0, due:0, reps:0, created:now() }));
+  }
+  save(); D('maskEdit').hidden = true; newSession([]); renderAll();
+  toast(editingId ? '已保存' : '已添加');
+};
+D('edDel').onclick = () => {
+  if (!editingId) return;
+  const id = editingId;
+  D('maskEdit').hidden = true; removeCard(id);
+};
+D('edCancel').onclick = () => { D('maskEdit').hidden = true; };
+
+function importBackup(text){
+  let o;
+  try { o = JSON.parse(text); } catch(e){ toast('备份不是有效的 JSON'); return; }
+  const arr = Array.isArray(o) ? o : (o && Array.isArray(o.cards) ? o.cards : null);
+  if (!arr){ toast('备份里没有 cards 列表'); return; }
+  const cards = [];
+  for (const it of arr){ const c = sanitizeCard(it); if (c) cards.push(c); }
+  if (!cards.length){ toast('备份里没有有效卡片'); return; }
+  const topSubj = list => {
+    const cnt = {}; let best = '', n = 0;
+    for (const c of list){
+      const s = (c.tags && c.tags[0]) || (c.idx && c.idx[1]) || '';
+      if (!s) continue;
+      cnt[s] = (cnt[s] || 0) + 1;
+      if (cnt[s] > n){ n = cnt[s]; best = s; }
+    }
+    return best;
+  };
+  const deckSubj = topSubj(state.cards), bakSubj = topSubj(cards);
+  if (deckSubj && bakSubj && deckSubj !== bakSubj){
+    if (!confirm('这份备份属于「' + bakSubj + '」，当前卡组是「' + deckSubj + '」。仍要导入吗？')) return;
+  }
+  const byKey = new Map(), byCode = new Map(), byId = new Map();
+  for (const c of state.cards){
+    byKey.set(key(c.q), c);
+    if (c.code) byCode.set(c.code, c);
+    byId.set(c.id, c);
+  }
+  let updated = 0, added = 0;
+  for (const b of cards){
+    let cur = byKey.get(key(b.q));
+    if (!cur && b.code && deckSubj && bakSubj && deckSubj === bakSubj) cur = byCode.get(b.code);
+    if (cur){
+      const keepId = cur.id, keepNote = cur.note;
+      Object.assign(cur, b, { id: keepId });
+      if (!cur.note && keepNote) cur.note = keepNote;
+      updated++;
+    } else {
+      if (byId.has(b.id)) b.id = uid();
+      state.cards.push(b);
+      byId.set(b.id, b);
+      byKey.set(key(b.q), b);
+      if (b.code) byCode.set(b.code, b);
+      added++;
+    }
+  }
+  save(); flushSave(); D('maskImport').hidden = true; newSession([]);
+  if (state.settings.mode === 'cram') cramStart(true);
+  renderAll();
+  toast('已恢复：更新 ' + updated + ' 张，新增 ' + added + ' 张');
+}
+
+/* 导入导出 */
+D('btnImport').onclick = () => { D('impText').value = ''; D('maskImport').hidden = false; };
+D('impCancel').onclick = () => { D('maskImport').hidden = true; };
+D('impOk').onclick = () => {
+  const rawImp = D('impText').value.trim();
+  if (rawImp.charAt(0) === '{' || rawImp.charAt(0) === '['){ importBackup(rawImp); return; }
+  const res = parseSource(rawImp, false);
+  if (!res.cards.length){ toast('没有解析到有效卡片'); return; }
+  const room = Math.max(0, MAX_CARDS - state.cards.length);
+  const take = res.cards.slice(0, room);
+  const have = new Set(state.cards.map(c => key(c.q)));
+  let added = 0, skipped = 0;
+  for (const c of take){
+    const k = key(c.q);
+    if (have.has(k)){ skipped++; continue; }
+    state.cards.push(c); have.add(k); added++;
+  }
+  save(); flushSave(); D('maskImport').hidden = true; newSession([]);
+  if (state.settings.mode === 'cram') cramStart(true);
+  renderAll();
+  toast('导入 ' + added + ' 张' + (skipped ? '，跳过重复 ' + skipped : ''));
+};
+D('btnExport').onclick = () => {
+  D('expCount').textContent = state.cards.length + ' 张'
+    + (notedCount() ? ' · 含批注 ' + notedCount() + ' 条' : '');
+  D('expText').value = JSON.stringify({ v:1, exportedAt:new Date().toISOString(),
+    count:state.cards.length, cards:state.cards }, null, 1);
+  D('maskExport').hidden = false;
+};
+D('expClose').onclick = () => { D('maskExport').hidden = true; };
+D('expCopy').onclick = async () => {
+  const t = D('expText').value;
+  try { await navigator.clipboard.writeText(t); toast('已复制'); return; } catch(e){}
+  try { D('expText').select(); document.execCommand('copy'); toast('已复制'); }
+  catch(e){ toast('复制失败，请长按全选'); }
+};
+D('expFile').onclick = () => {
+  try {
+    const blob = new Blob([D('expText').value], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = APP.name + '-备份-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('已生成备份文件');
+  } catch(e){ toast('下载失败，请改用复制'); }
+};
+
+/* 设置 */
+function openSettings(){
+  D('setStat').textContent = state.cards.length + ' 张';
+  D('optMode').querySelectorAll('[data-m]').forEach(b => {
+    b.classList.toggle('on', b.dataset.m === state.settings.mode);
+  });
+  D('optNew').querySelectorAll('[data-n]').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.n) === state.settings.dailyNew);
+  });
+  const k = counts(), bank = seedParsed().cards.length;
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  let size = 0;
+  try { size = new Blob([JSON.stringify(state.cards)]).size; } catch(e){}
+  D('todayNote').innerHTML =
+      '内置题库 <b>' + bank + '</b> 张（版本 ' + APP.seedVer + '）　本地 <b>'
+      + state.cards.length + '</b> 张<br>'
+    + '重复组 <b>' + groups.length + '</b> 组（多出 <b>' + extra + '</b> 张）<br>'
+    + '未学 <b>' + k.fresh + '</b>　到期 <b>' + k.due + '</b>　标记 <b>' + markedCount() + '</b><br>'
+    + '今日已学新卡 <b>' + state.today.newCount + '</b> / ' + state.settings.dailyNew
+    + '　复习 <b>' + state.today.reviewed + '</b> 次<br>'
+    + '今日时长 <b>' + mmss(state.today.seconds) + '</b>　存储约 <b>'
+    + (size/1024).toFixed(0) + ' KB</b>';
+  D('maskSet').hidden = false;
+}
+D('gear').onclick = openSettings;
+D('setDone').onclick = () => { D('maskSet').hidden = true; renderAll(); };
+D('setToday').onclick = () => {
+  ensureToday(); state.today.seconds = 0; save(); openSettings(); paintTime();
+  toast('今日学时已归零');
+};
+D('setResetToday').onclick = () => {
+  ensureToday(); state.today.newCount = 0; state.today.reviewed = 0;
+  newSession([]); save(); flushSave(); renderAll(); openSettings();
+  toast('已重置今日计数');
+};
+D('setSeed').onclick = () => {
+  const n = mergeSeed();
+  saveDirty = true; flushSave();
+  newSession([]); renderAll(); openSettings();
+  toast(n ? ('已补齐 ' + n + ' 张 · 共 ' + state.cards.length + ' 张')
+          : ('题库已完整 · 共 ' + state.cards.length + ' 张'));
+};
+D('setReindex').onclick = () => {
+  const n = reindexAuto();
+  saveDirty = true; flushSave();
+  renderAll(); openSettings();
+  toast(n ? ('已重算 ' + n + ' 张') : '索引没有需要更新的');
+};
+D('setDup').onclick = () => {
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  if (!extra){ toast('没有发现重复卡片'); return; }
+  const ok = window.confirm('发现 ' + groups.length + ' 组重复（共多出 ' + extra + ' 张）。\n\n'
+    + '清理会保留每组中复习进度最多的那一张，合并标记/星级/编号，其余删除。\n\n确定清理？');
+  if (!ok) return;
+  const n = dedupe();
+  save(); flushSave(); newSession([]); renderAll(); openSettings();
+  toast('已清理 ' + n + ' 张重复 · 共 ' + state.cards.length + ' 张');
+};
+D('setResetAll').onclick = () => {
+  const ok = window.confirm('重置全部复习进度：\n\n'
+    + '所有 ' + state.cards.length + ' 张卡都会变回「新卡」，'
+    + '阶数/到期时间/复习次数清零。\n\n卡片内容、个人标记、星级、编号、索引全部保留。\n\n确定？');
+  if (!ok) return;
+  for (const c of state.cards){
+    c.stage = 0; c.due = 0; c.reps = 0; c.lapses = 0; c.lastAt = 0;
+  }
+  ensureToday();
+  state.today.newCount = 0;
+  state.today.reviewed = 0;
+  newSession([]);
+  save(); flushSave(); renderAll(); openSettings();
+  toast('已重置，全部 ' + state.cards.length + ' 张变成新卡');
+};
+D('setClear').onclick = () => {
+  const ok = window.confirm('清空全部卡片：\n\n'
+    + '本地 ' + state.cards.length + ' 张卡会全部删除（包括自己加的）。\n'
+    + '内置题库不受影响，点「补齐题库」可重新装入。\n\n'
+    + '建议先「卡片库 → ⤒ 导出」备份。\n\n确定清空？');
+  if (!ok) return;
+  state.cards = [];
+  cram.list = []; cram.pos = 0; cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+  cramSave();
+  state.seeded = true;
+  state.seedVer = APP.seedVer;
+  ensureToday();
+  state.today.newCount = 0;
+  state.today.reviewed = 0;
+  newSession([]);
+  save(); flushSave(); renderAll(); openSettings();
+  toast('已清空。点「补齐题库」重新装入 ' + seedParsed().cards.length + ' 张');
+};
+D('optMode').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-m]') : null;
+  if (!b) return;
+  state.settings.mode = b.dataset.m;
+  if (state.settings.mode === 'cram') cramStart(!cram.list.length);
+  save(); flushSave();
+  D('optMode').querySelectorAll('[data-m]').forEach(x => { x.classList.toggle('on', x === b); });
+  renderAll();
+};
+D('optNew').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-n]') : null;
+  if (!b) return;
+  state.settings.dailyNew = Number(b.dataset.n);
+  save();
+  D('optNew').querySelectorAll('[data-n]').forEach(x => { x.classList.toggle('on', x === b); });
+  newSession([]); renderAll(); openSettings();
+};
+
+/* 标签页 */
+let curTab = 'review';
+function switchTab(t){
+  curTab = t;
+  D('scrReview').hidden = (t !== 'review');
+  D('scrCards').hidden = (t !== 'cards');
+  D('scrIndex').hidden = (t !== 'index');
+  D('fab').hidden = (t === 'review');
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); });
+  if (t === 'cards'){ renderChips(); renderList(); }
+  else if (t === 'index') renderIndex();
+  else render();
+  paintTime();
+}
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => { Sound.unlock(); switchTab(b.dataset.tab); };
+});
+D('fab').onclick = () => openEditor(null);
+D('search').addEventListener('input', e => {
+  keyword = e.target.value; shown = 50; renderList();
+});
+
+document.addEventListener('keydown', e => {
+  if (!D('maskEdit').hidden || !D('maskImport').hidden
+      || !D('maskExport').hidden || !D('maskSet').hidden
+      || !D('timerMask').hidden || !D('calMask').hidden) return;
+  if (curTab !== 'review') return;
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); goPrev(); return; }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); goNext(); return; }
+  const isCram = state.settings.mode === 'cram';
+  const rev = isCram ? cram.revealed : session.revealed;
+  if (e.key === ' ' || e.key === 'Enter'){
+    e.preventDefault();
+    if (!rev){
+      if (isCram){ cram.revealed = true; Sound.unlock(); Sound.flip(); renderCram(); }
+      else reveal();
+    }
+    return;
+  }
+  if (e.key.toLowerCase() === 'm' && !isCram){ toggleMark(curCard()); return; }
+  if (!rev) return;
+  if (isCram){
+    if (e.key === '1') cramGrade('n');
+    else if (e.key === '2') cramGrade('k');
+  } else {
+    if (e.key === '1') grade('f');
+    else if (e.key === '2') grade('o');
+    else if (e.key === '3') grade('e');
+  }
+});
+
+/* 提示 */
+let toastTimer = null;
+function toast(msg, actionLabel, onAction){
+  const el = D('toast');
+  if (!el) return;
+  el.innerHTML = ''; el.textContent = msg;
+  if (actionLabel && onAction){
+    const b = document.createElement('b');
+    b.textContent = ' ' + actionLabel;
+    b.style.cssText = 'color:#8FC8FF;margin-left:10px';
+    b.onclick = ev => { ev.stopPropagation(); hideToast(); onAction(); };
+    el.appendChild(b); el.style.pointerEvents = 'auto';
+  } else el.style.pointerEvents = 'none';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4200);
+}
+function hideToast(){
+  const el = D('toast');
+  if (el) el.classList.remove('show');
+  clearTimeout(toastTimer);
+}
+function renderAll(){
+  renderHeader(); renderBadge();
+  if (curTab === 'cards'){ renderChips(); renderList(); }
+  else if (curTab === 'index') renderIndex();
+  else render();
+}
+
+/* 启动 */
+function boot(){
+  document.title = APP.name;
+  if (D('appName')) D('appName').textContent = APP.name;
+  ensureToday();
+  if (!load()) state.cards = [];
+
+  const fixed = normalizeAll();
+  const revised = applyContentUpdates();
+  let added = 0;
+  if (!state.seeded || (state.seedVer || 0) < APP.seedVer) added = mergeSeed();
+
+  let idxN = 0;
+  if ((state.idxVer || 0) < 1) idxN = applyIndexMigration();
+
+  saveDirty = true; flushSave();
+
+  cramLoad();
+  if (state.settings.mode === 'cram' && !cram.list.length) cramStart(true);
+  newSession([]);
+  renderHeader(); renderBadge(); switchTab('review');
+  startTimer();
+
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  const msg = [];
+  if (revised) msg.push('修订 ' + revised + ' 张');
+  if (added) msg.push('装入 ' + added + ' 张');
+  if (fixed) msg.push('修正 ' + fixed + ' 张');
+  if (idxN) msg.push('索引 ' + idxN + ' 张');
+  msg.push('共 ' + state.cards.length + ' 张');
+  setTimeout(() => {
+    toast(msg.join('，') + (extra ? '　⚠有 ' + extra + ' 张重复，去设置清理' : ''));
+  }, 350);
+}
+
+try { boot(); }
+catch (err){
+  const d = document.createElement('div');
+  d.id = 'fatal';
+  d.textContent = '初始化失败\n\n' + (err && err.stack ? err.stack : String(err))
+    + '\n\n把这段发给我。数据没丢，还在浏览器里。';
+  document.body.appendChild(d);
+}
+</script>
+
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}/* ===== 工具：计时 / 日历 ===== */
+function logDay(){
+  try{
+    ensureToday();
+    if (!state.history || typeof state.history !== 'object') state.history = {};
+    state.history[todayKey()] = { s: state.today.seconds || 0, n: state.today.reviewed || 0 };
+    const ks = Object.keys(state.history);
+    if (ks.length > 800){
+      ks.sort();
+      ks.slice(0, ks.length - 800).forEach(k => { delete state.history[k]; });
+    }
+  }catch(e){}
+}
+
+(function(){
+  const $ = id => document.getElementById(id);
+  let calCursor = new Date();
+  let calSel = null;
+
+  function streak(){
+    const d = new Date();
+    const k0 = todayKey(d.getTime());
+    if (!(state.history && state.history[k0] && state.history[k0].s > 0)) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (n < 3650){
+      const k = todayKey(d.getTime());
+      const r = state.history && state.history[k];
+      if (!r || !(r.s > 0)) break;
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
+    return n;
+  }
+
+  function sync(){
+    ensureToday();
+    const sec = state.today.seconds || 0;
+    if ($('timerBtn')) $('timerBtn').classList.toggle('on', !state.timerPaused && curTab === 'review');
+    if ($('tmBig')) $('tmBig').textContent = mmss(sec);
+    if ($('tmStatus')) $('tmStatus').textContent = state.timerPaused ? '已暂停' : '计时中';
+    if ($('tmCount')) $('tmCount').textContent = (state.today.reviewed || 0);
+    if ($('tmStreak')) $('tmStreak').textContent = streak() + ' 天';
+    if ($('tmToggle')) $('tmToggle').textContent = state.timerPaused ? '继续' : '暂停';
+  }
+
+  function openMask(id){ const m = $(id); if (m) m.hidden = false; }
+  function closeMask(id){ const m = $(id); if (m) m.hidden = true; }
+
+  function renderCal(){
+    const y = calCursor.getFullYear(), m = calCursor.getMonth();
+    $('calMonth').textContent = y + ' 年 ' + (m + 1) + ' 月';
+    const first = new Date(y, m, 1).getDay();
+    const days = new Date(y, m + 1, 0).getDate();
+    const tk = todayKey();
+    let h = '';
+    for (let i = 0; i < first; i++) h += '<button class="cal-day blank" tabindex="-1"></button>';
+    for (let d = 1; d <= days; d++){
+      const k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const r = state.history && state.history[k];
+      const has = r && r.s > 0;
+      const cls = ['cal-day'];
+      if (has) cls.push('has');
+      if (k === tk) cls.push('today');
+      if (k === calSel) cls.push('sel');
+      h += '<button class="' + cls.join(' ') + '" data-d="' + k + '">' + d + (has ? '<i class="d"></i>' : '') + '</button>';
+    }
+    $('calGrid').innerHTML = h;
+  }
+
+  function showDay(k){
+    const r = state.history && state.history[k];
+    const p = k.split('-');
+    const label = p[0] + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日';
+    $('calDetail').innerHTML = '<b>' + label + '</b><br>'
+      + (r && r.s > 0 ? ('学习 ' + mmss(r.s) + ' · 复习 ' + (r.n || 0) + ' 次') : '这天没有记录');
+  }
+
+  if ($('calBtn')) $('calBtn').onclick = () => {
+    const now = new Date();
+    calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+    calSel = todayKey();
+    renderCal(); showDay(calSel); openMask('calMask');
+  };
+  if ($('timerBtn')) $('timerBtn').onclick = () => { sync(); openMask('timerMask'); };
+
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.onclick = () => closeMask(b.dataset.close);
+  });
+  ['timerMask', 'calMask'].forEach(id => {
+    const m = $(id);
+    if (m) m.addEventListener('click', e => { if (e.target === m) m.hidden = true; });
+  });
+
+  if ($('tmToggle')) $('tmToggle').onclick = () => {
+    state.timerPaused = !state.timerPaused;
+    save(); sync();
+  };
+  if ($('tmReset')) $('tmReset').onclick = () => {
+    if (!window.confirm('重置今天的计时和复习次数？')) return;
+    ensureToday();
+    state.today.seconds = 0;
+    state.today.reviewed = 0;
+    logDay(); save(); flushSave(); sync(); renderAll();
+  };
+
+  if ($('calPrev')) $('calPrev').onclick = () => { calCursor.setMonth(calCursor.getMonth() - 1); renderCal(); };
+  if ($('calNext')) $('calNext').onclick = () => { calCursor.setMonth(calCursor.getMonth() + 1); renderCal(); };
+  if ($('calToday')) $('calToday').onclick = () => {
+    const now = new Date();
+    calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+    calSel = todayKey(); renderCal(); showDay(calSel);
+  };
+  if ($('calGrid')) $('calGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-d]');
+    if (!b) return;
+    calSel = b.dataset.d; renderCal(); showDay(calSel);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('timerMask') && !$('timerMask').hidden){ $('timerMask').hidden = true; e.stopPropagation(); }
+    if ($('calMask') && !$('calMask').hidden){ $('calMask').hidden = true; e.stopPropagation(); }
+  }, true);
+
+  function flushNow(){ try{ logDay(); saveDirty = true; flushSave(); }catch(e){} }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushNow(); });
+  window.addEventListener("pagehide", flushNow);
+
+  setInterval(sync, 1000);
+  sync();
+})();
+
+</script>
+</body>
+</html>

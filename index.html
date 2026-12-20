@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FC">
+<title>社心记忆卡</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="社心记忆卡">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  background:linear-gradient(180deg,#F5F7FC 0%,#EBF1F6 60%,#E0E9F1 100%);
+  background-attachment:fixed;color:#1E2B40;
+  font:16px/1.6 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+  display:flex;justify-content:center;
+  padding:calc(26px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:none;
+}
+.wrap{width:100%;max-width:720px}
+header{margin-bottom:20px}
+h1{margin:0 0 6px;font-size:25px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+h1 em{font-style:normal;font-size:10.5px;font-weight:800;color:#1E4FA8;background:#E8EFFB;
+  border:1px solid #BED0EA;border-radius:7px;padding:2px 7px;letter-spacing:.5px;transform:translateY(2px)}
+.sub{margin:0;color:#566A8A;font-size:14px}
+.sub b{color:#1E4FA8;font-weight:700}
+.today{
+  margin-top:14px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#fff;border:1px solid #D7E1F1;border-radius:12px;
+  padding:8px 13px;font-size:13px;color:#566A8A;
+  box-shadow:0 2px 8px rgba(32,84,66,.06)
+}
+.today[hidden]{display:none!important}
+.today b{color:#1E4FA8;font-size:15px;font-variant-numeric:tabular-nums}
+.today span{color:#8C9DB8}
+.today{flex-direction:column;align-items:flex-start;gap:1px}
+.tline{display:flex;align-items:baseline;gap:7px;font-size:12.5px;color:#7487A0}
+.tline b{font-size:19px;letter-spacing:.5px}
+.tsub{font-size:11.5px;color:#8C9DB8}
+.tsub b{font-size:11.5px;color:#566A8A;font-weight:700}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+.card{
+  display:flex;gap:14px;align-items:stretch;
+  background:#fff;border:1px solid #D7E1F1;border-radius:18px;
+  padding:15px 16px;text-decoration:none;color:inherit;
+  box-shadow:0 4px 16px rgba(32,84,66,.07);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(32,84,66,.12);border-color:#BED0EA}
+.card:active{transform:translateY(0)}
+.bar{width:5px;border-radius:4px;flex:0 0 auto}
+.main{flex:1 1 auto;min-width:0}
+.name{font-size:16.5px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:7px}
+.name em{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;letter-spacing:0}
+.desc{margin-top:2px;font-size:12.5px;color:#7487A0}
+.meta{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#566A8A}
+.pill{background:#EEF3FB;border:1px solid #D7E1F1;border-radius:8px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.pill.due{background:#FBEFF0;border-color:#EBCFCD;color:#A84A3F}
+.pill.new{background:#EEF3FB;border-color:#BED0EA;color:#1E4FA8}
+.arrow{align-self:center;color:#A6B6CF;font-size:18px;flex:0 0 auto}
+.install{margin-top:16px;background:#fff;border:1px solid #D7E1F1;border-radius:14px;padding:0 15px;box-shadow:0 3px 12px rgba(32,84,66,.05)}
+.install summary{cursor:pointer;list-style:none;padding:13px 0;font-size:14px;font-weight:800;color:#334A66;display:flex;align-items:center;gap:7px}
+.install summary::-webkit-details-marker{display:none}
+.install summary::after{content:"›";margin-left:auto;color:#A6B6CF;transition:transform .2s}
+.install[open] summary::after{transform:rotate(90deg)}
+.install .body{padding:0 0 14px;font-size:13px;line-height:1.85;color:#566A8A}
+.install ol{margin:6px 0 0;padding-left:18px}
+.install code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#E8EFFB;border-radius:5px;padding:1px 5px}
+.foot{margin-top:22px;font-size:12px;line-height:1.8;color:#7487A0;border-top:1px dashed #D7E1F1;padding-top:14px}
+.foot b{color:#334A66}
+.warn{background:#FDF8EC;border-left:3px solid #EFD9A8;border-radius:0 9px 9px 0;padding:9px 12px;margin-top:14px;font-size:12.5px;color:#8A7A66}
+/* ===== Index 学习日历 ===== */
+.headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cal-btn{width:38px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid #D7E1F1;background:#fff;color:#1E4FA8;border-radius:11px;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(30,79,168,.08);transition:background .12s,border-color .12s,transform .12s}
+.cal-btn:hover{background:#EEF3FB;border-color:#BED0EA}
+.cal-btn:active{transform:scale(.96)}
+.cal-btn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cal-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,28,50,.48)}
+.cal-overlay.show{display:flex}
+.cal-modal{width:min(100%,430px);max-height:92vh;overflow:auto;background:#fff;border:1px solid #D7E1F1;border-radius:20px;padding:14px 14px 12px;box-shadow:0 20px 60px rgba(15,35,70,.30)}
+.cal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cal-head h2{margin:0;font-size:18px;color:#1E4FA8;letter-spacing:.3px}
+.cal-head p{margin:3px 0 0;font-size:11.5px;color:#6F82A0;line-height:1.45}
+.cal-x{border:0;background:transparent;color:#6F82A0;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:8px}
+.cal-x:hover{background:#EEF3FB}
+.cal-nav{display:flex;align-items:center;gap:6px;margin:10px 0 9px}
+.cal-nav button{border:1px solid #D7E1F1;background:#fff;color:#566A8A;border-radius:8px;font-family:inherit;cursor:pointer}
+.cal-nav button:hover{background:#EEF3FB;color:#1E4FA8}
+.cal-prev,.cal-next{width:30px;height:30px;font-size:18px;line-height:1;padding:0}
+.cal-month{flex:1;text-align:center;font-size:15px;font-weight:700;color:#1E4FA8}
+.cal-today{height:30px;padding:0 9px;font-size:11.5px;font-weight:700;color:#1E4FA8;border-color:#BED0EA!important;background:#EEF3FB!important}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-week span{text-align:center;font-size:10px;color:#8C9DB8}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{min-width:0;min-height:55px;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;border:1px solid #D7E1F1;border-radius:9px;background:#fff;color:#1E2B40;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:background .12s,border-color .12s}
+.cal-day:hover{background:#F1F5FC}
+.cal-day.blank{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+.cal-day .num{font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums;font-weight:600;z-index:1}
+.cal-day .lbl{width:100%;margin-top:2px;text-align:center;font-size:8.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.cal-day .lbl.lunar{color:#9AA8BD}
+.cal-day .lbl.ev-fest{color:#C0392B;font-weight:700}
+.cal-day .lbl.ev-term{color:#2E7D6E;font-weight:700}
+.cal-day .lbl.ev-birth{color:#A4402F;font-weight:700}
+.cal-day .lbl.ev-mem{color:#8A7355;font-weight:600}
+.cal-day .lbl.ev-warn{color:#A8762A;font-weight:700}
+.cal-day.today{border-color:#1E4FA8;border-width:1.5px}
+.cal-day.sel{background:#E8EFFB;border-color:#1E4FA8;box-shadow:0 0 0 2px rgba(30,79,168,.12) inset}
+.cal-day.has-study{background:#F2F6FE}
+.cal-day.has-study.sel{background:#E4ECFC}
+.cal-day.has-study .num{color:#1E4FA8;font-weight:800}
+.cal-day .study-dot{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#1E4FA8;z-index:2}
+.cal-day.marked{background:#FFF7F6}
+.cal-day.marked.has-study{background:linear-gradient(135deg,#FFF7F6 0 55%,#F2F6FE 55% 100%)}
+.cal-day .cal-mark{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:23px;height:23px;border:2px solid #D64541;border-radius:50%;pointer-events:none;z-index:2}
+.cal-day.marked .num{color:#B33A32}
+.cal-detail{margin-top:10px;padding-top:10px;border-top:1px solid #D7E1F1;max-height:210px;overflow:auto}
+.cal-dhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cal-dhead b{font-size:14px;color:#1E2B40}
+.cal-dhead span{font-size:10.5px;color:#6F82A0}
+.cal-study{margin-top:8px;padding:8px 9px;border:1px solid #BED0EA;background:#F2F6FE;border-radius:10px}
+.cal-study-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;color:#566A8A}
+.cal-study-head b{font-size:11.5px;color:#1E4FA8}
+.cal-study-row{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.6;color:#334A66;margin-top:3px}
+.cal-study-row i{width:6px;height:6px;border-radius:50%;background:#1E4FA8;flex:none}
+.cal-study-row b{margin-left:auto;font-variant-numeric:tabular-nums;color:#153A80}
+.cal-mark-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cal-mark-btn{border:1px solid #E7B7B4;background:#FBE9E8;color:#C0392B;border-radius:8px;padding:4px 9px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.cal-mark-btn:hover{background:#F7DCDA}
+.cal-mark-btn.on{background:#D64541;border-color:#D64541;color:#fff}
+.cal-mark-row small{font-size:10px;color:#8C9DB8}
+.cal-evs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.cal-ev{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border-radius:10px;background:#FBF9F4;border:1px solid #E8E2D5}
+.cal-tag{flex:none;font-size:9.5px;font-weight:700;line-height:1.5;padding:2px 6px;border-radius:999px;white-space:nowrap}
+.cal-ev-main{min-width:0;font-size:11.5px;line-height:1.5;color:#4A4438}
+.cal-ev-main b{display:block;font-size:11.5px;color:#3B2A33;font-weight:700}
+.cal-ev-main small{display:block;margin-top:2px;font-size:10.5px;color:#8C8577;line-height:1.45}
+.cal-empty{margin-top:8px;padding:10px 8px;text-align:center;font-size:11.5px;color:#8C9DB8;line-height:1.6;background:#F6F8FC;border:1px dashed #D7E1F1;border-radius:10px}
+@media(max-width:420px){
+  .cal-btn{width:34px;height:34px}
+  .cal-btn svg{width:18px;height:18px}
+  .cal-modal{border-radius:16px;padding:12px 10px 10px}
+  .cal-head h2{font-size:17px}
+  .cal-nav{margin:8px 0}
+  .cal-day{min-height:47px;padding:3px 1px 2px}
+  .cal-day .num{font-size:12px}
+  .cal-day .lbl{font-size:8px}
+  .cal-day .cal-mark{width:21px;height:21px;top:2px}
+  .cal-detail{max-height:190px}
+  .cal-ev{padding:6px 7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="headrow">
+      <div>
+        <h1>社心记忆卡 <em>离线可用</em></h1>
+        <p class="sub">2 组卡，共 <b>388</b> 张 · 点击进入</p>
+      </div>
+      <button class="cal-btn" id="calBtn" type="button" aria-label="打开学习日历" title="学习日历">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+          <path d="M7 3v4M17 3v4M3 10h18"></path>
+          <path d="M8 14h2M14 14h2M8 18h2M14 18h2"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="today" id="today">
+      <div class="tline"><span>今天已学</span><b id="timeN">0:00</b></div>
+      <div class="tsub">到期 <b id="dueN">0</b> 张 <span>·</span> 新卡 <b id="newN">0</b> 张 <span>·</span> 复习 <b id="revN">0</b> 次</div>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <details class="install">
+    <summary>添加到手机主屏幕</summary>
+    <div class="body">
+      <b>iPhone / iPad</b>：用 Safari 打开本页 → 点底部「分享」→「添加到主屏幕」。<br>
+      <b>安卓</b>：用 Chrome 打开 → 右上角 ⋮ →「安装应用」或「添加到主屏幕」。<br>
+      添加后从图标进入即为全屏，断网也能用。<br>
+      <b>注意</b>：第一次打开必须联网，等页面加载完，离线缓存才会写入。
+    </div>
+  </details>
+
+  <div class="warn">
+    进度存在本机浏览器里，不随账号同步。清缓存、换手机、换网址都会丢，重要进度请用卡组内的「导出」备份。
+  </div>
+
+  <div class="foot">
+    <b>使用顺序</b>：新卡过一轮 → 到期后按记忆曲线复习 → 拿不准的标 ⚑ 集中刷。<br>
+    <b>备份</b>：卡片库右上角「⤒」导出 JSON；换设备时用「⤓」导入。<br>
+    <b>范围</b>：复试 03 人格与社会心理学；社心按侯玉波第五版框架，人格含荣格专题、特质论、测评与自我。星级为复试重要度，不是教材官方标注。
+  </div>
+</div>
+
+<div class="cal-overlay" id="calOverlay">
+  <div class="cal-modal" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="cal-head">
+      <div>
+        <h2 id="calTitle">学习日历</h2>
+        <p id="calSub">学习记录 · 红圈标注 · 节日节气</p>
+      </div>
+      <button class="cal-x" id="calClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="cal-nav">
+      <button class="cal-prev" id="calPrev" type="button" aria-label="上个月">‹</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button class="cal-next" id="calNext" type="button" aria-label="下个月">›</button>
+      <button class="cal-today" id="calToday" type="button">今天</button>
+    </div>
+    <div class="cal-week">
+      <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-detail" id="calDetail"></div>
+  </div>
+</div>
+
+<script>
+const DECKS = [
+  { name:'社会心理学', file:'social.html', key:'socards.social.v1',
+    color:'#1E4FA8', total:227, chapters:12, desc:'侯玉波 · 第五版框架', badge:'' },
+  { name:'人格心理学', file:'personality.html', key:'socards.personality.v1',
+    color:'#6F4E6B', total:161, chapters:11, desc:'理论 · 荣格专题 · 测评', badge:'' }
+];
+
+function readStats(key){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o || !Array.isArray(o.cards) || !o.cards.length) return null;
+    const end = new Date(); end.setHours(23,59,59,999);
+    let due = 0, fresh = 0;
+    for(const c of o.cards){
+      if(!c.reps) fresh++;
+      else if(c.due <= end.getTime()) due++;
+    }
+    let secs = 0, rev = 0;
+    const t = o.today;
+    if(t && typeof t === 'object'){
+      const d = new Date();
+      const k = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0')
+        + '-' + String(d.getDate()).padStart(2,'0');
+      if(t.date === k){
+        secs = Number(t.seconds) || 0;
+        rev = Number(t.reviewed) || 0;
+      }
+    }
+    return { due, fresh, total:o.cards.length, secs, rev };
+  }catch(e){ return null; }
+}
+
+function fmtTime(s){
+  s = Math.max(0, Math.floor(s || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  return h ? h + ':' + String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0')
+           : m + ':' + String(x).padStart(2,'0');
+}
+
+const grid = document.getElementById('grid');
+let allDue = 0, allNew = 0, allSecs = 0, allRev = 0, reachable = 0;
+
+DECKS.forEach(d => {
+  const st = readStats(d.key);
+  const total = st ? st.total : d.total;
+  if(st){
+    allDue += st.due; allNew += st.fresh;
+    allSecs += st.secs || 0; allRev += st.rev || 0;
+    reachable++;
+  } else {
+    allNew += d.total;
+  }
+  const status = st
+    ? (st.due ? `<span class="pill due">到期 ${st.due}</span>` : `<span class="pill">今天无到期</span>`)
+      + `<span class="pill new">新卡 ${st.fresh}</span>`
+    : `<span class="pill">新卡 ${d.total}</span>`;
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = d.file;
+  a.innerHTML = `
+    <span class="bar" style="background:${d.color}"></span>
+    <span class="main">
+      <span class="name">${d.name}${d.badge ? `<em style="background:${d.color}">${d.badge}</em>` : ''}</span>
+      <span class="desc">${d.desc}</span>
+      <span class="meta">
+        <span class="pill">${total} 张</span>
+        <span class="pill">${d.chapters} 章</span>
+        ${status}
+      </span>
+    </span>
+    <span class="arrow">›</span>`;
+  grid.appendChild(a);
+});
+
+
+document.getElementById('timeN').textContent = fmtTime(allSecs);
+document.getElementById('dueN').textContent = allDue;
+document.getElementById('newN').textContent = allNew;
+document.getElementById('revN').textContent = allRev;
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<script>
+(function(){
+'use strict';
+
+const DATA = {"name":"focusgarden 日历标注","version":"1.0","updated":"2026-11-04","source":"惜时.html / happy-tomato.html / quarterbloom.html","rank":{"fest":0,"term":1,"birth":2,"mem":3,"warn":4},"types":{"fest":{"label":"节日","color":"#D64541","bg":"#FBE9E8","rank":0},"term":{"label":"节气","color":"#2F6B4F","bg":"#E7F1EA","rank":1},"birth":{"label":"诞辰·纪念","color":"#A4402F","bg":"#F7E6E2","rank":2},"mem":{"label":"逝世·牺牲","color":"#8A7355","bg":"#F0ECE3","rank":3},"warn":{"label":"警示·反思","color":"#A8762A","bg":"#F8EFDC","rank":4}},"solarTerms":["春分","清明","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒","大寒","立春","雨水","惊蛰"],"lunarEvents":[{"m":1,"d":1,"s":"春节","f":"春节","t":"fest"},{"m":1,"d":15,"s":"元宵","f":"元宵节","t":"fest"},{"m":3,"d":3,"s":"宜春游","f":"三月三 · 宜春游","t":"fest"},{"m":5,"d":5,"s":"端午","f":"端午节","t":"fest"},{"m":7,"d":7,"s":"宜乞巧","f":"七月七 · 宜乞巧","t":"fest"},{"m":7,"d":15,"s":"中元","f":"中元节","t":"fest"},{"m":8,"d":15,"s":"中秋","f":"中秋节","t":"fest"},{"m":9,"d":9,"s":"重阳","f":"重阳节","t":"fest"},{"m":10,"d":1,"s":"送寒衣","f":"十月初一 · 送寒衣","t":"fest"},{"m":12,"d":8,"s":"腊八","f":"腊八节","t":"fest"}],"solarEvents":[{"m":1,"d":1,"s":"元旦","f":"元旦","t":"fest"},{"m":1,"d":8,"s":"周恩来","f":"周恩来逝世纪念日（1976）","t":"mem"},{"m":1,"d":12,"s":"刘胡兰","f":"刘胡兰纪念日（1947 就义）","t":"mem","n":"“生的伟大，死的光荣”，年龄最小的女烈士"},{"m":1,"d":21,"s":"列宁","f":"列宁逝世纪念日（1924）","t":"mem"},{"m":1,"d":27,"s":"宋庆龄","f":"宋庆龄诞辰（1893）","t":"birth","n":"共和国名誉主席，“国之瑰宝”"},{"m":2,"d":4,"s":"邓颖超","f":"邓颖超诞辰（1904）","t":"birth"},{"m":2,"d":7,"s":"二七","f":"二七纪念日（1923）","t":"birth","n":"京汉铁路大罢工，中共早期工运起点"},{"m":2,"d":23,"s":"杨靖宇","f":"杨靖宇纪念日（1940 牺牲）","t":"mem","n":"东北抗联主要创建者"},{"m":3,"d":5,"s":"学雷锋","f":"学雷锋纪念日","t":"birth"},{"m":3,"d":5,"s":"周恩来","f":"周恩来诞辰（1898）","t":"birth"},{"m":3,"d":5,"s":"何泽慧","f":"何泽慧诞辰（1914）","t":"birth","n":"核物理学家，“中国居里夫人”，与钱三强共发现铀三分裂、四分裂"},{"m":3,"d":7,"s":"竺可桢","f":"竺可桢诞辰（1890）","t":"birth","n":"中国现代气象学、地理学奠基人"},{"m":3,"d":8,"s":"妇女节","f":"三八妇女节","t":"fest"},{"m":3,"d":13,"s":"赖宁","f":"赖宁纪念日（1988 救火牺牲）","t":"mem","n":"少年英雄，“英雄少年”"},{"m":3,"d":14,"s":"马克思","f":"马克思逝世纪念日（1883）","t":"mem"},{"m":3,"d":18,"s":"巴黎公社","f":"巴黎公社纪念日（1871 起义）","t":"birth","n":"人类第一个无产阶级政权尝试"},{"m":3,"d":28,"s":"高尔基","f":"高尔基诞辰（1868）","t":"birth","n":"苏联文学奠基人"},{"m":4,"d":22,"s":"列宁","f":"列宁诞辰（1870）","t":"birth"},{"m":4,"d":24,"s":"航天日","f":"中国航天日","t":"birth","n":"1970 东方红一号发射成功"},{"m":5,"d":1,"s":"劳动节","f":"国际劳动节","t":"fest"},{"m":5,"d":4,"s":"青年节","f":"五四青年节（1919）","t":"fest"},{"m":5,"d":5,"s":"马克思","f":"马克思诞辰（1818）","t":"birth"},{"m":5,"d":9,"s":"卫国战争","f":"苏联卫国战争胜利纪念日（1945）","t":"mem"},{"m":5,"d":14,"s":"焦裕禄","f":"焦裕禄纪念日（1964 病逝）","t":"mem","n":"“县委书记的榜样”"},{"m":5,"d":28,"s":"童第周","f":"童第周诞辰（1902）","t":"birth","n":"实验胚胎学奠基人，“中国克隆之父”"},{"m":5,"d":29,"s":"宋庆龄","f":"宋庆龄逝世纪念日（1981）","t":"mem"},{"m":5,"d":30,"s":"五卅","f":"五卅纪念日（1925）","t":"birth","n":"反帝爱国运动"},{"m":6,"d":1,"s":"儿童节","f":"六一儿童节","t":"fest"},{"m":6,"d":3,"s":"虎门销烟","f":"虎门销烟纪念日（1839）","t":"warn","n":"林则徐开始销烟"},{"m":6,"d":25,"s":"邓稼先","f":"邓稼先诞辰（1924）","t":"birth","n":"“两弹元勋”"},{"m":6,"d":26,"s":"禁毒日","f":"国际禁毒日","t":"warn"},{"m":7,"d":1,"s":"建党节","f":"七一建党节","t":"fest"},{"m":7,"d":6,"s":"朱德","f":"朱德逝世纪念日（1976）","t":"mem"},{"m":7,"d":7,"s":"七七","f":"七七抗战警示日（1937）","t":"warn","n":"卢沟桥事变"},{"m":7,"d":11,"s":"邓颖超","f":"邓颖超逝世纪念日（1992）","t":"mem"},{"m":7,"d":15,"s":"秋瑾","f":"秋瑾纪念日（1907 就义）","t":"mem","n":"“鉴湖女侠”，近代民主革命女先驱"},{"m":7,"d":31,"s":"731","f":"731 部队反人类罪行警示日","t":"warn"},{"m":8,"d":1,"s":"建军节","f":"八一建军节（1927 南昌起义）","t":"fest"},{"m":8,"d":2,"s":"赵一曼","f":"赵一曼纪念日（1936 就义）","t":"mem","n":"东北抗日联军女政委"},{"m":8,"d":5,"s":"恩格斯","f":"恩格斯逝世纪念日（1895）","t":"mem"},{"m":8,"d":19,"s":"八一九","f":"苏联八一九事件反思日（1991）","t":"warn"},{"m":9,"d":3,"s":"抗战胜利","f":"中国抗日战争胜利纪念日（1945）","t":"birth"},{"m":9,"d":4,"s":"向警予","f":"向警予诞辰（1895）","t":"birth","n":"中共唯一女创始人，妇女运动领袖"},{"m":9,"d":9,"s":"毛泽东","f":"毛泽东逝世纪念日（1976）","t":"mem"},{"m":9,"d":18,"s":"九一八","f":"九一八警示日（1931）","t":"warn","n":"东北沦陷，多地鸣警报"},{"m":9,"d":25,"s":"鲁迅","f":"鲁迅诞辰（1881）","t":"birth"},{"m":9,"d":30,"s":"烈士纪念","f":"烈士纪念日","t":"mem"},{"m":10,"d":1,"s":"国庆节","f":"十一国庆节","t":"fest"},{"m":10,"d":10,"s":"辛亥革命","f":"辛亥革命纪念日（1911 武昌起义）","t":"birth"},{"m":10,"d":16,"s":"钱三强","f":"钱三强诞辰（1913）","t":"birth","n":"中国原子能科学之父，“两弹一星”元勋"},{"m":10,"d":19,"s":"鲁迅","f":"鲁迅逝世纪念日（1936）","t":"mem"},{"m":10,"d":21,"s":"缪伯英","f":"缪伯英诞辰（1899）","t":"birth","n":"中共第一位女党员"},{"m":10,"d":26,"s":"李四光","f":"李四光诞辰（1889）","t":"birth","n":"中国地质力学创立者"},{"m":11,"d":7,"s":"十月革命","f":"十月革命节（1917）","t":"birth"},{"m":11,"d":12,"s":"华罗庚","f":"华罗庚诞辰（1910）","t":"birth","n":"中国现代数学之父"},{"m":11,"d":12,"s":"白求恩","f":"白求恩纪念日（1939 逝世）","t":"mem"},{"m":11,"d":14,"s":"江竹筠","f":"江竹筠（江姐）纪念日（1949 就义）","t":"mem","n":"红岩英烈代表"},{"m":11,"d":28,"s":"恩格斯","f":"恩格斯诞辰（1820）","t":"birth"},{"m":11,"d":29,"s":"孔繁森","f":"孔繁森纪念日（1994 殉职）","t":"mem","n":"援藏干部楷模"},{"m":12,"d":1,"s":"朱德","f":"朱德诞辰（1886）","t":"birth"},{"m":12,"d":5,"s":"郭永怀","f":"郭永怀纪念日（1968 空难殉职）","t":"mem","n":"“两弹一星”唯一烈士，以生命守护绝密数据"},{"m":12,"d":9,"s":"一二九","f":"一二·九运动纪念日（1935）","t":"birth","n":"北平学生抗日救亡"},{"m":12,"d":11,"s":"钱学森","f":"钱学森诞辰（1911）","t":"birth","n":"中国航天之父、导弹之父"},{"m":12,"d":13,"s":"公祭日","f":"南京大屠杀死难者国家公祭日","t":"mem"},{"m":12,"d":23,"s":"林巧稚","f":"林巧稚诞辰（1901）","t":"birth","n":"中国妇产科学奠基人"},{"m":12,"d":25,"s":"苏联解体","f":"苏联解体反思日（1991）","t":"warn"},{"m":12,"d":26,"s":"毛泽东","f":"毛泽东诞辰（1893）","t":"birth"}],"sampleTerms":{"01-05":"小寒","01-20":"大寒","02-04":"立春","02-18":"雨水","03-05":"惊蛰","03-20":"春分","04-05":"清明","04-20":"谷雨","05-05":"立夏","05-21":"小满","06-05":"芒种","06-21":"夏至","07-07":"小暑","07-23":"大暑","08-07":"立秋","08-23":"处暑","09-07":"白露","09-23":"秋分","10-08":"寒露","10-23":"霜降","11-07":"立冬","11-22":"小雪","12-07":"大雪","12-22":"冬至"}};
+const $ = id => document.getElementById(id);
+const pad2 = n => String(n).padStart(2, '0');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+const SOCARDS_MARK_KEY = 'socards_calendar_marks_v1';
+function markKeys(){
+  const set = new Set([SOCARDS_MARK_KEY]);
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && /_calendar_marks_v1$/i.test(k)) set.add(k);
+    }
+  }catch(e){}
+  return [...set];
+}
+let marks = new Set();
+function readMarks(){
+  const s = new Set();
+  for(const k of markKeys()){
+    try{
+      const raw = JSON.parse(localStorage.getItem(k) || '[]');
+      if(Array.isArray(raw)) raw.forEach(x => {
+        if(typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)) s.add(x);
+      });
+    }catch(e){}
+  }
+  marks = s;
+  return marks;
+}
+function saveMarks(){
+  try{ localStorage.setItem(SOCARDS_MARK_KEY, JSON.stringify([...marks])); }catch(e){}
+}
+function toggleMark(key){
+  if(marks.has(key)){
+    marks.delete(key);
+    for(const k of markKeys()){
+      try{
+        const raw = JSON.parse(localStorage.getItem(k) || '[]');
+        if(Array.isArray(raw)) localStorage.setItem(k, JSON.stringify(raw.filter(x => x !== key)));
+      }catch(e){}
+    }
+  }else{
+    marks.add(key);
+  }
+  saveMarks();
+}
+function dateKey(y, m, d){ return y + '-' + pad2(m) + '-' + pad2(d); }
+
+/* ===== 农历（1900–2100） ===== */
+const LUNAR_INFO = [
+0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,
+0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+0x0d520
+];
+const GAN = '甲乙丙丁戊己庚辛壬癸';
+const ZHI = '子丑寅卯辰巳午未申酉戌亥';
+const ZODIAC = '鼠牛虎兔龙蛇马羊猴鸡狗猪';
+const MONTH_CN = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
+const NUM_CN = ['一','二','三','四','五','六','七','八','九','十'];
+
+function leapMonth(y){ return LUNAR_INFO[y - 1900] & 0xf; }
+function leapDays(y){
+  if(!leapMonth(y)) return 0;
+  return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
+}
+function monthDays(y, m){
+  return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29;
+}
+function yearDays(y){
+  let sum = 348;
+  for(let i = 0x8000; i > 0x8; i >>= 1){
+    sum += (LUNAR_INFO[y - 1900] & i) ? 1 : 0;
+  }
+  return sum + leapDays(y);
+}
+function dayName(d){
+  if(d === 10) return '初十';
+  if(d === 20) return '二十';
+  if(d === 30) return '三十';
+  const tens = Math.floor(d / 10);
+  const unit = d % 10;
+  const pre = ['初','十','廿','三'][tens];
+  return pre + NUM_CN[unit - 1];
+}
+function solar2lunar(y, m, d){
+  if(y < 1900 || y > 2100) return null;
+  let offset = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 31)) / 86400000);
+  let i, temp = 0;
+  for(i = 1900; i < 2101 && offset > 0; i++){
+    temp = yearDays(i);
+    offset -= temp;
+  }
+  if(offset < 0){ offset += temp; i--; }
+  const year = i;
+  const leap = leapMonth(year);
+  let isLeap = false;
+  for(i = 1; i < 13 && offset > 0; i++){
+    if(leap > 0 && i === leap + 1 && !isLeap){
+      --i; isLeap = true; temp = leapDays(year);
+    } else {
+      temp = monthDays(year, i);
+    }
+    if(isLeap && i === leap + 1) isLeap = false;
+    offset -= temp;
+  }
+  if(offset === 0 && leap > 0 && i === leap + 1){
+    if(isLeap){ isLeap = false; }
+    else { isLeap = true; --i; }
+  }
+  if(offset < 0){ offset += temp; --i; }
+  const month = i;
+  const day = offset + 1;
+  const gz = (year - 4) % 60;
+  return {
+    y: year, m: month, d: day, isLeap,
+    monthCn: (isLeap ? '闰' : '') + MONTH_CN[month - 1] + '月',
+    dayCn: dayName(day),
+    text: GAN.charAt(gz % 10) + ZHI.charAt(gz % 12) + '年 ' +
+          (isLeap ? '闰' : '') + MONTH_CN[month - 1] + '月' + dayName(day)
+  };
+}
+function lunarShort(y, m, d){
+  const l = solar2lunar(y, m, d);
+  if(!l) return '';
+  if(l.d === 1) return l.monthCn;
+  return l.dayCn;
+}
+
+/* ===== 二十四节气 ===== */
+const TERM_NAMES = ['春分','清明','谷雨','立夏','小满','芒种','夏至','小暑','大暑','立秋',
+                    '处暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至','小寒',
+                    '大寒','立春','雨水','惊蛰'];
+function sunLongitude(jd){
+  const T = (jd - 2451545.0) / 36525;
+  const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  const Mr = M * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+        + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+        + 0.000289 * Math.sin(3 * Mr);
+  const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega);
+  return ((lambda % 360) + 360) % 360;
+}
+function julianDay(y, m, d){
+  if(m <= 2){ y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+const termCache = {};
+function termsOfYear(year){
+  if(termCache[year]) return termCache[year];
+  const map = {};
+  const jd0 = julianDay(year, 1, 1) - 2;
+  const jdEnd = julianDay(year + 1, 1, 1) - 1;
+  let prev = sunLongitude(jd0);
+  for(let k = 1; jd0 + k <= jdEnd; k++){
+    const jd = jd0 + k;
+    const lon = sunLongitude(jd);
+    let diff = lon - prev;
+    if(diff < 0) diff += 360;
+    if(diff > 0 && diff < 5){
+      const start = Math.ceil(prev / 15) * 15;
+      for(let a = start; a < prev + diff + 1e-9; a += 15){
+        let frac = (a - prev) / diff;
+        if(frac < 0) frac = 0;
+        if(frac > 1) frac = 1;
+        const jdx = jd0 + k - 1 + frac;
+        const dt = new Date((jdx - 2440587.5 + 8 / 24) * 86400000);
+        const mm = dt.getUTCMonth() + 1, dd = dt.getUTCDate();
+        const lonIdx = Math.round((((a % 360) + 360) % 360) / 15) % 24;
+        map[pad2(mm) + '-' + pad2(dd)] = TERM_NAMES[lonIdx];
+      }
+    }
+    prev = lon;
+  }
+  termCache[year] = map;
+  return map;
+}
+
+/* ===== 标注 ===== */
+function typeInfo(t){
+  return (DATA.types && DATA.types[t]) || { label: t || '标注', color: '#8C8577', bg: '#F7F1E6' };
+}
+function eventsOf(y, m, d, L){
+  const out = [];
+  const md = pad2(m) + '-' + pad2(d);
+  const term = termsOfYear(y)[md];
+  if(term) out.push({ s: term, f: term, t: 'term' });
+  for(const e of DATA.solarEvents){
+    if(e.m === m && e.d === d) out.push(e);
+  }
+  if(L && !L.isLeap){
+    for(const e of DATA.lunarEvents){
+      if(e.m === L.m && e.d === L.d) out.push(e);
+    }
+  }
+  const rank = DATA.rank || {};
+  out.sort((a, b) => (rank[a.t] ?? 9) - (rank[b.t] ?? 9));
+  return out;
+}
+
+
+/* ===== 学习记录（汇总所有卡组） ===== */
+function readStudy(){
+  const out = {};
+  const decks = (typeof DECKS !== 'undefined' && Array.isArray(DECKS)) ? DECKS : [];
+  decks.forEach(d => {
+    let o = null;
+    try{ o = JSON.parse(localStorage.getItem(d.key) || 'null'); }catch(e){}
+    if(!o || typeof o !== 'object') return;
+    const local = {};
+    if(o.history && typeof o.history === 'object' && !Array.isArray(o.history)){
+      Object.keys(o.history).forEach(k => {
+        const r = o.history[k];
+        const s = Number(r && r.s) || 0, n = Number(r && r.n) || 0;
+        if(s > 0 || n > 0) local[k] = { s:s, n:n };
+      });
+    }
+    const t = o.today;
+    if(t && typeof t.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date)){
+      const s = Number(t.seconds) || 0, n = Number(t.reviewed) || 0;
+      if(s > 0 || n > 0){
+        const cur = local[t.date] || { s:0, n:0 };
+        local[t.date] = { s: Math.max(cur.s, s), n: Math.max(cur.n, n) };
+      }
+    }
+    Object.keys(local).forEach(k => {
+      if(!out[k]) out[k] = { s:0, n:0, decks:[] };
+      out[k].s += local[k].s;
+      out[k].n += local[k].n;
+      out[k].decks.push({ name:d.name, color:d.color, s:local[k].s, n:local[k].n });
+    });
+  });
+  return out;
+}
+let study = {}, studyDays = 0;
+function refreshData(){
+  readMarks();
+  study = readStudy();
+  studyDays = Object.keys(study).length;
+}
+function fmtDur(s){
+  s = Math.max(0, Math.floor(s || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0')
+           : m + ':' + String(x).padStart(2, '0');
+}
+
+/* ===== 渲染 ===== */
+const now0 = new Date();
+let viewY = now0.getFullYear();
+let viewM = now0.getMonth() + 1;
+let selY = viewY, selM = viewM, selD = now0.getDate();
+
+function render(){
+  $('calMonth').textContent = viewY + '年' + viewM + '月';
+  $('calSub').textContent = '学习记录 ' + studyDays + ' 天 · 红圈标注 ' + marks.size + ' 天 · 节日节气';
+  const start = (new Date(viewY, viewM - 1, 1).getDay() + 6) % 7;
+  const days = new Date(viewY, viewM, 0).getDate();
+  const now = new Date();
+  const cells = [];
+  for(let i = 0; i < start; i++) cells.push('<div class="cal-day blank"></div>');
+  for(let d = 1; d <= days; d++){
+    const L = solar2lunar(viewY, viewM, d);
+    const ev = eventsOf(viewY, viewM, d, L);
+    const top = ev[0];
+    const label = top ? top.s : (L ? lunarShort(viewY, viewM, d) : '');
+    const cls = top ? 'ev-' + top.t : 'lunar';
+    const isToday = viewY === now.getFullYear() && viewM === now.getMonth() + 1 && d === now.getDate();
+    const isSel = viewY === selY && viewM === selM && d === selD;
+    const dk = dateKey(viewY, viewM, d);
+    const marked = marks.has(dk);
+    const hasStudy = !!study[dk];
+    cells.push(
+      '<button type="button" class="cal-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') +
+      (marked ? ' marked' : '') + (hasStudy ? ' has-study' : '') +
+      '" data-y="' + viewY + '" data-m="' + viewM + '" data-d="' + d + '">' +
+      '<span class="num">' + d + '</span>' +
+      '<span class="lbl ' + cls + '">' + esc(label) + '</span>' +
+      (marked ? '<i class="cal-mark"></i>' : '') +
+      (hasStudy ? '<i class="study-dot"></i>' : '') +
+      '</button>'
+    );
+  }
+  $('calGrid').innerHTML = cells.join('');
+  renderDetail();
+}
+
+function renderDetail(){
+  const L = solar2lunar(selY, selM, selD);
+  const ev = eventsOf(selY, selM, selD, L);
+  const dt = new Date(selY, selM - 1, selD);
+  const week = ['日','一','二','三','四','五','六'][dt.getDay()];
+  const mk = dateKey(selY, selM, selD);
+  let h = '<div class="cal-dhead"><b>' + selY + '年' + selM + '月' + selD + '日</b>' +
+          '<span>星期' + week + (L ? ' · ' + esc(L.text) : '') + '</span></div>';
+  const st = study[mk];
+  if(st){
+    h += '<div class="cal-study"><div class="cal-study-head"><b>学习记录</b><span>合计 ' +
+         fmtDur(st.s) + ' · 复习 ' + st.n + ' 次</span></div>';
+    st.decks.forEach(x => {
+      h += '<div class="cal-study-row"><i style="background:' + (x.color || '#1E4FA8') + '"></i>' +
+           esc(x.name) + '<b>' + fmtDur(x.s) + ' · ' + x.n + ' 次</b></div>';
+    });
+    h += '</div>';
+  }
+  const marked = marks.has(mk);
+  h += '<div class="cal-mark-row"><button class="cal-mark-btn' + (marked ? ' on' : '') +
+       '" id="calMarkBtn" type="button" aria-pressed="' + (marked ? 'true' : 'false') + '">' +
+       (marked ? '取消红圈' : '红圈标注') + '</button><small>红圈合并各学习页的标注，保存在本机</small></div>';
+  if(!ev.length){
+    h += '<div class="cal-empty">' + (st ? '这一天没有节日或节气标注。' : '这一天没有学习记录，也没有节日或节气标注。') + '</div>';
+  }else{
+    h += '<div class="cal-evs">';
+    for(const e of ev){
+      const ti = typeInfo(e.t);
+      h += '<div class="cal-ev">' +
+           '<span class="cal-tag" style="color:' + ti.color + ';background:' + ti.bg + '">' + esc(ti.label) + '</span>' +
+           '<div class="cal-ev-main"><b>' + esc(e.f || e.s) + '</b>' +
+           (e.n ? '<small>' + esc(e.n) + '</small>' : '') + '</div></div>';
+    }
+    h += '</div>';
+  }
+  $('calDetail').innerHTML = h;
+}
+
+function openCal(){
+  const n = new Date();
+  refreshData();
+  viewY = n.getFullYear(); viewM = n.getMonth() + 1;
+  selY = viewY; selM = viewM; selD = n.getDate();
+  render();
+  $('calOverlay').classList.add('show');
+}
+function closeCal(){ $('calOverlay').classList.remove('show'); }
+
+$('calBtn').addEventListener('click', openCal);
+$('calClose').addEventListener('click', closeCal);
+$('calOverlay').addEventListener('click', e => { if(e.target === $('calOverlay')) closeCal(); });
+$('calPrev').addEventListener('click', () => {
+  viewM--;
+  if(viewM < 1){ viewM = 12; viewY--; }
+  selY = viewY; selM = viewM; selD = 1;
+  render();
+});
+$('calNext').addEventListener('click', () => {
+  viewM++;
+  if(viewM > 12){ viewM = 1; viewY++; }
+  selY = viewY; selM = viewM; selD = 1;
+  render();
+});
+$('calToday').addEventListener('click', () => {
+  const n = new Date();
+  viewY = n.getFullYear(); viewM = n.getMonth() + 1;
+  selY = viewY; selM = viewM; selD = n.getDate();
+  render();
+});
+$('calGrid').addEventListener('click', e => {
+  const b = e.target.closest('.cal-day[data-d]');
+  if(!b) return;
+  selY = +b.dataset.y; selM = +b.dataset.m; selD = +b.dataset.d;
+  render();
+});
+$('calDetail').addEventListener('click', e => {
+  if(!e.target.closest('#calMarkBtn')) return;
+  toggleMark(dateKey(selY, selM, selD));
+  render();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && $('calOverlay').classList.contains('show')) closeCal();
+});
+})();
+
+</script>
+</body>
+</html>

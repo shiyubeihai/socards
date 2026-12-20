@@ -1,0 +1,2502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FAF6F9">
+<title>人格心理学</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+:root{--q:#3D3350;--a:#2F6B4F;--tip:#8A7A66;--tipbg:#FDF8EC;--tipbar:#EFD9A8;
+--acc:#6F5B93;--accD:#574573;--sunD:#C9861A;--rose:#D2534E;--roseD:#A83C39;--em:#0E9464;
+--line:#E4DCEC;--line2:#D3C8E0;--tx:#2C2537;--dim:#6B6178;--dim2:#9A91A6}
+body{background:linear-gradient(180deg,#F8F5FB 0%,#EFE9F5 58%,#E4DCEF 100%);background-attachment:fixed;
+color:var(--tx);font:16px/1.5 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+-webkit-user-select:none;user-select:none;overscroll-behavior:none;display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:calc(9px + env(safe-area-inset-top)) 12px 7px}
+.brand{display:flex;flex-direction:column;gap:1px;min-width:0}
+.brand h1{margin:0;font-size:15.5px;font-weight:800;white-space:nowrap}
+.brand em{font-style:normal;font-size:10.5px;color:var(--dim2);white-space:nowrap}
+.counts{display:flex;gap:4px}
+.cbox{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:4px 6px;text-align:center;min-width:40px;box-shadow:0 2px 5px rgba(74,60,96,.08)}
+.cbox span{display:block;font-size:9px;color:var(--dim)}
+.cbox b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.cbox.new b{color:var(--acc)}.cbox.hot b{color:var(--rose)}.cbox.mk b{color:var(--em)}
+.gear{width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--dim);font-size:16px;display:flex;align-items:center;justify-content:center}
+.gear:active{background:#F2ECF7}
+.screen{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.screen[hidden]{display:none!important}
+#scrReview,#scrCards,#scrIndex{padding:0 12px}
+.progline{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:2px 2px 8px;font-size:11.5px;color:var(--dim)}
+.progbar{flex:1 1 auto;height:6px;border-radius:4px;background:#DED4E9;overflow:hidden}
+.progbar b{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6F5B93,#9A84BE)}
+.cardwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;padding:2px 0 8px}
+.qcard{background:#fff;border:1px solid var(--line2);border-radius:20px;padding:19px 17px;box-shadow:0 6px 20px rgba(74,60,96,.10);display:flex;flex-direction:column;gap:13px;margin-bottom:auto;cursor:pointer}
+.qcard.marked{border-color:#8FD3BA;box-shadow:0 6px 20px rgba(14,148,100,.14)}
+.tagrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px;background:#EEE8F3;color:#6A5F76}
+.tag.ghost{background:#F2ECF6;color:#9B92A7;font-weight:600}
+.tag.star{letter-spacing:0;padding:3px 7px}
+.tag.code{background:#EEE8F2;color:#786E85;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;padding:3px 7px}
+.markbtn{margin-left:auto;width:30px;height:26px;border-radius:8px;flex:0 0 auto;border:1px solid var(--line2);background:#fff;color:#B2A9BE;font-size:13px;display:flex;align-items:center;justify-content:center}
+.markbtn.on{background:var(--em);border-color:transparent;color:#fff;box-shadow:0 2px 6px rgba(14,148,100,.32)}
+.idxline{font-size:10.5px;color:var(--dim2);margin-top:-7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idxline b{color:var(--dim)}
+.qtext{font-size:21px;font-weight:700;line-height:1.62;color:var(--q);word-break:break-word}
+.askhint{display:flex;align-items:center;justify-content:center;gap:7px;padding:18px 0 6px;color:var(--dim2);font-size:13px}
+.askhint i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#F2ECF7;display:flex;align-items:center;justify-content:center;font-size:12px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.atext{font-size:19px;line-height:1.78;color:var(--a);font-weight:600;word-break:break-word}
+.qtext sub,.qtext sup,.atext sub,.atext sup,.tipbox sub,.tipbox sup{font-size:.66em;line-height:0;font-weight:700}
+.atext b{font-weight:800;background:linear-gradient(transparent 62%,rgba(239,163,43,.3) 62%)}
+.tipbox{background:var(--tipbg);border-left:3px solid var(--tipbar);border-radius:0 10px 10px 0;padding:10px 12px;font-size:14px;line-height:1.65;color:var(--tip)}
+.tipbox u{text-decoration:none;font-weight:700;color:#8A6A3A}
+.refbox{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px dashed var(--line2);padding-top:10px}
+.refbox span{font-size:11px;color:var(--dim2);font-weight:700}
+.refchip{font:800 11px/1 ui-monospace,Menlo,Consolas,monospace;padding:5px 9px;border-radius:8px;background:#F0EAF7;color:var(--accD);border:1px solid #D9CEE6}
+.gradebar{flex:0 0 auto;padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}
+.navbtn{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--dim);font:700 13px/1 inherit}
+.navbtn:active{background:#F2ECF7}
+.navbtn:disabled{color:#BFB6C9;background:#F8F5FB;border-color:#E5DDEE}
+.navpos{font:800 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--dim2);font-variant-numeric:tabular-nums}
+.revealbtn{width:100%;height:54px;border-radius:16px;background:var(--acc);color:#fff;font:800 17px/1 inherit;letter-spacing:1px;border:0;box-shadow:0 6px 16px rgba(111,91,147,.30)}
+.revealbtn:active{background:var(--accD)}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grades.two{grid-template-columns:repeat(2,1fr)}
+.gbtn{height:58px;border-radius:16px;border:1.5px solid;font:800 16px/1.2 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff}
+.gbtn small{font-size:10px;font-weight:600;opacity:.72}
+.gbtn.f{color:var(--rose);border-color:#F1C4C2;background:#FFF6F5}
+.gbtn.o{color:var(--acc);border-color:#D5C8E3;background:#FAF7FD}
+.gbtn.e{color:var(--sunD);border-color:#F3DFB4;background:#FFFCF3}
+.gbtn.sel{box-shadow:0 0 0 2px currentColor inset}
+.gradednote{display:flex;align-items:center;justify-content:center;height:44px;border-radius:13px;background:#F2F8F5;color:#5E8B78;font:800 13.5px/1 inherit;border:1px dashed #CBE4D8}
+.state{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:22px}
+.state .big{font-size:44px;line-height:1}
+.state h2{margin:0;font-size:20px;font-weight:800}
+.state p{margin:0;color:var(--dim);font-size:14px;line-height:1.7;max-width:320px}
+.state .row{display:flex;gap:9px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+.pbtn{height:46px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;color:var(--tx);font:800 15px/1 inherit}
+.pbtn.pri{background:var(--acc);border-color:transparent;color:#fff;box-shadow:0 5px 14px rgba(111,91,147,.30)}
+.pbtn:active{transform:scale(.98)}
+.donebox{background:#fff;border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;box-shadow:0 6px 18px rgba(74,60,96,.09);width:100%;max-width:330px}
+.dstat{flex:1;text-align:center;border-right:1px solid var(--line)}
+.dstat:last-child{border:0}
+.dstat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.dstat span{font-size:11px;color:var(--dim)}
+.dstat.f b{color:var(--rose)}.dstat.o b{color:var(--acc)}.dstat.e b{color:var(--sunD)}
+.searchrow{flex:0 0 auto;display:flex;gap:8px;margin-bottom:8px}
+.searchrow input{flex:1 1 auto;height:42px;border-radius:12px;border:1px solid var(--line2);background:#fff;padding:0 13px;font:15px inherit;color:var(--tx);outline:none;-webkit-user-select:text;user-select:text;min-width:0}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:17px;color:var(--dim);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.crumb{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-bottom:8px;background:#F0EAF7;border:1px solid #D9CEE6;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--accD)}
+.crumb[hidden]{display:none!important}
+.crumb span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb b{font-size:11px;color:var(--dim);padding:2px 6px;border-radius:7px;background:#fff}
+.chips{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:20px;border:1px solid var(--line2);background:#fff;font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap}
+.chip.on{background:var(--acc);border-color:transparent;color:#fff}
+.chip.mark{color:#0A7550;border-color:#B7E0D0}
+.chip.mark.on{background:var(--em);border-color:transparent;color:#fff}
+.listwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+.litem{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:7px;display:flex;gap:10px;align-items:flex-start}
+.litem:active{background:#F9F5FC}
+.litem.marked{border-color:#A9DCC8;background:#F8FDFB}
+.ldot{width:4px;align-self:stretch;border-radius:3px;flex:0 0 auto;margin:2px 0;background:#8FA0AF}
+.lmain{flex:1 1 auto;min-width:0}
+.lq{font-size:14.5px;font-weight:700;line-height:1.5;color:var(--q);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lmeta{margin-top:4px;font-size:11px;color:var(--dim2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lflag{color:var(--em);font-weight:800}
+.lidx{color:#A89EB3;font-size:10.5px}
+.lcode{color:#9A90A5;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:800}
+.lright{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.stage{font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:#F2ECF6;color:#756B81}
+.stage.new{background:#EDE6F4;color:var(--accD)}
+.stage.due{background:#FDECEB;color:var(--roseD)}
+.ldel{font-size:11px;color:#C0AEA8;padding:2px 4px;border-radius:6px}
+.more{width:100%;height:44px;border-radius:12px;border:1px dashed var(--line2);background:transparent;color:var(--dim);font:700 13px inherit;margin-bottom:10px}
+.more.go{border-style:solid;border-color:#B7E0D0;background:#F4FBF8;color:#0A7550;font-weight:800}
+.empty{text-align:center;padding:40px 10px;color:var(--dim2);font-size:14px}
+.idxwrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
+.idxsum{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 13px;margin-bottom:10px;font-size:12.5px;color:var(--dim);line-height:1.7}
+.idxsum b{color:var(--accD);font-weight:800}
+.idxrow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:6px}
+.idxrow:active{background:#F9F5FC}
+.idxrow.l1{font-weight:800;font-size:15px;border-color:var(--line2)}
+.idxrow.l2{margin-left:12px;font-weight:700;font-size:14px;border-left:3px solid #D9CEE6}
+.idxrow.l3{margin-left:24px;font-size:13.5px;color:var(--dim);border-left:3px solid #EDE6F4}
+.idxname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idxcnt{font-size:11.5px;font-weight:800;color:var(--acc);background:#EDE6F4;border-radius:8px;padding:3px 8px;flex:0 0 auto}
+.idxarrow{color:var(--dim2);font-size:11px;width:12px;text-align:center;flex:0 0 auto}
+.idxtip{font-size:11.5px;color:var(--dim2);line-height:1.7;padding:12px 4px;border-top:1px dashed var(--line2);margin-top:8px}
+.fab{position:absolute;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:27px;font-weight:300;line-height:1;z-index:8;box-shadow:0 7px 20px rgba(111,91,147,.38);display:flex;align-items:center;justify-content:center}
+.fab[hidden]{display:none!important}
+.tabs{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -3px 14px rgba(74,60,96,.07)}
+.tab{flex:1;height:56px;border:0;background:transparent;color:var(--dim2);font:700 12px/1.3 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.tab i{font-style:normal;font-size:18px;line-height:1}
+.tab.on{color:var(--accD)}
+.tab .badge{position:absolute;top:8px;margin-left:24px;min-width:16px;height:16px;border-radius:9px;background:var(--rose);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.mask{position:fixed;inset:0;background:rgba(18,32,50,.42);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.mask[hidden]{display:none!important}
+.sheet{width:100%;max-width:560px;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:90vh;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.sheet h3{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.sheet h3 em{font-style:normal;font-size:12px;color:var(--dim2);font-weight:600}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;color:var(--dim)}
+.field textarea,.field input{width:100%;border:1px solid var(--line2);border-radius:11px;padding:10px 12px;font:15px/1.6 inherit;color:var(--tx);background:#FBF9FD;outline:none;-webkit-user-select:text;user-select:text}
+.cnt{font-size:11px;color:var(--dim2);text-align:right}
+.cnt.over{color:var(--rose);font-weight:700}
+.sheet .row{display:flex;gap:8px;margin-top:2px}
+.sheet .row button{flex:1;height:46px;border-radius:13px;border:1.5px solid var(--line2);background:#fff;font:800 15px inherit;color:var(--tx)}
+.sheet .row .pri{background:var(--acc);border-color:transparent;color:#fff}
+.sheet .row .danger{color:var(--rose);border-color:#F1C4C2;background:#FFF7F6}
+.optrow{display:flex;gap:6px;flex-wrap:wrap}
+.opt{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font:800 13px/1 inherit;color:var(--dim)}
+.opt.on{background:var(--acc);border-color:transparent;color:#fff}
+.opt.mk.on{background:var(--em);border-color:transparent;color:#fff}
+.idxhint{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim2)}
+.idxhint span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idxhint b{color:var(--acc);font-weight:700}
+.note{font-size:11.5px;color:var(--dim2);line-height:1.7;background:#F8F5FB;border-radius:10px;padding:9px 11px}
+.note b{color:var(--dim);font-weight:800}
+.toast{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(86px + env(safe-area-inset-bottom));background:rgba(24,38,56,.95);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:13px;z-index:60;opacity:0;transition:transform .22s,opacity .22s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+#fatal{position:fixed;inset:0;z-index:99;background:#fff;padding:20px;font:12px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#B3261E;overflow:auto;white-space:pre-wrap}
+/* ===== 工具按钮：计时 / 日历 ===== */
+.tools{display:flex;gap:5px;flex:0 0 auto}
+.tbtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:#fff;
+  color:var(--acc);display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.tbtn:active{background:#EFF5FC}
+.tbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.tbtn .live{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;
+  background:var(--em);opacity:0}
+.tbtn.on{color:var(--em);border-color:#B7E0D0}
+.tbtn.on .live{opacity:1}
+
+.tool-mask{position:fixed;inset:0;background:rgba(18,32,50,.42);z-index:50;
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.tool-mask[hidden]{display:none!important}
+.tool-card{width:min(100%,380px);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;
+  padding:16px 16px 14px;box-shadow:0 20px 50px rgba(20,30,50,.28)}
+.tool-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.tool-head h3{margin:0;font-size:16px;font-weight:800;color:var(--accD)}
+.tool-head p{margin:3px 0 0;font-size:11.5px;color:var(--dim2);line-height:1.5}
+.tool-x{border:0;background:transparent;color:var(--dim);font-size:22px;line-height:1;
+  padding:2px 6px;border-radius:8px}
+.tool-x:active{background:#EFF5FC}
+
+.tm-big{font:800 36px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--accD);
+  text-align:center;margin:18px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.tm-status{text-align:center;font-size:11.5px;color:var(--dim2)}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.tm-grid div{background:#F7FAFD;border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center}
+.tm-grid span{display:block;font-size:10.5px;color:var(--dim)}
+.tm-grid b{font-size:14px;font-variant-numeric:tabular-nums}
+.tm-actions{display:flex;gap:8px}
+.tm-actions button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--line2);
+  background:#fff;font:800 14px/1 inherit;color:var(--tx)}
+.tm-actions .pri{background:var(--acc);border-color:transparent;color:#fff}
+
+.cal-nav{display:flex;align-items:center;gap:5px;margin:12px 0 10px}
+.cal-nav button{border:1px solid var(--line2);background:#fff;color:var(--dim);
+  border-radius:8px;font-family:inherit;cursor:pointer}
+.cal-prev,.cal-next{width:26px;height:28px;font-size:16px;line-height:1;padding:0}
+.cal-month{flex:1;text-align:center;font-size:12.5px;font-weight:800;color:var(--accD);white-space:nowrap}
+.cal-today{height:28px;padding:0 7px;font-size:11px;font-weight:700;color:var(--acc);
+  background:#EAF2FC!important;border-color:var(--line2)!important;white-space:nowrap}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-week span{text-align:center;font-size:10px;color:var(--dim2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  color:var(--tx);font-family:inherit;font-size:12.5px;position:relative;
+  display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.cal-day.blank{border-color:transparent;background:transparent;pointer-events:none}
+.cal-day.today{border-color:var(--acc);border-width:1.5px}
+.cal-day.has{background:#F4FBF8}
+.cal-day.sel{background:#EAF2FC;border-color:var(--acc)}
+.cal-day .d{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:var(--em)}
+.cal-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--dim);min-height:44px;line-height:1.7}
+.cal-detail b{color:var(--tx);font-size:13px}
+
+.tabtools{flex:0 0 auto;display:flex;align-items:center;gap:5px;
+  padding:0 10px 0 6px;border-left:1px solid var(--line)}
+.tabtools .tbtn{width:32px;height:32px}
+.tabtools .tbtn svg{width:16px;height:16px}
+/* 批注 */
+.notebox{border:1px dashed var(--line2);border-radius:14px;background:#F8F8FA;padding:10px 12px 8px;transition:background .15s,border-color .15s}
+.notebox.has{border-style:solid;background:#F5F5F8}
+.notehead{display:flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:var(--dim2);margin-bottom:5px}
+.notehint{margin-left:auto;font-weight:600;color:var(--dim2)}
+.noteinput{display:block;width:100%;border:0;background:transparent;resize:none;outline:none;font:16px/1.7 inherit;color:var(--tx);min-height:42px;max-height:240px;padding:0;user-select:text;-webkit-user-select:text}
+.noteinput::placeholder{color:var(--dim2)}
+.tag.notetag{background:#FFF6DF;color:#A97A1F}
+.chip.note{color:#8A6A34;border-color:#EAD9B4}
+.chip.note.on{background:#C9861A;border-color:transparent;color:#fff}
+.lnotemark{color:#A97A1F;font-weight:800}
+.lnotetext{margin-top:4px;font-size:11.5px;line-height:1.5;color:#8C7A55;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+/* AI 讲解 */
+.aibox{border:1px solid #E6E0F2;border-radius:14px;background:#FAF8FE;padding:10px 12px 9px}
+.aihead{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#7A6A9A;margin-bottom:5px}
+.aihead em{margin-left:auto;font-style:normal;font-weight:600;font-size:10.5px;color:#A79DBB}
+.airow{display:flex;gap:8px;font-size:13px;line-height:1.65;color:var(--tx);margin-top:3px}
+.airow b{flex:0 0 34px;font-size:11.5px;font-weight:800;color:#7A6A9A;padding-top:1px}
+.airow span{flex:1 1 auto;min-width:0}
+/* 人格心理学主题 */
+:root{--q:#3E2F3C;--a:#2F6B4F;--tip:#7D6E58;--tipbg:#FDF8EC;--tipbar:#EFD9A8;
+--acc:#6F4E6B;--accD:#573A54;--sunD:#C9861A;--rose:#C25A50;--roseD:#9E423B;--em:#0E9464;
+--line:#E8DCE4;--line2:#D6C5D2;--tx:#332832;--dim:#746272;--dim2:#A494A1}
+body{background:linear-gradient(180deg,#FAF6F9 0%,#F1E8EF 58%,#E7DBE4 100%)}
+.cbox{box-shadow:0 2px 5px rgba(111,78,107,.08)}
+.gear:active{background:#F1E8EF}
+.qcard{box-shadow:0 6px 20px rgba(111,78,107,.10)}
+.tag{background:#F0E6ED;color:#746272}
+.tag.ghost{background:#F5EEF3;color:#A494A1}
+.markbtn{color:#B7A6B4}
+.refchip{background:#F0E6ED;color:#573A54;border-color:#D6C5D2}
+.progbar{background:#E4D6E1}
+.progbar b{background:linear-gradient(90deg,#6F4E6B,#A47D9E)}
+.revealbtn{box-shadow:0 6px 16px rgba(111,78,107,.30)}
+.pbtn.pri{box-shadow:0 5px 14px rgba(111,78,107,.30)}
+.gbtn.o{border-color:#D6C5D2;background:#F5EEF3}
+.askhint i{background:#F0E6ED}
+.navbtn:active{background:#F1E8EF}
+.stage{background:#F0E7EE;color:#746272}
+.donebox{box-shadow:0 6px 18px rgba(111,78,107,.09)}
+.fab{box-shadow:0 7px 20px rgba(111,78,107,.38)}
+.tabs{box-shadow:0 -3px 14px rgba(111,78,107,.07)}
+.litem:active,.idxrow:active{background:#F9F4F7}
+.tbtn:active,.tool-x:active{background:#F1E8EF}
+.idxrow.l2{border-left-color:#D6C5D2}
+.idxrow.l3{border-left-color:#E8DCE4}
+.idxsum b,.idxhint b{color:var(--acc)}
+/* 手动高亮 / 下划线 */
+.atext{user-select:text;-webkit-user-select:text;cursor:text}
+.atext .hl{background:rgba(239,163,43,.34);border-radius:3px}
+.atext .ul{text-decoration:underline;text-decoration-color:#C0392B;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
+.selbar{position:fixed;z-index:80;display:flex;align-items:center;gap:2px;background:#1E2A32;border-radius:12px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:700 13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.selbar[hidden]{display:none!important}
+.selbar button{border:0;background:transparent;color:#fff;padding:8px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.selbar button:active{background:rgba(255,255,255,.18)}
+.selbar button[data-act="h"]{color:#FFD98A}
+.selbar button[data-act="u"]{color:#FF9C8E}
+.selbar button[data-act="x"]{color:#C9D3DA}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="社心记忆卡">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><h1 id="appName">记忆卡</h1><em id="hintSub">间隔复习</em></div>
+    <div class="counts">
+      <div class="cbox new"><span>新卡</span><b id="cNew">0</b></div>
+      <div class="cbox hot"><span>到期</span><b id="cDue">0</b></div>
+      <div class="cbox mk"><span>标记</span><b id="cMark">0</b></div>
+    </div>
+    <button class="gear" id="gear">⚙</button>
+  </div>
+
+  <div class="screen" id="scrReview" hidden>
+    <div class="cardwrap" id="cardwrap"></div>
+    <div class="gradebar" id="gradebar"></div>
+  </div>
+
+  <div class="screen" id="scrCards" hidden>
+    <div class="searchrow">
+      <input id="search" placeholder="搜索编号 / 问题 / 答案 / 标签" autocomplete="off">
+      <button class="iconbtn" id="btnImport">⤓</button>
+      <button class="iconbtn" id="btnExport">⤒</button>
+    </div>
+    <div class="crumb" id="crumb" hidden></div>
+    <div class="chips" id="chips"></div>
+    <div class="listwrap" id="listwrap"></div>
+  </div>
+
+  <div class="screen" id="scrIndex" hidden><div class="idxwrap" id="idxwrap"></div></div>
+
+  <button class="fab" id="fab" hidden>+</button>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="review"><i>◈</i>复习<span class="badge" id="tabBadge" hidden></span></button>
+    <button class="tab" data-tab="cards"><i>▤</i>卡片库</button>
+    <button class="tab" data-tab="index"><i>☰</i>索引</button>
+    <div class="tabtools">
+      <button class="tbtn" id="calBtn" type="button" aria-label="学习日历" title="学习日历">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path><path d="M8 14h2M14 14h2M8 18h2M14 18h2"></path></svg>
+      </button>
+      <button class="tbtn" id="timerBtn" type="button" aria-label="学习计时" title="学习计时">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5"></path><path d="M9 3h6"></path></svg>
+        <i class="live"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="maskSet" hidden><div class="sheet">
+  <h3><span>设置 / 自检</span><em id="setStat"></em></h3>
+  <div class="field"><label>复习模式</label>
+    <div class="optrow" id="optMode">
+      <button class="opt" data-m="srs">间隔复习</button>
+      <button class="opt" data-m="cram">突击模式</button>
+    </div></div>
+  <div class="field"><label>每日新卡额度</label>
+    <div class="optrow" id="optNew">
+      <button class="opt" data-n="20">20</button><button class="opt" data-n="50">50</button>
+      <button class="opt" data-n="100">100</button><button class="opt" data-n="200">200</button>
+      <button class="opt" data-n="500">500</button>
+    </div></div>
+  <div class="field"><label>数据自检</label><div class="note" id="todayNote"></div></div>
+  <div class="row"><button id="setSeed">补齐题库</button><button id="setReindex">重算索引</button></div>
+  <div class="row"><button id="setDup">查重清理</button><button id="setResetAll" class="danger">重置全部进度</button></div>
+  <div class="row"><button id="setClear" class="danger">清空全部卡片</button></div>
+  <div class="row">
+    <button id="setToday">学时归零</button><button id="setResetToday">重置今日计数</button>
+    <button id="setDone" class="pri">完成</button>
+  </div>
+</div></div>
+
+<div class="mask" id="maskEdit" hidden><div class="sheet">
+  <h3><span id="edTitle">新建卡片</span><em id="edStage"></em></h3>
+  <div class="field"><label>问题</label><textarea id="edQ" rows="2" maxlength="400"></textarea><div class="cnt" id="cntQ">0 / 400</div></div>
+  <div class="field"><label>答案</label><textarea id="edA" rows="5" maxlength="2000"></textarea><div class="cnt" id="cntA">0 / 2000</div></div>
+  <div class="field"><label>易错提示（可选）</label><textarea id="edT" rows="2" maxlength="500"></textarea><div class="cnt" id="cntT">0 / 500</div></div>
+  <div class="field"><label>卡片索引</label>
+    <div class="optrow" id="edIdx1"></div><div class="optrow" id="edIdx2"></div><div class="optrow" id="edIdx3"></div>
+    <div class="idxhint"><span id="edIdxHint"></span><b id="edIdxGuess">按内容自动判断</b></div></div>
+  <div class="field"><label>标签（用 :: 分隔）</label><input id="edG"></div>
+  <div class="field"><label>编号（如 T001）</label><input id="edCode"></div>
+  <div class="field"><label>关联编号（逗号分隔）</label><input id="edRefs"></div>
+  <div class="field"><label>个人标记</label>
+    <div class="optrow" id="edMark">
+      <button class="opt" data-mk="0">无</button><button class="opt mk" data-mk="1">⚑ 已标记</button>
+    </div></div>
+  <div class="field"><label>重要度</label>
+    <div class="optrow" id="edStar">
+      <button class="opt" data-s="0">无</button><button class="opt" data-s="1">★</button>
+      <button class="opt" data-s="2">★★</button><button class="opt" data-s="3">★★★</button>
+    </div></div>
+  <div class="field" id="edAiField"><label>AI 讲解（仅本机隐藏，重新生成后自动恢复）</label>
+    <div class="optrow"><button class="opt" id="edAiToggle" type="button">隐藏这张的 AI 讲解</button></div></div>
+  <div class="row">
+    <button id="edDel" class="danger" hidden>删除</button>
+    <button id="edCancel">取消</button><button id="edSave" class="pri">保存</button>
+  </div>
+</div></div>
+
+<div class="mask" id="maskImport" hidden><div class="sheet">
+  <h3><span>批量导入</span><em>文本或 JSON 备份</em></h3>
+  <div class="note">① <b>问题|答案|标签</b><br>② 表格两列直接粘（<b>问题⇥答案</b>）<br>
+  问题前写 <b>#T001</b> 保留编号；<b>★</b> 设重要度；<b>&lt;br&gt;易错：…</b> 变成提示框。<br>③ 粘贴「导出备份」的 JSON 可恢复进度与批注。</div>
+  <div class="field"><textarea id="impText" rows="9" placeholder="把卡片粘到这里……"></textarea></div>
+  <div class="row"><button id="impCancel">取消</button><button id="impOk" class="pri">导入</button></div>
+</div></div>
+
+<div class="mask" id="maskExport" hidden><div class="sheet">
+  <h3><span>导出备份</span><em id="expCount"></em></h3>
+  <div class="field"><textarea id="expText" rows="7" readonly></textarea></div>
+  <div class="row"><button id="expCopy">复制</button><button id="expFile" class="pri">下载 .json</button><button id="expClose">关闭</button></div>
+</div></div>
+
+<div class="tool-mask" id="timerMask" hidden>
+  <div class="tool-card" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="tool-head">
+      <div><h3 id="tmTitle">学习计时</h3><p>只统计停在本页且可见的时间</p></div>
+      <button class="tool-x" data-close="timerMask" aria-label="关闭">×</button>
+    </div>
+    <div class="tm-big" id="tmBig">0:00</div>
+    <div class="tm-status" id="tmStatus">计时中</div>
+    <div class="tm-grid">
+      <div><span>今日复习</span><b id="tmCount">0</b></div>
+      <div><span>连续打卡</span><b id="tmStreak">0 天</b></div>
+    </div>
+    <div class="tm-actions">
+      <button class="pri" id="tmToggle">暂停</button>
+      <button id="tmReset">重置今天</button>
+    </div>
+  </div>
+</div>
+
+<div class="tool-mask" id="calMask" hidden>
+  <div class="tool-card" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="tool-head">
+      <div><h3 id="calTitle">学习日历</h3><p>有记录的日期带一个绿点</p></div>
+      <button class="tool-x" data-close="calMask" aria-label="关闭">×</button>
+    </div>
+    <div class="cal-nav">
+      <button class="cal-prev" id="calPrev" aria-label="上个月">‹</button>
+      <div class="cal-month" id="calMonth"></div>
+      <button class="cal-next" id="calNext" aria-label="下个月">›</button>
+      <button class="cal-today" id="calToday">今天</button>
+    </div>
+    <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-detail" id="calDetail">点一个日期看当天记录</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="ai-notes">
+/* AI 讲解（预生成），由 gen-ai-notes.js 维护 */
+const AI_NOTES = /*AI_JSON*/{}/*END*/;
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   ① 内容配置区 —— 换内容只需要改这一段
+   --------------------------------------------------------------------------
+   卡片格式（SEED_SOURCE 里每行一张）：
+       问题 | 答案 | 标签
+   · 问题前写 #T001  → 编号
+   · 问题前写 ★ / ★★ / ★★★ → 重要度
+   · 答案里写 <b>重点</b> → 加粗高亮
+   · 答案里写 <br><u>易错：…</u> → 自动拆成黄色提示框
+   · 标签用 :: 分隔，例如 马原::唯物论（最后一个显示为彩色标签）
+
+   每次改完内容，把下面的 seedVer 加 1，否则不会自动补进已有数据。
+   注意：内容里不要出现反引号 ` 和 ${ ，会破坏模板字符串。
+   ========================================================================== */
+
+const APP = {
+  name: '人格心理学',
+  sub: '复试 · 理论与测评',
+  key: 'socards.personality.v1',
+  cramKey: 'socards.personality.v1.cram',
+  seedVer: 1,
+  contentVer: 1
+};
+
+const MAX_CARDS = 3000;
+const LIM_Q = 400, LIM_A = 2000, LIM_T = 500, LIM_NOTE = 1000;
+const INTERVALS = [0,1,2,4,7,15,30,60];
+const STAGE_MAX = INTERVALS.length - 1;
+
+/* 索引第一层（固定） */
+const TOP = '复试';
+
+/* 索引第二层：科目 */
+const SUBJECTS = ['人格心理学','其他'];
+const DEFAULT_SUBJECT = '其他';
+
+/* 关键词 → 科目（按标签前缀匹配） */
+const SUBJECT_RULES = [
+  [/^人格心理学/, '人格心理学']
+];
+
+/* 索引第三层：类型（从上往下匹配，先中先得；都不中则用 TYPES 最后一项） */
+const TYPES = ['核心概念','计算相关','关联知识','其他'];
+const TYPE_RULES = [
+  ['关联知识', /关系|区别|异同|联系|不同|为什么|为何|如何|怎样|影响|优点|缺点|局限|排序|属于|哪个|哪几|适用/],
+  ['计算相关', /怎么算|怎么分解|怎么计算|怎么求|如何算|求|计算|多少|几次|数目|配对数|自由度|平方和|等于|反推|推算/],
+  ['核心概念', /什么|定义|思想|含义|指什么|前提|假设|条件|要点|特征|原则|性质/]
+];
+
+/* 内置题库：格式 问题|答案|标签 */
+const SEED_SOURCE = `
+<b>#P001 ★★★ 人格的定义是什么？人格有哪些特征？</b>|人格是个体在思想、情感和行为上相对稳定而独特的模式。特征：整体性、稳定性与可变性、独特性与共同性、社会性、动力性。人格不是单一特质，而是多系统整合。|人格心理学::第1章 导论
+<b>#P002 ★★ 人格心理学研究哪些基本问题？</b>|描述（是什么）、解释（为什么）、预测（会怎样）、干预（如何改变）；核心争论：人性本善或本恶、遗传与环境、过去与现在及未来、稳定性与可变性、普遍性与文化差异、自由意志与决定论。|人格心理学::第1章 导论
+<b>#P003 ★★★ 人格心理学的主要理论取向有哪些？</b>|精神分析、特质论、生物学、行为主义与社会学习、人本主义、认知、进化；每个取向有核心假设、代表人物、研究方法、评价。面试时按“人性观—核心概念—方法—评价”比较。|人格心理学::第1章 导论
+<b>#P004 ★ 人格研究有哪几种途径？</b>|临床研究（个案、深度访谈、投射）、相关研究（问卷、大样本、因素分析）、实验研究（操纵变量、因果）、档案与传记研究；各有优势与局限，常结合使用。|人格心理学::第1章 导论
+<b>#P005 ★ 人格评鉴的基本要求是什么？</b>|信度、效度、标准化、常模、公平性；方法：自陈、他评、行为观察、情境测验、投射、生理测量；需注意社会赞许性、反应偏差、文化等值。|人格心理学::第1章 导论
+<b>#P006 ★★★ 人格的稳定性与可变性如何理解？</b>|等级稳定性：跨时间相对位置保持一致；均值水平变化：随年龄、角色、经历改变；个体差异变化。研究：大五纵向研究显示成年后相对稳定，但尽责性、宜人性随年龄上升（成熟原则），神经质下降；重大生活事件、心理治疗可改变。|人格心理学::第1章 导论
+<b>#P007 ★★ 人格与情境之争是什么？</b>|米歇尔（1968）批评特质论：行为跨情境一致性低，行为更多由情境决定；特质论回应：聚合多情境、多观察者后一致性提高；交互作用论：行为等于人格乘情境；CAPS 模型用如果—那么的情境—行为特征解释个体内变异。|人格心理学::第1章 导论
+<b>#P008 ★ 人格心理学的发展简史是什么？</b>|古代体液说（希波克拉底、盖伦）、颅相学（加尔）、19世纪末心理测验与个案研究；1937 奥尔波特《人格：心理学的解释》；1930—50年代精神分析与特质论；1960—70年代情境论与认知取向；1980年代大五、生物学；2000年后跨文化、纵向、神经、数字痕迹。|人格心理学::第1章 导论
+<b>#P009 ★★ 人格的遗传与环境如何交互？</b>|行为遗传学：双生子、收养研究；遗传力估计；共享环境与非共享环境；基因—环境相关（被动、唤起、主动）与交互（易感基因对压力敏感）；表观遗传。结论：遗传提供倾向，环境塑造表达，不能简单二分。|人格心理学::第1章 导论
+<b>#P010 ★ 人格心理学的评价标准有哪些？</b>|解释力与预测力、可检验性或可证伪性、内部一致性、简洁性、适用范围（跨文化、跨年龄）、实践价值（临床、教育、组织）、伦理。评价理论时要具体到证据与方法，而非只说“有道理”。|人格心理学::第1章 导论
+<b>#P011 ★★★ 弗洛伊德的人格结构理论是什么？</b>|本我（id）：快乐原则，追求即时满足，潜意识；自我（ego）：现实原则，协调本我与超我、适应环境；超我（superego）：道德原则，内化社会规范与理想。三者冲突与平衡决定行为，过度冲突导致焦虑与防御。|人格心理学::第2章 精神分析
+<b>#P012 ★★★ 弗洛伊德的意识层次理论是什么？</b>|意识（当前觉察）、前意识（可回忆）、潜意识（被压抑、不可直接觉察）；冰山模型：意识只是冰山一角；潜意识通过梦、口误、自由联想、症状表现。评价：潜意识概念有实证支持（内隐加工），但弗洛伊德的特定内容难检验。|人格心理学::第2章 精神分析
+<b>#P013 ★ 弗洛伊德的本能理论是什么？</b>|生本能（Eros，力比多）与死本能（Thanatos）；心理能量有限、守恒；本能驱动行为；攻击可视为死本能向外投射。评价：思辨性强、难证伪、过度生物化。|人格心理学::第2章 精神分析
+<b>#P014 ★★★ 焦虑的类型与防御机制是什么？</b>|焦虑：现实性焦虑（外部危险）、神经性焦虑（本我冲动失控）、道德性焦虑（超我惩罚）。防御机制：压抑、否认、投射、反向形成、合理化、置换、升华、认同、退化、隔离、抵消。防御机制正常使用可适应，过度使用导致僵化。|人格心理学::第2章 精神分析
+<b>#P015 ★★ 常见防御机制如何辨析？</b>|压抑：把痛苦记忆排除到意识之外；否认：拒绝承认现实；投射：把自己的冲动归给他人；反向形成：表现与真实冲动相反；合理化：为失败找合理借口；置换：把情绪转移到安全对象；升华：把冲动转化为社会认可的活动；认同：模仿权威；退化：回到早期行为；隔离：把情绪与事件分开。|人格心理学::第2章 精神分析
+<b>#P016 ★★★ 弗洛伊德的性心理发展阶段是什么？</b>|口唇期（0—1岁）、肛门期（1—3岁）、性器期（3—6岁）、潜伏期（6—12岁）、生殖期（青春期后）；各阶段有快感区、冲突与固着；固着可能导致成人人格特征（口唇依赖、肛门洁癖等）。评价：阶段论和俄狄浦斯情结证据有限，但早期经验重要性受重视。<br><u>提示：口唇期、肛门期、性器期、潜伏期、生殖期的顺序要记准；固着是理论解释，不是已被证实的唯一机制。</u>|人格心理学::第2章 精神分析
+<b>#P017 ★★ 弗洛伊德的俄狄浦斯情结是什么？</b>|性器期儿童对异性父母产生爱慕、对同性父母嫉妒，最终通过认同同性父母解决冲突，形成性别认同和超我。评价：跨文化证据不一、性别偏见、难以验证；现代研究更重视家庭关系与性别社会化。|人格心理学::第2章 精神分析
+<b>#P018 ★ 精神分析的治疗方法有哪些？</b>|自由联想、梦的解析、移情分析、阻抗分析、解释；目标：把潜意识冲突带到意识，增强自我。评价：对某些问题有效，但疗程长、费用高、效果研究复杂。|人格心理学::第2章 精神分析
+<b>#P019 ★★★ 如何评价弗洛伊德的精神分析理论？</b>|贡献：强调潜意识、早期经验、防御机制、心理治疗、动机与冲突；局限：概念难证伪、样本偏差（多为中产女性患者）、过度强调性与本能、文化偏见、治疗证据不统一。面试评价要“贡献加局限加可检验部分”。<br><u>易错：评价弗洛伊德不要只说“不科学”；要区分可检验的部分（潜意识加工、防御机制）与难检验的部分（本能、俄狄浦斯情结）。</u>|人格心理学::第2章 精神分析
+<b>#P020 ★★ 新精神分析与弗洛伊德有哪些分歧？</b>|更强调社会文化与人际关系，减少性本能和生物决定论；强调自我功能、生命周期、文化影响；方法上更重视临床观察与理论修正。代表人物：荣格、阿德勒、霍妮、沙利文、弗洛姆、埃里克森。|人格心理学::第2章 精神分析
+<b>#P021 ★★★ 阿德勒的个体心理学核心概念有哪些？</b>|自卑感与补偿、追求优越、生活风格、社会兴趣、创造性自我、出生顺序；人是目标导向的整体，行为由未来目标和社会兴趣驱动。评价：影响教育、咨询；局限是概念较散、实证检验有限。|人格心理学::第2章 精神分析
+<b>#P022 ★★ 霍妮的神经症理论是什么？</b>|基本焦虑（安全需要未满足）、神经症需要、三种人际取向：顺从型、攻击型、退缩型；文化因素和性别角色重要；与弗洛伊德分歧在于强调社会文化而非生物。评价：对女性心理学和文化有贡献，但概念与分类需实证。|人格心理学::第2章 精神分析
+<b>#P023 ★ 沙利文的人际关系理论是什么？</b>|人格是人际关系的相对持久模式；自我系统通过重要他人的评价形成；焦虑来自人际关系；青春期发展亲密需要。评价：强调社会互动，影响人际精神分析；证据以临床为主。|人格心理学::第2章 精神分析
+<b>#P024 ★ 弗洛姆的人格理论是什么？</b>|逃避自由：现代人获得自由却产生孤独和无力，可能通过权威主义、破坏性、机械趋同逃避；生产性取向与非生产性取向；爱的艺术。评价：社会批判强，实证少。|人格心理学::第2章 精神分析
+<b>#P025 ★★★ 埃里克森的心理社会发展八阶段是什么？</b>|信任对不信任、自主对羞耻、主动对内疚、勤奋对自卑、同一性对角色混乱、亲密对孤独、繁殖对停滞、整合对绝望；每阶段有危机和积极或消极结果；强调社会文化与终身发展。评价：扩展了精神分析，但阶段顺序、危机普遍性受文化质疑。<br><u>提示：八阶段顺序与每阶段“危机—积极结果”要能展开；文化对阶段普遍性有争议。</u>|人格心理学::第2章 精神分析
+<b>#P026 ★★ 客体关系理论与依恋理论有什么贡献？</b>|客体关系（克莱因、温尼科特）：早期母婴关系内化为内部客体，影响自我与关系；抱持性环境、足够好的母亲。依恋（鲍尔比、安斯沃斯）：内部工作模型、陌生情境、依恋类型。评价：连接发展与临床，实证支持依恋；客体关系概念较难测量。|人格心理学::第2章 精神分析
+<b>#P027 ★★★ 荣格的分析心理学与弗洛伊德精神分析有何主要分歧？</b>|①力比多性质：荣格是广义心理能量，弗洛伊德是性驱力；②无意识：荣格是个人无意识加集体无意识，弗洛伊德主要是个人潜意识；③宗教与象征：荣格视为心理现实与整合资源，弗洛伊德多批判为幻觉；④方法：荣格目的论、综合、放大法，弗洛伊德因果论、还原；⑤梦：荣格重补偿与象征，弗洛伊德重愿望满足与伪装。<br><u>提示：荣格与弗洛伊德的分歧常考四条：力比多性质、无意识层次、宗教与象征、方法与梦观。</u>|人格心理学::第3章 荣格专题
+<b>#P028 ★★★ 荣格的心灵结构包括哪些层次？</b>|意识（自我 ego）；个人无意识（情结、被压抑经验）；集体无意识（全人类共享的原型与本能模式）；自性 Self 是心灵整体中心。意识与无意识通过象征、梦、主动想象沟通。|人格心理学::第3章 荣格专题
+<b>#P029 ★★★ 什么是集体无意识？</b>|荣格：集体无意识是人类进化中积淀的、跨文化共享的心理结构，包含原型和本能模式，不能直接意识，只能通过意象、神话、梦、宗教象征表现。证据：跨文化神话母题相似、梦意象、精神病理；批评：不可证伪、文化传播可解释相似性、遗传机制模糊。|人格心理学::第3章 荣格专题
+<b>#P030 ★★★ 什么是原型？它与具体意象有何区别？</b>|原型是集体无意识中的普遍形式、倾向或组织原则，本身不可直接观察；具体意象、象征、神话人物是原型的文化表现。常见原型：人格面具、阴影、阿尼玛与阿尼姆斯、自性、母亲、智慧老人、英雄。评价：概念有启发性，但难操作化与实证检验。<br><u>易错：原型不是具体意象或神话人物；原型是普遍形式或倾向，具体意象是它在文化中的表现。</u>|人格心理学::第3章 荣格专题
+<b>#P031 ★★ 情结是什么？</b>|情结是个人无意识中带有强烈情绪的观念群，具有自主性，可影响行为与情绪；常源于创伤或未解决冲突；母亲情结、父亲情结、权力情结。测量：词语联想测验、主题统觉等；评价：临床描述有价值，但难定量。|人格心理学::第3章 荣格专题
+<b>#P032 ★★★ 人格面具（Persona）是什么？</b>|个体在社会中呈现的角色面具，用于适应社会规范、保护隐私；适度使用是社会化必需，过度认同面具会导致自我疏离、压抑真实感受。分析：梦境、象征、心理治疗中探索。|人格心理学::第3章 荣格专题
+<b>#P033 ★★★ 阴影（Shadow）是什么？</b>|被自我压抑、拒绝承认的个性部分，包括攻击、欲望、弱点、潜能；常投射到他人身上（“我最讨厌别人虚伪”可能压抑自己的虚伪）；整合阴影是个体化的重要任务，不是放纵，而是承认与负责。|人格心理学::第3章 荣格专题
+<b>#P034 ★★★ 阿尼玛与阿尼姆斯是什么？</b>|阿尼玛：男性内在的女性意象；阿尼姆斯：女性内在的男性意象；影响投射、恋爱、创造与人格整合；来源：集体无意识与个人经验。批评：性别本质主义、异性恋中心、跨文化差异；当代研究更强调文化建构与多样性。|人格心理学::第3章 荣格专题
+<b>#P035 ★★★ 自性（Self）是什么？与自我（ego）有何区别？</b>|自性是心灵的整体中心和整合原则，包含意识与无意识；自我只是意识的中心；自性通过曼陀罗、圆、神圣象征表现；自性化是接近自性的过程。区别：ego 是“我知道我是谁”，Self 是“整个心灵的中心与目的”。<br><u>易错：自性 Self 不是自我 ego； ego 是意识中心，Self 是包含意识与无意识的整体中心。</u>|人格心理学::第3章 荣格专题
+<b>#P036 ★★★ 个体化（Individuation）是什么？</b>|荣格：个体成为完整、独特的自性的过程；整合人格面具、阴影、阿尼玛或阿尼姆斯，意识与无意识对话；不是自我中心或个人主义，而是承担集体与文化中的独特责任；多发生在中年。|人格心理学::第3章 荣格专题
+<b>#P037 ★★ 荣格心理类型有哪些？</b>|两种态度：内倾、外倾；四种功能：思维、情感、感觉、直觉；组合成八种类型；功能有主导、辅助、劣势层级；劣势功能常与无意识、成长相关。|人格心理学::第3章 荣格专题
+<b>#P038 ★★ 内倾与外倾的区别是什么？</b>|内倾：心理能量朝向内部世界，重视主观经验、反思、内在标准；外倾：能量朝向外部对象，重视行动、社交、外部标准。不是“内向等于害羞、外向等于爱说话”的简单标签；每种态度可结合不同功能。|人格心理学::第3章 荣格专题
+<b>#P039 ★★★ 四种心理功能是什么？</b>|思维：逻辑分析与判断；情感：价值评价与关系；感觉：感官事实与细节；直觉：可能性与整体模式。思维与情感是理性或判断功能，感觉与直觉是非理性或知觉功能；每人有主导功能。|人格心理学::第3章 荣格专题
+<b>#P040 ★★★ 荣格类型论与MBTI是什么关系？</b>|MBTI 由迈尔斯母女基于荣格类型论发展，增加 J/P 维度，形成16种类型；流行于职业与教育，但学术研究对其信度、效度、类型二分、预测效度批评较多；荣格原著并非二分测验，而是理论框架。|人格心理学::第3章 荣格专题
+<b>#P041 ★★★ 荣格类型论与大五、艾森克如何比较？</b>|外倾与内倾对应大五外倾性、艾森克 E；神经质、宜人性、尽责性、开放性在荣格体系无直接对应；情感功能可能部分关联宜人性与情感，思维功能关联有限；类型论是质性类型，特质论是连续维度；实证支持大五连续维度更多。<br><u>提示：荣格内倾与外倾大致对应大五外倾性，但思维、情感、感觉、直觉与大五没有简单一一对应。</u>|人格心理学::第3章 荣格专题
+<b>#P042 ★★ 荣格类型论能否用因素分析检验？</b>|可检验路径：用项目测量内倾与外倾、思维与情感、感觉与直觉，做探索性与验证性因素分析；检验是否形成双峰类型或连续维度；研究结果多支持连续维度，类型学证据弱；需控制反应偏差与样本文化。|人格心理学::第3章 荣格专题
+<b>#P043 ★★ 荣格的梦理论是什么？</b>|梦是意识与无意识沟通的象征表达；梦有补偿功能（平衡意识态度）、预见或整合功能；方法：联想、放大（文化或神话比较）、系列梦分析；与弗洛伊德区别：弗洛伊德梦是愿望满足和伪装，荣格更重象征与目的。|人格心理学::第3章 荣格专题
+<b>#P044 ★★ 荣格的象征与宗教观是什么？</b>|象征不是固定符号，而是指向未知意义的意象，具有转化功能；宗教经验是心理现实，可促进整合与意义；评价：尊重宗教经验，但概念难证伪，科学与神学边界模糊。|人格心理学::第3章 荣格专题
+<b>#P045 ★ 荣格的目的论与因果论有什么区别？</b>|因果论解释行为由过去原因决定；荣格目的论强调心理朝向未来目标、整合和自我实现；两者可互补，但目的论难检验、容易事后解释。|人格心理学::第3章 荣格专题
+<b>#P046 ★ 什么是同步性（共时性）？</b>|荣格：有意义的巧合，内心事件与外部事件在无因果联系下呈现意义对应；评价：不可证伪、概率错觉、确认偏差；在科学心理学中不作为因果解释。|人格心理学::第3章 荣格专题
+<b>#P047 ★ 荣格的研究方法有哪些？</b>|临床个案、词语联想测验、梦与主动想象、神话与宗教比较、炼金术与象征研究；方法特点：深度、整体、跨文化；局限：样本偏差、缺乏系统量化、解释主观。|人格心理学::第3章 荣格专题
+<b>#P048 ★★★ 如何评价荣格的分析心理学？</b>|贡献：强调心灵整体、意义、象征、文化、宗教、中年发展与类型；对人文心理学、文学、艺术、宗教研究影响大；局限：概念模糊、不可证伪、文化偏见与性别本质主义、实证支持有限；可把可检验部分转化为研究问题。|人格心理学::第3章 荣格专题
+<b>#P049 ★★ 荣格理论有哪些可实证检验的研究方向？</b>|类型维度与连续性、集体无意识的文化普遍性（神话母题、跨文化梦）、原型意象的测量（叙事、投射、语义网络）、个体化与心理健康和中年发展、阴影整合与社会态度、荣格类型与大五关联、梦的补偿功能；需操作定义、纵向与跨文化样本。|人格心理学::第3章 荣格专题
+<b>#P050 ★★★ 什么是特质？奥尔波特如何分类？</b>|特质是稳定的行为、思维和情感倾向。奥尔波特：共同特质与个人特质；个人特质分枢纽特质（主导）、核心特质（几个）、次要特质（情境性）；功能自主：动机可脱离起源独立。评价：强调个体独特性，但概念和测量偏个案。|人格心理学::第4章 特质论
+<b>#P051 ★ 奥尔波特的研究方法有何特点？</b>|强调个案研究、日记、书信、词汇学；反对把人格简化为少数维度；1937 年出版《人格：心理学的解释》；评价：整体、尊重个体，但缺乏量化、难以比较和推广。|人格心理学::第4章 特质论
+<b>#P052 ★★★ 卡特尔的人格特质理论是什么？</b>|表面特质（可观察）与根源特质（潜在原因）；16种根源特质对应16PF；数据来源：生活记录 L、问卷 Q、客观测验 T；因素分析。评价：量化、全面，但因素数不稳定、方法争议。|人格心理学::第4章 特质论
+<b>#P053 ★★ 艾森克的人格三因素模型是什么？</b>|PEN：精神质（Psychoticism）、外倾性（Extraversion）、神经质（Neuroticism）；强调生物基础（遗传、皮层唤醒、自主神经）；EPQ 测量；评价：简洁、跨文化支持，但精神质概念争议、维度是否足够。|人格心理学::第4章 特质论
+<b>#P054 ★★★ 大五人格模型包括哪些维度？</b>|开放性（Openness）、尽责性（Conscientiousness）、外倾性（Extraversion）、宜人性（Agreeableness）、神经质（Neuroticism）；各维度有 facets（如尽责性含自律、条理、成就）；跨文化相对稳定，预测学业、工作、健康、关系。<br><u>易错：大五不是“五种类型”，而是五个连续维度；每个人在每个维度上都有位置。</u>|人格心理学::第4章 特质论
+<b>#P055 ★★★ 大五人格的测量与评价是什么？</b>|测量：NEO-PI-R、NEO-FFI、BFI、IPIP；自陈与他评；因素分析支持五因素；跨文化支持但结构有差异；评价：描述性强、解释性弱，因素数仍有争论（HEXACO、Big Seven）。|人格心理学::第4章 特质论
+<b>#P056 ★★ HEXACO 与大五有何区别？</b>|HEXACO 六因素：诚实—谦逊、情绪性、外倾性、宜人性、尽责性、开放性；诚实—谦逊捕捉剥削、欺骗、自恋等，跨文化研究支持；与大五高度相关但多一维度。|人格心理学::第4章 特质论
+<b>#P057 ★★★ 词汇学假设是什么？</b>|重要的人格差异会被语言编码为词汇，因此分析人格形容词的共现结构可发现人格维度；方法：词汇筛选、因素分析；批评：语言或文化偏差、形容词覆盖不全、因素分析主观性。|人格心理学::第4章 特质论
+<b>#P058 ★★ 因素分析在人格研究中的作用与局限？</b>|作用：降维、发现潜在特质、检验结构（探索性与验证性）、测量不变性；局限：结果受项目选择、样本、旋转方法、因素数标准影响；相关不等于因果；因素命名主观。|人格心理学::第4章 特质论
+<b>#P059 ★★★ 类型论与特质论有何区别？</b>|类型论：把人分为质的类别（体液说、荣格类型、MBTI、A型B型）；特质论：连续维度上的个体差异（大五、艾森克）。证据：多数人格维度呈连续分布，类型学双峰证据弱；类型论便于沟通但易标签化。<br><u>易错：类型论与特质论不是简单对错；区别在“类别”与“连续维度”，实证研究更支持多数人格维度连续分布。</u>|人格心理学::第4章 特质论
+<b>#P060 ★★ 大五人格的稳定性与变化如何？</b>|纵向研究：成年后等级稳定性较高，但非完全不变；年龄趋势：尽责性、宜人性上升，神经质下降（成熟原则）；青少年变化更大；重大生活事件、心理治疗、角色可带来改变；个体差异大。|人格心理学::第4章 特质论
+<b>#P061 ★★ 大五能预测哪些生活结果？</b>|学业与工作绩效（尽责性稳定预测）、健康行为与寿命（尽责性、乐观）、关系满意度（宜人性、低神经质）、心理健康、政治态度、风险行为；效应量中等，需结合情境与测量。|人格心理学::第4章 特质论
+<b>#P062 ★★ 什么是自我监控（Snyder）？</b>|高自我监控者关注情境线索、善于调整自我呈现、印象管理；低自我监控者行为一致、按内在态度行动；测量：自我监控量表；评价：信度争议、行为后果依情境。|人格心理学::第4章 特质论
+<b>#P063 ★★ 暗黑三角是什么？</b>|自恋、马基雅维利主义、精神病态；共同核心：自我中心、操纵、缺乏共情、剥削；与大五低宜人性、低尽责性、高神经质相关；测量：NPI、Mach-IV、SRP；评价：在线、组织、关系中的适应不良。|人格心理学::第4章 特质论
+<b>#P064 ★★ 控制点是什么？</b>|罗特：内控（相信结果由自己行为决定）与外控（相信由外部力量决定）；影响学习、健康、工作、应对；测量：罗特内外控量表；评价：情境特异性、文化差异。|人格心理学::第4章 特质论
+<b>#P065 ★★ 归因风格与乐观型人格是什么？</b>|塞利格曼：乐观解释风格把负面事件归为外部、暂时、具体；悲观则内部、永久、普遍；与抑郁、健康、成就相关；测量：归因风格问卷；注意现实乐观与盲目乐观。|人格心理学::第4章 特质论
+<b>#P066 ★ 感觉寻求、坚韧性与A型人格是什么？</b>|感觉寻求（Zuckerman）：对新异、复杂、强烈刺激的偏好；坚韧性（Kobasa）：承诺、控制、挑战，缓冲压力；A型行为：竞争、时间紧迫、敌意，敌意与健康风险最相关。|人格心理学::第4章 特质论
+<b>#P067 ★★ 人格的遗传力研究发现了什么？</b>|双生子与收养研究：大五各维度遗传力约40%至50%（估计范围），非共享环境作用大，共享环境较小；遗传力是群体估计，不适用于个体；基因与环境交互。|人格心理学::第4章 特质论
+<b>#P068 ★★ 人格测评中的反应偏差有哪些？</b>|社会赞许性、默认倾向（同意）、极端或中间反应、随机作答、伪装好或坏、自我欺骗；控制：效度量表、平衡计分、他评、情境测验、匿名。|人格心理学::第4章 特质论
+<b>#P069 ★★ 人格评鉴的方法有哪些？</b>|自陈量表、他评（同伴、教师、家长）、行为观察、情境测验（无领导小组、评价中心）、投射测验、生理与神经测量、档案与数字痕迹；多方法多来源可提高效度。|人格心理学::第4章 特质论
+<b>#P070 ★★★ 人格与情境交互作用论是什么？</b>|行为由人格乘情境交互决定；个体在不同情境下行为不同；CAPS 用如果—那么的情境—行为特征解释；研究应测个体内变异，而非仅跨情境平均；评价：整合特质论与情境论，强调动态。|人格心理学::第4章 特质论
+<b>#P071 ★ 人格心理学的新方向有哪些？</b>|全基因组关联、表观遗传、纵向追踪、经验抽样、数字痕迹与机器学习、跨文化本土研究、可重复性与开放科学、人格干预；伦理与隐私挑战。|人格心理学::第4章 特质论
+<b>#P072 ★★★ 什么是气质？托马斯与切斯如何分类？</b>|气质是早期出现的、生物基础的行为风格。托马斯与切斯：容易型、困难型、缓慢发动型；拟合优度：气质与环境要求匹配影响适应。气质是人格的早期基础，但不等同于成人人格。|人格心理学::第5章 生物学取向
+<b>#P073 ★★ 遗传如何影响人格？</b>|行为遗传学：双生子、收养；遗传力、共享环境、非共享环境；基因—环境相关与交互；表观遗传；结论：遗传提供倾向，环境调节表达。|人格心理学::第5章 生物学取向
+<b>#P074 ★★ 进化人格理论是什么？</b>|人格差异可能来自适应策略、频率依赖选择、性选择；大五的进化解释：外倾与社交机会、尽责性与合作、神经质与威胁监测；评价：适应主义叙事难证伪、跨文化预测需检验。|人格心理学::第5章 生物学取向
+<b>#P075 ★ 格雷的行为激活与抑制系统是什么？</b>|BAS（行为激活系统）对奖赏敏感，与冲动、外倾、积极情绪相关；BIS（行为抑制系统）对惩罚或冲突敏感，与焦虑、神经质相关；BIS 与 BAS 量表；评价：支持部分证据，简化神经复杂性。|人格心理学::第5章 生物学取向
+<b>#P076 ★★ 人格的神经基础有哪些发现？</b>|外倾与多巴胺和奖赏系统、神经质与血清素和杏仁核、尽责性与前额叶、开放性与宜人性相关脑区；研究多为相关、样本小、效应量不稳定；脑损伤（如 Phineas Gage）提供因果线索。|人格心理学::第5章 生物学取向
+<b>#P077 ★ 激素与人格有何关系？</b>|睾酮与支配或攻击（证据混杂）、皮质醇与压力反应、催产素与信任或依恋（效应受情境调节）、血清素与冲动或情绪；相关研究多，因果难定，双向影响。|人格心理学::第5章 生物学取向
+<b>#P078 ★ 神经递质与人格有何关系？</b>|多巴胺与奖赏、外倾、感觉寻求；血清素与情绪调节、冲动、神经质；去甲肾上腺素与唤醒；简单“化学失衡”说法过度简化，药物与人格关联复杂。|人格心理学::第5章 生物学取向
+<b>#P079 ★★ 生物学取向如何评价？</b>|贡献：实证、可检验、连接神经与遗传、解释个体差异；局限：还原论、忽略社会文化、相关难因果、遗传决定论风险、临床适用有限。|人格心理学::第5章 生物学取向
+<b>#P080 ★★ 气质与人格如何发展？</b>|气质提供早期情绪与行为风格；养育、文化、经验塑造；拟合优度模型；气质可预测后续人格但非决定；发展是基因与环境交互。|人格心理学::第5章 生物学取向
+<b>#P081 ★ 生物取向对人格障碍研究有何贡献？</b>|遗传、神经递质、脑结构和功能异常（如反社会人格的前额叶与杏仁核）；生物标记辅助诊断；但人格障碍受社会心理影响，不能简单归因生物。|人格心理学::第5章 生物学取向
+<b>#P082 ★ 什么是行为遗传学的“非共享环境”？</b>|同一家庭中使兄弟姐妹不同的环境经验（同伴、教师、偶然事件、独特经历）；研究显示非共享环境对人格差异重要，共享家庭环境作用较小；挑战传统家庭社会化假设。|人格心理学::第5章 生物学取向
+<b>#P083 ★★ 基因—环境交互与相关有哪些类型？</b>|交互：同一环境对不同基因型影响不同（易感基因乘压力）；相关：被动（父母基因提供环境）、唤起（基因引发他人反应）、主动（个体选择环境）；表观遗传：环境改变基因表达。|人格心理学::第5章 生物学取向
+<b>#P084 ★★ 行为主义人格理论的基本假设是什么？</b>|人格是可观察行为倾向的总和；行为由环境刺激、强化和惩罚决定；强调学习、情境、可测量；代表 Watson、Skinner；评价：客观可检验，但忽视认知、情绪、生物。|人格心理学::第6章 行为主义与社会学习
+<b>#P085 ★★ 华生的经典条件反射与情绪学习是什么？</b>|巴甫洛夫条件反射被华生应用到情绪：小艾尔伯特实验（1920）把白鼠与巨响配对，婴儿形成恐惧并泛化；说明情绪可习得；伦理争议；评价：条件反射解释恐惧、偏好，但复杂人格需更多机制。|人格心理学::第6章 行为主义与社会学习
+<b>#P086 ★★ 斯金纳的操作条件反射与人格是什么？</b>|行为由后果塑造：正强化、负强化、惩罚、消退、塑造、强化程序；人格是个体在环境中形成的强化史与行为库；应用：代币制、行为矫正；局限：忽视内在状态。|人格心理学::第6章 行为主义与社会学习
+<b>#P087 ★★★ 班杜拉的社会学习理论是什么？</b>|观察学习、替代强化、自我效能、交互决定论（个人、行为、环境相互作用）；波波娃娃实验：儿童模仿成人攻击；学习不必直接强化；评价：整合认知与行为，解释榜样与媒体影响。<br><u>提示：观察学习不等于简单模仿，包含注意、保持、动作再现、动机四个过程；替代强化同样能改变行为。</u>|人格心理学::第6章 行为主义与社会学习
+<b>#P088 ★★★ 观察学习有哪四个过程？</b>|注意（榜样特征、观察者特征）、保持（表象或言语编码）、动作再现（能力、反馈）、动机（直接强化、替代强化、自我强化）；应用：榜样教育、媒体素养、技能训练。|人格心理学::第6章 行为主义与社会学习
+<b>#P089 ★★ 自我效能感如何影响行为？</b>|影响任务选择、努力、坚持、情绪反应和成就；高自我效能者面对困难更坚持、焦虑较低；来源：掌握经验、替代经验、言语说服、生理唤醒；与自尊、能力不同。|人格心理学::第6章 行为主义与社会学习
+<b>#P090 ★ 罗特的社会学习理论是什么？</b>|行为潜能等于期望乘强化价值；控制点（内控与外控）；学习经验影响期望；评价：连接行为与认知，但测量与情境特异性受限。|人格心理学::第6章 行为主义与社会学习
+<b>#P091 ★★★ 米歇尔的认知—社会学习理论是什么？</b>|延迟满足、自我控制、情境特异性；如果—那么计划；CAPS 模型：人格是认知—情感单元在情境中的稳定如果—那么模式；批评特质论忽略情境；评价：强调个体内变异与自我调节。<br><u>提示：米歇尔不是否定人格，而是否定“跨情境平均”的稳定性，强调如果—那么的情境—行为特征。</u>|人格心理学::第6章 行为主义与社会学习
+<b>#P092 ★ 行为矫正技术有哪些？</b>|强化、塑造、代币制、消退、系统脱敏、暴露、放松训练、行为契约、自我监控；应用：焦虑、恐惧、成瘾、儿童行为、组织管理；伦理：知情同意、最小限制。|人格心理学::第6章 行为主义与社会学习
+<b>#P093 ★★ 社会学习如何解释媒体暴力？</b>|观察模仿、替代强化、去抑制、认知脚本；儿童观看暴力节目或游戏后攻击行为短期上升；效应量小到中等，受家庭、个体、内容情境调节；需区分相关与因果。|人格心理学::第6章 行为主义与社会学习
+<b>#P094 ★★ 自我调节的学习过程是什么？</b>|目标设定、自我监控、自我评价、自我强化、策略调整；与社会学习、认知取向相连；应用：学习、健康行为、情绪管理；评价：过程模型有实证支持，但测量复杂。|人格心理学::第6章 行为主义与社会学习
+<b>#P095 ★★ 行为主义人格理论如何评价？</b>|贡献：客观、可检验、干预有效；局限：忽视认知、情感、生物基础；把人看作环境反应的集合；社会学习理论已修正，加入观察与自我调节。|人格心理学::第6章 行为主义与社会学习
+<b>#P096 ★★ 什么是交互决定论？</b>|班杜拉：个人因素（认知、情感、生物）、行为、环境三者双向影响，不是单向环境决定；行为可改变环境，环境也塑造行为；应用：理解人格与环境互动。|人格心理学::第6章 行为主义与社会学习
+<b>#P097 ★ 行为主义对人格测评有何影响？</b>|行为观察、情境测验、功能分析、行为频率记录；强调可观察指标、基线、干预效果；局限：情境依赖、忽略稳定特质；多方法结合。|人格心理学::第6章 行为主义与社会学习
+<b>#P098 ★★★ 人本主义人格理论的基本假设是什么？</b>|人性具有成长潜能，人主动追求自我实现；重视主观经验、整体性和自由选择；代表马斯洛、罗杰斯；被称为心理学第三势力；评价：强调主体性，但概念模糊、样本偏差、难以检验。|人格心理学::第7章 人本主义
+<b>#P099 ★★★ 马斯洛需要层次理论是什么？</b>|生理需要、安全需要、归属与爱、尊重需要、自我实现；后来增加认知、审美、自我超越；低层次需要满足后高层次需要凸显，但顺序非绝对；评价：直观、应用广，但实证支持有限、文化差异。|人格心理学::第7章 人本主义
+<b>#P100 ★★ 马斯洛的自我实现者有哪些特征？</b>|准确认识现实、接纳自己与他人、自发性、问题中心、自主、高峰体验、民主性格、创造力、人际关系深、幽默；研究方法：选择历史人物与个案，样本偏差、主观标准。|人格心理学::第7章 人本主义
+<b>#P101 ★★★ 罗杰斯的自我理论是什么？</b>|现象场（个体主观经验世界）、自我概念、自我实现倾向、无条件积极关注、价值条件；心理问题来自自我概念与经验不一致；治疗促成一致。|人格心理学::第7章 人本主义
+<b>#P102 ★★★ 无条件积极关注是什么？</b>|罗杰斯：无条件接纳、尊重、共情，不因行为而撤回爱；儿童在无条件积极关注下形成真实自我；有条件关注导致价值条件，压抑真实体验；应用：亲子、教育、咨询。|人格心理学::第7章 人本主义
+<b>#P103 ★★ 自我概念与心理健康有何关系？</b>|自我概念与真实经验一致→心理健康；不一致产生焦虑、防御；罗杰斯用 Q 分类测量真实自我与理想自我差距；治疗目标：减少差距、开放经验。|人格心理学::第7章 人本主义
+<b>#P104 ★★ 来访者中心治疗的核心条件是什么？</b>|共情、无条件积极关注、真诚一致；咨询师不预设答案，跟随来访者；疗效研究支持共情与关系质量；评价：适用于多种问题，但严重精神障碍需其他治疗。|人格心理学::第7章 人本主义
+<b>#P105 ★ 什么是高峰体验？</b>|马斯洛：自我实现者在某些时刻体验到的强烈统一、超越、愉悦和意义；特征：忘我、时间感改变、自足；评价：主观报告、难以测量，文化差异。|人格心理学::第7章 人本主义
+<b>#P106 ★★ 人本主义如何评价？</b>|贡献：强调人的尊严、主体性、成长潜能、治疗关系；影响教育、管理、咨询；局限：概念模糊、方法主观、忽视生物与环境限制、文化偏见（个体主义）。|人格心理学::第7章 人本主义
+<b>#P107 ★ 人本主义与积极心理学有何关系？</b>|积极心理学继承人本主义对幸福、优势、成长的关注，但强调实证方法与可检验干预；人本主义更哲学化、整体；二者互补。|人格心理学::第7章 人本主义
+<b>#P108 ★★ 自我决定理论与马斯洛需要层次有何异同？</b>|同：都强调基本需要与成长；异：自我决定理论的三种需要（自主、胜任、关系）有实证测量，强调内在动机；马斯洛层次顺序与自我实现概念较模糊；自我决定理论更可检验。|人格心理学::第7章 人本主义
+<b>#P109 ★ 人本主义在教育与管理中的应用？</b>|以学生为中心、无条件积极关注、共情沟通、自主支持、成长型目标；管理者尊重员工自主与潜能；评价：理念有价值，需与结构和证据结合。|人格心理学::第7章 人本主义
+<b>#P110 ★★★ 凯利的个人建构理论是什么？</b>|凯利：人是科学家，用个人构念预测和控制世界；构念是二分化的解释维度（如好与坏）；个人建构系统形成人格；角色建构测验（REP）；评价：强调认知与个体差异，但测量复杂。|人格心理学::第8章 认知取向
+<b>#P111 ★ 个人构念的推论有哪些？</b>|凯利提出建构选择、范围、经验、调节、片段、共同、社会等推论；核心：构念系统决定如何解释事件；应用：咨询、职业、人际关系。|人格心理学::第8章 认知取向
+<b>#P112 ★★★ 贝克认知理论如何解释人格与抑郁？</b>|贝克：图式（核心信念）驱动自动思维；抑郁认知三角：对自我、世界、未来的负面看法；认知歪曲（全或无、过度概括、灾难化）；认知行为治疗改变思维与行为；评价：治疗有效，但人格层面解释有限。|人格心理学::第8章 认知取向
+<b>#P113 ★★ 习得性无助与悲观解释风格是什么？</b>|塞利格曼：不可控事件的归因影响无助；悲观解释风格（内部、稳定、普遍）易抑郁；乐观（外部、暂时、具体）有韧性；争议：归因风格、控制感、情境因素。|人格心理学::第8章 认知取向
+<b>#P114 ★★ CAPS 认知—情感人格系统是什么？</b>|米歇尔与舒达：人格是认知—情感单元（编码、期望、情感、目标、自我调节）在情境中的稳定如果—那么模式；解释个体内变异；评价：动态、贴近情境，测量复杂。|人格心理学::第8章 认知取向
+<b>#P115 ★★ 认知—情感单元包括哪些成分？</b>|编码（如何解释情境）、期望与信念、情感、目标、价值、自我调节策略、人际行为；不同情境激活不同单元；人格一致性来自稳定情境—行为模式。|人格心理学::第8章 认知取向
+<b>#P116 ★★ 认知取向如何评价？</b>|贡献：可检验、可干预、连接认知科学；局限：可能忽视情绪、无意识、社会结构；还原论风险；需要多层次整合。|人格心理学::第8章 认知取向
+<b>#P117 ★★ 认知行为治疗如何应用到人格问题？</b>|识别核心信念与自动思维、行为实验、认知重构、暴露、技能训练；对焦虑、抑郁、人格障碍有效但人格改变需长期；与人格特质交互。|人格心理学::第8章 认知取向
+<b>#P118 ★ 注意偏向与解释偏向是什么？</b>|焦虑者注意威胁线索；抑郁者注意负面信息；解释偏向指对模糊信息做负面解释；测量：点探测、情绪 Stroop、句子完成；评价：机制证据、干预（注意偏向训练）效应有限。|人格心理学::第8章 认知取向
+<b>#P119 ★★ 控制点与归因风格如何影响动机？</b>|内控与高成就、健康行为相关；悲观归因与抑郁、无助相关；归因再训练可改善；文化差异、领域特异性。|人格心理学::第8章 认知取向
+<b>#P120 ★★ 认知取向与人格特质如何整合？</b>|认知过程是特质的机制：如尽责性涉及目标、计划、自我监控；神经质涉及威胁评估与注意偏向；未来方向：过程模型与特质模型结合。|人格心理学::第8章 认知取向
+<b>#P121 ★ 认知取向的新方向是什么？</b>|计算模型、贝叶斯大脑、预测编码、社会认知、机器学习；挑战：模型复杂、可检验性、生态效度。|人格心理学::第8章 认知取向
+<b>#P122 ★★★ 人格测评的目的是什么？</b>|描述、预测、诊断、选拔、研究、反馈；需遵循伦理：知情同意、保密、恰当解释、避免标签、文化公平。|人格心理学::第9章 人格测评
+<b>#P123 ★★★ 信度与效度有哪些类型？</b>|信度：重测信度、内部一致性、评分者信度、复本信度；效度：内容效度、构念效度、效标关联效度、聚合与区分效度；信度是效度必要条件。|人格心理学::第9章 人格测评
+<b>#P124 ★★ 自陈量表有哪些优缺点？</b>|优点：标准化、高效、可量化、常模；缺点：社会赞许性、自我洞察有限、反应偏差、文化或语言差异、不能测无意识。|人格心理学::第9章 人格测评
+<b>#P125 ★★★ MMPI 是什么？</b>|明尼苏达多相人格测验：经验效标法、临床量表、效度量表（L、F、K 等）；用于临床评估；评价：信效度高、常模大，但题目长、文化适应、诊断标签风险。|人格心理学::第9章 人格测评
+<b>#P126 ★★★ NEO-PI-R 与 BFI 是什么？</b>|NEO-PI-R：大五人格量表，含 facets；BFI：简明大五；自陈、他评版本；评价：结构稳定、跨文化研究多，但自陈偏差、因素结构争议。|人格心理学::第9章 人格测评
+<b>#P127 ★ EPQ 是什么？</b>|艾森克人格问卷：测量 P（精神质）、E（外倾）、N（神经质），另有 L（掩饰）；评价：简洁、跨文化，精神质与效度争议。|人格心理学::第9章 人格测评
+<b>#P128 ★ 16PF 是什么？</b>|卡特尔16种根源特质问卷；评价：因素分析基础、信息丰富；局限：因素数不稳定、题目长、解释复杂。|人格心理学::第9章 人格测评
+<b>#P129 ★★★ 投射测验的原理与争议是什么？</b>|原理：暧昧刺激引发个体投射内在需要、冲突、人格；常用：罗夏墨迹、主题统觉测验、完成句子；争议：信度、效度、评分者偏差、文化偏差、临床效用；研究支持有限，需多方法结合。|人格心理学::第9章 人格测评
+<b>#P130 ★ 罗夏墨迹测验是什么？</b>|10张墨迹图，记录反应部位、决定因素（形状、颜色、运动）、内容、原创性；评价：临床传统强，但标准化、信效度争议，不能单独诊断。|人格心理学::第9章 人格测评
+<b>#P131 ★ 主题统觉测验（TAT）是什么？</b>|默里：看暧昧图片编故事，分析需要、压力、主题；评价：临床有用，但评分复杂、信效度不稳定。|人格心理学::第9章 人格测评
+<b>#P132 ★★★ MBTI 的信效度问题有哪些？</b>|四维度二分（E 与 I、S 与 N、T 与 F、J 与 P）形成16类型；问题：类型二分缺乏证据、重测信度低（部分人类型改变）、预测效度弱、与大五关联有限、商业化与滥用；流行不等于科学有效。<br><u>易错：MBTI 流行不等于科学有效；类型二分、重测信度、预测效度都受到批评。</u>|人格心理学::第9章 人格测评
+<b>#P133 ★ 情境测验与评价中心是什么？</b>|无领导小组讨论、公文筐、角色扮演、模拟任务；多评估者观察；评价：生态效度高、预测工作绩效，但成本高、评分者培训、伦理。|人格心理学::第9章 人格测评
+<b>#P134 ★ 他评与同伴提名有何特点？</b>|同伴提名、教师评定、家长评定；可减少自陈偏差、多视角；局限：评分者偏差、关系效应、隐私；多来源整合。|人格心理学::第9章 人格测评
+<b>#P135 ★ 内隐测量在人格中的应用与争议？</b>|内隐联想测验、评价性启动、内隐自尊；测量自动联想；争议：信度、情境、预测效度、个人诊断；更适合群体研究与实验。|人格心理学::第9章 人格测评
+<b>#P136 ★ 人格测评的伦理问题有哪些？</b>|知情同意、保密、结果反馈、避免标签、文化公平、测验滥用、隐私（数字痕迹）；心理测验者需专业培训。|人格心理学::第9章 人格测评
+<b>#P137 ★ 人格测评的跨文化等值性是什么？</b>|翻译与回译、测量不变性（形态、载荷、截距）、常模文化适配；不能直接比较不同文化均值；本土量表开发；避免生态谬误。|人格心理学::第9章 人格测评
+<b>#P138 ★★★ 自尊是什么？如何测量？</b>|自尊是对自我价值的整体评价；Rosenberg 自尊量表；高自尊与心理健康、自信相关但效应中等；自尊稳定性、领域特异性；与自恋区别。|人格心理学::第10章 自我与自尊
+<b>#P139 ★★ 高自尊一定好吗？</b>|高自尊与幸福、韧性相关，但益处被夸大；攻击性与高自尊关系弱，自恋和不稳定高自尊更相关；低自尊与抑郁、焦虑相关但因果复杂；健康自尊是真实、稳定、有条件的自我接纳。|人格心理学::第10章 自我与自尊
+<b>#P140 ★★ 自我概念清晰度与自我复杂性是什么？</b>|自我概念清晰度：信念清晰、一致、稳定；与低焦虑、高自尊相关；自我复杂性：多领域独立自我，缓冲挫折；边界：过度分散可能降低一致性。|人格心理学::第10章 自我与自尊
+<b>#P141 ★★ 自我效能与自尊有何区别？</b>|自我效能是特定领域的能力信念；自尊是整体自我价值；自我效能预测任务选择与坚持，自尊预测情绪与整体评价；两者相关但不同。|人格心理学::第10章 自我与自尊
+<b>#P142 ★★ 自我控制是什么？有哪些理论？</b>|目标导向的自我调节；延迟满足、冲动控制、执行功能；有限资源模型（自我损耗）争议；特质自控与情境策略、习惯、实施意图；与健康、学业、关系相关。|人格心理学::第10章 自我与自尊
+<b>#P143 ★★★ 自恋有哪些类型与影响？</b>|显性自恋：夸大、需要崇拜、特权、共情低；隐性自恋：脆弱、敏感、自我中心；NPI 测量；与攻击性、关系问题、社交媒体使用相关；与自尊区别。|人格心理学::第10章 自我与自尊
+<b>#P144 ★★ 自我呈现与印象管理是什么？</b>|戈夫曼：前台与后台；策略：讨好、自我宣传、示范、恳求、威慑；自我监控；社交媒体自我呈现与幸福感、比较焦虑相关。|人格心理学::第10章 自我与自尊
+<b>#P145 ★★ 自我验证与自我提升有何区别？</b>|自我验证：希望他人确认自己的自我概念（即使负面）；自我提升：希望获得正面评价；两者冲突时，自我验证在自我概念清晰时更强；影响反馈接受与关系。|人格心理学::第10章 自我与自尊
+<b>#P146 ★★ 自我意识情绪有哪些？</b>|羞耻（整体自我否定）、内疚（行为责任）、自豪、尴尬、嫉妒；文化差异：集体主义中羞耻更常见；与自我调节、道德行为相关。|人格心理学::第10章 自我与自尊
+<b>#P147 ★★ 可能自我与理想自我是什么？</b>|可能自我：希望或恐惧的未来自我；理想自我与应该自我（希金斯）；影响动机、目标、情绪；青少年身份探索。|人格心理学::第10章 自我与自尊
+<b>#P148 ★★ 自我关怀与自我批评有何差别？</b>|自我关怀：对自己友善、正念、共同人性；与心理健康相关；自我批评在东亚文化中常见，适度可促进改进，过度导致焦虑；文化适配。|人格心理学::第10章 自我与自尊
+<b>#P149 ★★ 身份或同一性发展是什么？</b>|Marcia：同一性状态等于探索乘承诺：达成、延缓、早闭、扩散；影响自我概念、关系、职业；文化、家庭、社会环境；埃里克森“同一性对角色混乱”。|人格心理学::第10章 自我与自尊
+<b>#P150 ★★ 依恋理论的基本观点是什么？</b>|鲍尔比与安斯沃斯：依恋是生存适应；内部工作模型；陌生情境类型：安全、回避、焦虑—矛盾、混乱；成人依恋；稳定性与变化、测量争议。|人格心理学::第11章 发展与文化
+<b>#P151 ★★ 人格发展的稳定性与变化如何研究？</b>|纵向研究、横断研究、队列效应；等级稳定性、均值变化、个体差异；大五年龄趋势；气质到人格；生活事件与干预。|人格心理学::第11章 发展与文化
+<b>#P152 ★★★ 人格与文化有何关系？</b>|大五跨文化有一定普遍性，但表达、均值、结构有差异；文化与自我（独立与互依）；本土人格概念（君子人格、人情、面子）；评鉴等值性；避免把西方模型当普遍标准。|人格心理学::第11章 发展与文化
+<b>#P153 ★★ 人格与健康有何关系？</b>|A型行为与冠心病（敌意成分）、尽责性与健康行为及寿命、乐观与应对、神经质与症状报告；机制：健康行为、压力反应、社会支持；相关不等于因果。|人格心理学::第11章 发展与文化
+<b>#P154 ★★ 人格与压力应对有何关系？</b>|乐观、坚韧性、尽责性、自我效能与积极应对；神经质与回避、情绪聚焦；应对灵活性；社会支持调节。|人格心理学::第11章 发展与文化
+<b>#P155 ★★★ 人格障碍是什么？分哪几簇？</b>|人格障碍是长期、僵化、偏离文化期望的思维、情感、人际和行为模式，导致功能损害。DSM 分三簇：A 奇特或古怪（偏执、分裂样、分裂型）；B 戏剧化或情绪化（反社会、边缘、自恋、表演型）；C 焦虑或恐惧（回避、依赖、强迫型）。争议：类别与维度、诊断界限、文化偏差。<br><u>提示：A、B、C 三簇便于记忆，但 DSM-5 也讨论维度模型与类别模型的争议，诊断需考虑文化差异。</u>|人格心理学::第11章 发展与文化
+<b>#P156 ★★ 边缘型人格障碍与反社会型人格障碍有何区别？</b>|边缘型：情绪不稳定、人际不稳定、自我认同混乱、冲动、自伤、害怕被抛弃；反社会型：无视他人权利、欺骗、冲动、缺乏悔意、攻击；两者有重叠（冲动），但核心不同；成因生物加心理社会；治疗：辩证行为治疗等。|人格心理学::第11章 发展与文化
+<b>#P157 ★★ 人格障碍的成因与治疗是什么？</b>|生物遗传、气质、童年创伤或忽视、家庭环境、社会文化；治疗：认知行为、辩证行为（DBT）、心理动力、药物治疗症状；人格障碍可治疗但需长期；预防与早期干预。|人格心理学::第11章 发展与文化
+<b>#P158 ★★ 人格能否改变？</b>|可以，但有限度：心理治疗、生活事件、角色转换、社会干预；大五变化小但可测量；干预应针对具体行为与适应；避免“人格固定不变”的宿命论。|人格心理学::第11章 发展与文化
+<b>#P159 ★★ 人格与职业有何关系？</b>|大五预测工作绩效（尽责性最稳定）、职业选择（Holland 类型与人格相关）、领导、团队合作；选人需效度、公平、伦理；不能简单以单一特质决定。|人格心理学::第11章 发展与文化
+<b>#P160 ★★ 人格与关系有何关系？</b>|依恋、宜人性、低神经质预测关系满意度；人格影响冲突、支持、吸引；关系也改变人格；伴侣相似性与互补性；发展视角。|人格心理学::第11章 发展与文化
+<b>#P161 ★★ 人格研究前沿与伦理问题有哪些？</b>|纵向大样本、遗传与神经、经验抽样、数字痕迹、机器学习预测、跨文化本土研究、可重复性与开放科学；伦理：隐私、知情同意、算法公平、避免标签。|人格心理学::第11章 发展与文化
+`;
+
+/* ==========================================================================
+   ② 以下是引擎，正常情况下不用改
+   ========================================================================== */
+
+const D = id => document.getElementById(id);
+const DAY = 86400000;
+const KEY = APP.key, CRAM_KEY = APP.cramKey;
+
+const now = () => Date.now();
+const pad = n => String(n).padStart(2,'0');
+function todayKey(t){ t = t || now(); const d = new Date(t);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function endOfToday(t){ t = t || now(); const d = new Date(t);
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59,999).getTime(); }
+const uid = () => 'c'+now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+function mmss(sec){ sec = Math.max(0, Math.floor(sec||0));
+  const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  return h ? h+':'+pad(m)+':'+pad(s) : m+':'+pad(s); }
+
+/* 反转义（最多四层） */
+function unesc(s){
+  s = String(s||'');
+  for (let i=0;i<4;i++){
+    const t = s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+               .replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+    if (t === s) break;
+    s = t;
+  }
+  return s;
+}
+/* 清洗行内 HTML：只保留 b/i/u/br */
+function cleanInline(html){
+  const src = unesc(html); let out = '';
+  const re = /<\/?([a-zA-Z]+)[^>]*>|([^<]+)/g;
+  const allow = {b:1,strong:1,i:1,em:1,u:1,sub:1,sup:1}; let m;
+  while ((m = re.exec(src))){
+    if (m[2] !== undefined){ out += esc(m[2]); continue; }
+    const tag = m[1].toLowerCase(), closing = m[0][1] === '/';
+    if (tag === 'br'){ if (!closing) out += '<br>'; continue; }
+    if (!allow[tag]) continue;
+    const t = tag === 'strong' ? 'b' : tag === 'em' ? 'i' : tag;
+    out += closing ? '</'+t+'>' : '<'+t+'>';
+  }
+  return out.replace(/<b>\s+/g,'<b>').replace(/\s+<\/b>/g,'</b>').replace(/(<br>\s*)+$/,'').trim();
+}
+/* 取纯文本 */
+function plain(h){
+  let s = String(h||'');
+  for (let i=0;i<4;i++){
+    const t = unesc(s.replace(/<[^>]*>/g,''));
+    if (t === s) break;
+    s = t;
+  }
+  return s.trim();
+}
+/* 判重用的归一化键：只留中英文数字 */
+function key(h){
+  return plain(h).replace(/\s+/g,'').replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g,'').toLowerCase();
+}
+function extractStar(q){
+  const m = String(q).match(/★+/);
+  return { star: m ? Math.min(3, m[0].length) : 0, q: String(q).replace(/★+/g,'') };
+}
+function extractCode(q){
+  const m = String(q).match(/^\s*#\s*([A-Za-z0-9\-]{1,12})\s*/);
+  return m ? { code: m[1], q: String(q).slice(m[0].length) } : { code:'', q:String(q) };
+}
+
+/* 索引推断 */
+function guessIndex(q, a, tags){
+  const ts = (tags||[]).join('/');
+  const qT = plain(q);
+  let subj = '';
+  for (const r of SUBJECT_RULES) if (r[0].test(ts)){ subj = r[1]; break; }
+  if (!subj) for (const r of SUBJECT_RULES) if (r[0].test(qT)){ subj = r[1]; break; }
+  if (!subj) subj = DEFAULT_SUBJECT;
+  let type = TYPES[TYPES.length-1];
+  for (const r of TYPE_RULES) if (r[1].test(qT)){ type = r[0]; break; }
+  return [TOP, subj, type];
+}
+
+/* 章节索引：有标签时用最后一个标签作第三层 */
+function chapterIndex(q, a, tags){
+  const g = guessIndex(q, a, tags);
+  if (Array.isArray(tags) && tags.length) g[2] = tags[tags.length-1];
+  return g;
+}
+
+/* 标签配色：按名字自动分配，无需配置 */
+const PALETTE = [
+  ['#EFEBFB','#6A55BE'],['#E4F1FA','#1E7EAE'],['#FCE9F1','#B84A7E'],['#FDF1DC','#B47A1B'],
+  ['#E7F0FB','#2E6BA8'],['#EAF6EE','#3E8A5B'],['#E6F4F6','#1B7A8C'],['#E2F1ED','#2A7A66'],
+  ['#E9F3E3','#4A7A36'],['#E0EFF2','#1E6B78'],['#FBE7E3','#AC3B24'],['#EEEAF9','#574AA0'],
+  ['#F8F1DE','#8A6420'],['#FDEDEC','#B85450']
+];
+function lastTag(c){
+  return (c.tags && c.tags.length) ? c.tags[c.tags.length-1] : '';
+}
+function tagHash(t){
+  let h = 0; const s = String(t||'');
+  for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0;
+  return h % PALETTE.length;
+}
+function tagColor(t){ return PALETTE[tagHash(t)][1]; }
+function tagStyle(t){ const p = PALETTE[tagHash(t)]; return 'background:'+p[0]+';color:'+p[1]; }
+const STAR_STYLE = { 3:'background:#FDECE9;color:#B3261E',
+                     2:'background:#FDF2DF;color:#A9620C',
+                     1:'background:#E8EFF7;color:#2C5A87' };
+
+/* 状态 */
+let state = { cards:[], seeded:false, seedVer:0, idxVer:0, codeVer:0, aiMute:{}, contentVer:0,
+  settings:{ dailyNew:100, mode:'srs' },
+  today:{ date:todayKey(), newCount:0, reviewed:0, seconds:0 },
+  history:{}, timerPaused:false };
+
+function ensureToday(){
+  const k = todayKey();
+  if (!state.today || state.today.date !== k)
+    state.today = { date:k, newCount:0, reviewed:0, seconds:0 };
+  if (!Number.isFinite(state.today.seconds)) state.today.seconds = 0;
+}
+function sanitizeCard(o){
+  if (!o || typeof o.q !== 'string' || typeof o.a !== 'string') return null;
+  const q = cleanInline(String(o.q).slice(0,LIM_Q));
+  const a = cleanInline(String(o.a).slice(0,LIM_A));
+  if (!plain(q) || !plain(a)) return null;
+  let idx = null;
+  if (Array.isArray(o.idx) && o.idx.length === 3) idx = o.idx.map(x => String(x).slice(0,20));
+  return {
+    id: (typeof o.id === 'string' && o.id) ? o.id : uid(),
+    q:q, a:a, tip: cleanInline(String(o.tip||'').slice(0,LIM_T)),
+    code: typeof o.code === 'string' ? o.code.slice(0,12) : '',
+    note: typeof o.note === 'string' ? o.note.slice(0, LIM_NOTE) : '',
+    hl: Array.isArray(o.hl) ? o.hl.filter(x => x && Number.isInteger(x.s) && Number.isInteger(x.e) && x.e > x.s && (x.t === 'h' || x.t === 'u')).slice(0, 60).map(x => ({ s: Math.max(0, x.s), e: x.e, t: x.t })) : [],
+    refs: Array.isArray(o.refs) ? o.refs.slice(0,6).map(x => String(x).slice(0,12)) : [],
+    tags: Array.isArray(o.tags) ? o.tags.slice(0,8).map(x => String(x).slice(0,24)) : [],
+    star: Number.isInteger(o.star) ? clamp(o.star,0,3) : 0,
+    mark: !!o.mark,
+    idx: idx, idxAuto: !!o.idxAuto,
+    stage: Number.isInteger(o.stage) ? clamp(o.stage,0,STAGE_MAX) : 0,
+    due: Number.isFinite(o.due) ? o.due : 0,
+    reps: Number.isFinite(o.reps) ? Math.max(0,Math.floor(o.reps)) : 0,
+    lapses: Number.isFinite(o.lapses) ? Math.max(0,Math.floor(o.lapses)) : 0,
+    created: Number.isFinite(o.created) ? o.created : now(),
+    lastAt: Number.isFinite(o.lastAt) ? o.lastAt : 0
+  };
+}
+function normalizeAll(){
+  let n = 0;
+  for (const c of state.cards){
+    const q = cleanInline(c.q), a = cleanInline(c.a), t = cleanInline(c.tip);
+    if (q !== c.q || a !== c.a || t !== c.tip){ c.q=q; c.a=a; c.tip=t; n++; }
+  }
+  return n;
+}
+
+/* 解析题库文本 */
+function parseSource(text, autoCode){
+  const out = [];
+  const lines = String(text).split(/\r?\n/);
+  let seq = 0;
+  for (let i = 0; i < lines.length; i++){
+    const line = lines[i].trim();
+    if (!line || /^(<br\s*\/?>|\/\/)$/i.test(line)) continue;
+    let qRaw, aRaw, meta = '';
+    if (line.indexOf('|') > -1){
+      const parts = line.split('|');
+      if (parts.length >= 3 && /::/.test(parts[parts.length-1])) meta = parts.pop();
+      qRaw = parts[0] || ''; aRaw = parts.slice(1).join('|');
+    } else if (line.indexOf('\t') > -1){
+      const parts = line.split('\t');
+      qRaw = parts[0]; aRaw = parts[1] || ''; if (parts[2]) meta = parts[2];
+    } else continue;
+
+    const st = extractStar(qRaw);
+    const aClean = cleanInline(aRaw);
+    const segs = aClean.split(/<br\s*\/?>/i);
+    const main = [], tip = [];
+    segs.forEach((s,k) => {
+      if (k > 0 && /^\s*(易错|注意|提示|误区|考点|辨析)/.test(plain(s))) tip.push(s);
+      else main.push(s);
+    });
+    const tags = meta ? meta.split('::').map(x => x.trim()).filter(Boolean) : [];
+    const cd = extractCode(plain(st.q));
+    let qNoCode = st.q;
+    if (cd.code){
+      const at = qNoCode.indexOf('#' + cd.code);
+      if (at > -1) qNoCode = qNoCode.slice(0, at) + qNoCode.slice(at + cd.code.length + 1);
+    }
+    let qc = cleanInline(qNoCode);
+    seq++;
+    const aa = main.join('<br>');
+    const c = sanitizeCard({
+      q: qc, a: aa, tip: tip.join('<br>'), tags: tags, star: st.star,
+      code: autoCode ? ('T'+String(seq).padStart(3,'0')) : cd.code,
+      idx: chapterIndex(qc, aa, tags), idxAuto: true
+    });
+    if (c) out.push(c);
+  }
+  return { cards: out };
+}
+
+let seedCache = null;
+function seedParsed(){
+  if (seedCache) return seedCache;
+  seedCache = parseSource(SEED_SOURCE, false);
+  return seedCache;
+}
+
+/* 存储 */
+let saveTimer = null, saveDirty = false;
+function save(){ saveDirty = true; if (!saveTimer) saveTimer = setTimeout(flushSave, 400); }
+function flushSave(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!saveDirty) return;
+  saveDirty = false;
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ v:1, cards:state.cards, seeded:state.seeded,
+      seedVer:state.seedVer, idxVer:state.idxVer, codeVer:state.codeVer,
+      contentVer:state.contentVer,
+      aiMute:state.aiMute,
+      settings:state.settings, today:state.today,
+      history:state.history, timerPaused:!!state.timerPaused }));
+  } catch(e){ toast('保存失败：空间不足，请先导出备份'); }
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return false;
+    const o = JSON.parse(raw);
+    if (!o || !Array.isArray(o.cards)) return false;
+    const arr = [];
+    for (const it of o.cards){ const c = sanitizeCard(it); if (c) arr.push(c); }
+    if (!arr.length && !o.seeded) return false;
+    state.cards = arr;
+    state.seeded = !!o.seeded;
+    state.seedVer = Number(o.seedVer) || 0;
+    state.idxVer = Number(o.idxVer) || 0;
+    state.codeVer = Number(o.codeVer) || 0;
+    state.contentVer = Number(o.contentVer) || 0;
+    const st = o.settings || {};
+    state.settings = { dailyNew: clamp(Number(st.dailyNew) || 100, 0, 1000),
+      mode: st.mode === 'cram' ? 'cram' : 'srs' };
+    if (o.today && o.today.date === todayKey()){
+      state.today = { date:o.today.date, newCount:Number(o.today.newCount)||0,
+        reviewed:Number(o.today.reviewed)||0, seconds:Number(o.today.seconds)||0 };
+    }
+    if (o.history && typeof o.history === 'object' && !Array.isArray(o.history)) state.history = o.history;
+    state.aiMute = {};
+    if (o.aiMute && typeof o.aiMute === 'object' && !Array.isArray(o.aiMute)){
+      for (const k in o.aiMute) if (typeof o.aiMute[k] === 'string') state.aiMute[k] = o.aiMute[k];
+    }
+    state.timerPaused = !!o.timerPaused;
+    return true;
+  } catch(e){ return false; }
+}
+/* 内容修订：按编号把题库的最新内容同步到本地卡片，保留复习进度 */
+function applyContentUpdates(){
+  if ((state.contentVer || 0) >= (APP.contentVer || 0)) return 0;
+  const byCode = new Map();
+  for (const sc of seedParsed().cards) if (sc.code) byCode.set(sc.code, sc);
+  let n = 0;
+  for (const c of state.cards){
+    const sc = byCode.get(c.code);
+    if (!sc) continue;
+    if (c.q === sc.q && c.a === sc.a && c.tip === sc.tip) continue;
+    if (c.a !== sc.a) c.hl = [];
+    c.q = sc.q; c.a = sc.a; c.tip = sc.tip;
+    c.tags = sc.tags.slice();
+    c.star = sc.star;
+    if (c.idxAuto !== false){ c.idx = sc.idx.slice(); c.idxAuto = true; }
+    n++;
+  }
+  state.contentVer = APP.contentVer;
+  return n;
+}
+
+function mergeSeed(){
+  const p = seedParsed();
+  const have = new Set(state.cards.map(c => key(c.q)));
+  let added = 0;
+  for (const c of p.cards){
+    const k = key(c.q);
+    if (!k || have.has(k)) continue;
+    if (state.cards.length >= MAX_CARDS) break;
+    state.cards.push(JSON.parse(JSON.stringify(c)));
+    have.add(k); added++;
+  }
+  state.seeded = true;
+  state.seedVer = APP.seedVer;
+  return added;
+}
+function applyIndexMigration(){
+  let n = 0;
+  for (const c of state.cards){
+    if (c.idxAuto === false) continue;
+    const g = chapterIndex(c.q, c.a, c.tags);
+    if (!c.idx || c.idx.join('|') !== g.join('|')){ c.idx = g; c.idxAuto = true; n++; }
+  }
+  state.idxVer = 1;
+  return n;
+}
+function reindexAuto(){
+  let n = 0;
+  for (const c of state.cards){
+    if (c.idxAuto === false) continue;
+    const g = chapterIndex(c.q, c.a, c.tags);
+    if (!c.idx || c.idx.join('|') !== g.join('|')){ c.idx = g; n++; }
+  }
+  return n;
+}
+
+/* 查重 */
+function findDupes(){
+  const m = new Map();
+  for (const c of state.cards){
+    const k = key(c.q);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(c);
+  }
+  const out = [];
+  m.forEach(arr => { if (arr.length > 1) out.push(arr); });
+  return out;
+}
+function dedupe(){
+  const groups = findDupes();
+  let removed = 0;
+  for (const g of groups){
+    g.sort((a,b) => (b.reps-a.reps) || (b.stage-a.stage) ||
+      ((b.mark?1:0)-(a.mark?1:0)) || (b.star-a.star));
+    const keep = g[0];
+    for (const c of g.slice(1)){
+      if (c.mark) keep.mark = true;
+      if (c.star > keep.star) keep.star = c.star;
+      if (!keep.code && c.code) keep.code = c.code;
+      keep.refs = Array.from(new Set((keep.refs||[]).concat(c.refs||[]))).slice(0,6);
+      const i = state.cards.indexOf(c);
+      if (i > -1){ state.cards.splice(i,1); removed++; }
+    }
+  }
+  return removed;
+}
+
+/* 计时 */
+let timerHandle = null;
+function startTimer(){
+  if (timerHandle) return;
+  timerHandle = setInterval(() => {
+    if (document.hidden || curTab !== 'review' || state.timerPaused) return;
+    ensureToday();
+    state.today.seconds = (state.today.seconds || 0) + 1;
+    logDay();
+    paintTime();
+    if (state.today.seconds % 20 === 0) save();
+  }, 1000);
+}
+function paintTime(){
+  ensureToday();
+  const t = mmss(state.today.seconds);
+  const mode = state.settings.mode === 'cram' ? '突击模式' : APP.sub;
+  if (D('hintSub')) D('hintSub').textContent = mode + ' · ' + state.cards.length + ' 张 · 今日 ' + t;
+  if (D('cramTime')) D('cramTime').textContent = t;
+}
+
+/* 计数与队列 */
+function counts(){
+  ensureToday();
+  const end = endOfToday();
+  let due = 0, fresh = 0;
+  for (const c of state.cards){
+    if (c.reps === 0) fresh++;
+    else if (c.due <= end) due++;
+  }
+  const quota = Math.max(0, state.settings.dailyNew - state.today.newCount);
+  return { due:due, fresh:fresh, quota:quota };
+}
+const markedCount = () => state.cards.filter(c => c.mark).length;
+const notedCount = () => state.cards.filter(c => c.note && c.note.trim()).length;
+function buildList(){
+  ensureToday();
+  const end = endOfToday();
+  const due = state.cards.filter(c => c.reps > 0 && c.due <= end)
+    .sort((a,b) => (b.star-a.star) || (a.due-b.due) || (a.stage-b.stage));
+  const quota = Math.max(0, state.settings.dailyNew - state.today.newCount);
+  const fresh = state.cards.filter(c => c.reps === 0).slice(0, quota);
+  return due.concat(fresh).map(c => c.id);
+}
+
+/* 复习会话 */
+let session = { list:[], pos:0, revealed:false, hist:{}, fin:{}, orig:{}, custom:false };
+const getCard = id => state.cards.find(c => c.id === id);
+const getByCode = code => state.cards.find(c => c.code === code);
+const curCard = () => getCard(session.list[session.pos]);
+function newSession(ids){
+  session = { list:ids.slice(), pos:0, revealed:false, hist:{}, fin:{}, orig:{}, custom:false };
+}
+function finalTally(){
+  const d = { f:0, o:0, e:0 };
+  for (const k in session.fin){ const v = session.fin[k]; if (d[v] !== undefined) d[v]++; }
+  return d;
+}
+function skipFinal(from){
+  let i = from;
+  while (i < session.list.length && session.fin[session.list[i]]) i++;
+  return i;
+}
+function grade(kind){
+  const c = curCard();
+  if (!c) return;
+  ensureToday();
+  if (!session.orig[c.id])
+    session.orig[c.id] = { stage:c.stage, due:c.due, reps:c.reps, lapses:c.lapses };
+  const o = session.orig[c.id];
+  if (!session.hist[c.id]) session.hist[c.id] = [];
+  const h = session.hist[c.id];
+
+  c.stage = o.stage; c.due = o.due; c.reps = o.reps; c.lapses = o.lapses;
+
+  const t = now();
+  if (kind === 'f'){ c.stage = 0; c.due = t; c.lapses++; c.reps++; }
+  else {
+    const step = kind === 'e' ? 2 : 1;
+    c.stage = clamp(c.stage + step, 0, STAGE_MAX);
+    c.due = t + INTERVALS[c.stage] * DAY;
+    c.reps++;
+  }
+  c.lastAt = t;
+  h.push(kind);
+
+  if (h.length === 1){
+    if (o.reps === 0) state.today.newCount++;
+    state.today.reviewed++;
+    logDay();
+  }
+
+  const fc = h.filter(x => x === 'f').length;
+  if (kind === 'f' && fc < 3){
+    session.list.push(c.id);
+    delete session.fin[c.id];
+  } else {
+    session.fin[c.id] = kind;
+  }
+
+  Sound.tap(kind);
+  session.revealed = false;
+  session.pos = skipFinal(session.pos + 1);
+  save(); render(); renderHeader(); renderBadge();
+}
+function goPrev(){
+  if (state.settings.mode === 'cram'){
+    if (cram.pos > 0){ cram.pos--; cram.revealed = false; render(); }
+  } else if (session.pos > 0){ session.pos--; session.revealed = false; render(); }
+}
+function goNext(){
+  if (state.settings.mode === 'cram'){
+    if (cram.pos < cram.list.length - 1){ cram.pos++; cram.revealed = false; render(); }
+  } else if (session.pos < session.list.length - 1){ session.pos++; session.revealed = false; render(); }
+}
+
+/* 突击模式 */
+let cram = { list:[], pos:0, revealed:false, doneSet:{}, unknownSet:{}, retry:{} };
+function cramSave(){
+  try {
+    localStorage.setItem(CRAM_KEY, JSON.stringify({ l:cram.list, p:cram.pos,
+      d:cram.doneSet, u:cram.unknownSet, r:cram.retry }));
+  } catch(e){}
+}
+let cramT = null;
+function cramSaveSoon(){
+  if (cramT) return;
+  cramT = setTimeout(() => { cramT = null; cramSave(); }, 400);
+}
+function cramLoad(){
+  try {
+    const raw = localStorage.getItem(CRAM_KEY);
+    if (!raw) return;
+    const o = JSON.parse(raw);
+    cram.list = Array.isArray(o.l) ? o.l.filter(id => getCard(id)) : [];
+    cram.pos = Number(o.p) || 0;
+    if (cram.pos > cram.list.length) cram.pos = cram.list.length;
+    cram.doneSet = (o.d && typeof o.d === 'object') ? o.d : {};
+    cram.unknownSet = (o.u && typeof o.u === 'object') ? o.u : {};
+    cram.retry = (o.r && typeof o.r === 'object') ? o.r : {};
+  } catch(e){}
+}
+function cramStart(fresh){
+  if (fresh || !cram.list.length){
+    cram.list = state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id);
+    cram.pos = 0; cram.revealed = false;
+    cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+    cramSave();
+  }
+}
+const cramCur = () => getCard(cram.list[cram.pos]);
+function cramGrade(kind){
+  const c = cramCur();
+  if (!c) return;
+  if (kind === 'k'){ cram.doneSet[c.id] = 1; delete cram.unknownSet[c.id]; }
+  else {
+    cram.unknownSet[c.id] = 1; delete cram.doneSet[c.id];
+    const n = cram.retry[c.id] || 0;
+    if (n < 2){ cram.retry[c.id] = n + 1; cram.list.push(c.id); }
+  }
+  cram.revealed = false;
+  cram.pos++;
+  Sound.tap(kind === 'k' ? 'o' : 'f');
+  cramSaveSoon(); render(); renderHeader(); renderBadge();
+}
+function cramToSRS(){
+  const set = new Set(Object.keys(cram.unknownSet));
+  const picked = state.cards.filter(c => set.has(c.id));
+  for (const c of picked){ c.stage = 0; c.reps = 0; c.due = 0; }
+  state.cards = picked.concat(state.cards.filter(c => !set.has(c.id)));
+  cram.list = []; cram.pos = 0; cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+  cramSave();
+  state.settings.mode = 'srs';
+  newSession([]);
+  saveDirty = true; flushSave(); renderAll();
+  toast('已把 ' + picked.length + ' 张转入间隔复习');
+}
+
+/* 音效 */
+const Sound = (function(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, master = null;
+  function init(){
+    if (ctx || !AC) return ctx;
+    try {
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.4; master.connect(ctx.destination);
+    } catch(e){ ctx = null; }
+    return ctx;
+  }
+  function blip(f, dur, gain, type, t){
+    if (!init()) return;
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch(e){} }
+    const t0 = ctx.currentTime + (t || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(gain, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  return {
+    unlock(){ const c = init(); if (c && c.state === 'suspended') { try { c.resume(); } catch(e){} } },
+    flip(){ blip(880, 0.09, 0.10); blip(1320, 0.08, 0.05, 'sine', 0.04); },
+    tap(k){
+      if (k === 'f'){ blip(300, 0.14, 0.10, 'triangle'); blip(220, 0.18, 0.07, 'sine', 0.05); }
+      else if (k === 'o'){ blip(660, 0.12, 0.11); blip(990, 0.14, 0.06, 'sine', 0.05); }
+      else { blip(784, 0.10, 0.10); blip(1046, 0.12, 0.08, 'sine', 0.05); blip(1568, 0.16, 0.05, 'sine', 0.10); }
+    }
+  };
+})();
+
+/* 渲染 */
+const GL = { f:'忘了', o:'一般', e:'很熟' };
+
+function renderHeader(){
+  const k = counts();
+  if (state.settings.mode === 'cram'){
+    D('cNew').textContent = state.cards.length - Object.keys(cram.doneSet).length;
+    D('cDue').textContent = Object.keys(cram.doneSet).length;
+  } else {
+    D('cNew').textContent = k.fresh;
+    D('cDue').textContent = k.due;
+  }
+  D('cMark').textContent = markedCount();
+  paintTime();
+}
+function renderBadge(){
+  const b = D('tabBadge');
+  let n;
+  if (state.settings.mode === 'cram'){
+    n = state.cards.length - Object.keys(cram.doneSet).length;
+  } else {
+    const k = counts(); n = k.due + Math.min(k.fresh, k.quota);
+  }
+  if (n > 0){ b.hidden = false; b.textContent = n > 99 ? '99+' : n; }
+  else b.hidden = true;
+}
+function render(){ return state.settings.mode === 'cram' ? renderCram() : renderSrs(); }
+
+function navHTML(done, total, atStart, atEnd){
+  return '<div class="navrow">'
+    + '<button class="navbtn" id="navPrev"' + (atStart ? ' disabled' : '') + '>‹ 上一张</button>'
+    + '<span class="navpos">已评 ' + done + ' / ' + total + '</span>'
+    + '<button class="navbtn" id="navNext"' + (atEnd ? ' disabled' : '') + '>下一张 ›</button>'
+    + '</div>';
+}
+function bindNav(){
+  const p = D('navPrev'), n = D('navNext');
+  if (p) p.onclick = goPrev;
+  if (n) n.onclick = goNext;
+}
+function doneBox(d){
+  return '<div class="donebox">'
+    + '<div class="dstat f"><b>' + d.f + '</b><span>忘了</span></div>'
+    + '<div class="dstat o"><b>' + d.o + '</b><span>一般</span></div>'
+    + '<div class="dstat e"><b>' + d.e + '</b><span>很熟</span></div></div>';
+}
+
+function renderSrs(){
+  const wrap = D('cardwrap'), bar = D('gradebar');
+  if (!state.cards.length){
+    wrap.innerHTML = '<div class="state"><div class="big">▤</div><h2>还没有卡片</h2>'
+      + '<p>去「卡片库」新建，或在设置里点「补齐题库」。</p><div class="row">'
+      + '<button class="pbtn pri" id="goAdd">新建卡片</button>'
+      + '<button class="pbtn" id="goCards">去卡片库</button></div></div>';
+    bar.innerHTML = '';
+    if (D('goAdd')) D('goAdd').onclick = () => openEditor(null);
+    if (D('goCards')) D('goCards').onclick = () => switchTab('cards');
+    return;
+  }
+  if (!session.list.length) newSession(buildList());
+
+  if (!session.list.length){
+    const k = counts(), d = finalTally(), sum = d.f + d.o + d.e;
+    let h = '<div class="state">';
+    if (k.due === 0 && k.fresh > 0 && k.quota === 0){
+      h += '<div class="big">◷</div><h2>今日新卡额度已用完</h2>'
+        + '<p>还有 <b>' + k.fresh + '</b> 张没学过的新卡。今日已学 '
+        + state.today.newCount + ' / ' + state.settings.dailyNew + '。</p>'
+        + '<div class="row"><button class="pbtn pri" id="btnMore">再学 50 张新卡</button>'
+        + '<button class="pbtn" id="btnCram">突击模式</button></div>';
+    } else {
+      h += '<div class="big">✦</div><h2>' + (sum ? '今天这一轮完成了' : '现在没有要复习的卡') + '</h2>'
+        + '<p>' + (sum ? '已按记忆曲线排好下次复习时间，明天再来。'
+                       : '没有到期卡，也没有待学新卡。可以「自由过一轮」或进突击模式。') + '</p>'
+        + (sum ? doneBox(d) : '')
+        + '<div class="row"><button class="pbtn pri" id="btnFree">自由过一轮</button>'
+        + '<button class="pbtn" id="btnCram">突击模式</button></div>';
+    }
+    wrap.innerHTML = h + '</div>';
+    bar.innerHTML = '';
+    if (D('btnMore')) D('btnMore').onclick = () => {
+      state.settings.dailyNew = Math.min(1000, state.settings.dailyNew + 50);
+      save(); newSession(buildList()); renderAll();
+      toast('额度已提高到 ' + state.settings.dailyNew);
+    };
+    if (D('btnFree')) D('btnFree').onclick = () => {
+      newSession(state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id));
+      renderSrs();
+    };
+    if (D('btnCram')) D('btnCram').onclick = () => {
+      state.settings.mode = 'cram'; cramStart(true); save(); renderAll();
+    };
+    return;
+  }
+
+  if (session.pos >= session.list.length){
+    const d = finalTally();
+    const uniq = new Set(session.list).size;
+    wrap.innerHTML = '<div class="state"><div class="big">✦</div><h2>本轮完成</h2>'
+      + '<p>共处理 <b>' + uniq + '</b> 张' + (session.custom ? '（自定义筛选）' : '')
+      + '，今日累计 ' + mmss(state.today.seconds) + '。</p>'
+      + doneBox(d)
+      + '<div class="row"><button class="pbtn pri" id="btnRound">再过一轮</button>'
+      + (session.custom ? '<button class="pbtn" id="btnNorm">回到正常复习</button>'
+                        : '<button class="pbtn" id="btnFree">自由过一轮</button>')
+      + '</div></div>';
+    bar.innerHTML = '';
+    if (D('btnRound')) D('btnRound').onclick = () => {
+      newSession(Array.from(new Set(session.list))); render();
+    };
+    if (D('btnNorm')) D('btnNorm').onclick = () => { newSession(buildList()); render(); };
+    if (D('btnFree')) D('btnFree').onclick = () => {
+      newSession(state.cards.slice().sort((a,b) => b.star-a.star).map(c => c.id)); render();
+    };
+    return;
+  }
+
+  const c = curCard();
+  if (!c){ session.pos++; return renderSrs(); }
+
+  wrap.innerHTML = cardHTML(c, session.revealed);
+  wrap.scrollTop = 0;
+
+  const uniq = new Set(session.list).size;
+  const done = Object.keys(session.fin).length;
+  const g = session.fin[c.id];
+  let h = navHTML(done, uniq, session.pos <= 0, session.pos >= session.list.length - 1);
+  if (!session.revealed){
+    h += '<button class="revealbtn" id="reveal">显示答案</button>';
+  } else if (g){
+    h += '<div class="gradednote">本轮已评为「' + GL[g] + '」· 点同档位可重评</div>'
+      + '<div class="grades" style="margin-top:8px">'
+      + ['f','o','e'].map(k => '<button class="gbtn ' + k + (k === g ? ' sel' : '') + '" data-g="' + k + '">'
+          + GL[k] + '<small>' + (k === 'f' ? '今天再来' : k === 'o' ? '+1 阶' : '+2 阶') + '</small></button>').join('')
+      + '</div>';
+  } else {
+    h += '<div class="grades">'
+      + '<button class="gbtn f" data-g="f">忘了<small>稍后再来</small></button>'
+      + '<button class="gbtn o" data-g="o">一般<small>+1 阶</small></button>'
+      + '<button class="gbtn e" data-g="e">很熟<small>+2 阶</small></button></div>';
+  }
+  bar.innerHTML = h;
+  bindNav();
+  if (D('reveal')) D('reveal').onclick = reveal;
+  bindCard(c, session.revealed ? null : reveal);
+  bar.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => grade(b.dataset.g); });
+}
+
+function renderCram(){
+  const wrap = D('cardwrap'), bar = D('gradebar');
+  if (!state.cards.length){
+    wrap.innerHTML = '<div class="state"><div class="big">▤</div><h2>还没有卡片</h2>'
+      + '<div class="row"><button class="pbtn pri" id="goCards">去卡片库</button></div></div>';
+    bar.innerHTML = '';
+    if (D('goCards')) D('goCards').onclick = () => switchTab('cards');
+    return;
+  }
+  if (!cram.list.length) cramStart(true);
+
+  const total = state.cards.length;
+  const done = Object.keys(cram.doneSet).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const head = '<div class="progline"><span>已认 ' + done + ' / ' + total + '</span>'
+    + '<span class="progbar"><b style="width:' + pct + '%"></b></span>'
+    + '<span id="cramTime">' + mmss(state.today.seconds) + '</span></div>';
+
+  if (cram.pos >= cram.list.length){
+    const unk = Object.keys(cram.unknownSet).length;
+    wrap.innerHTML = head + '<div class="state"><div class="big">✦</div><h2>全部过完了</h2>'
+      + '<p>共 ' + total + ' 张，其中标记「不认识」的 <b>' + unk + ' 张</b>。</p>'
+      + '<div class="row"><button class="pbtn pri" id="cToSrs">转入间隔复习（' + unk + '）</button>'
+      + '<button class="pbtn" id="cBack">回到第一张</button>'
+      + '<button class="pbtn" id="cRestart">重头再突击</button></div></div>';
+    bar.innerHTML = '';
+    if (D('cToSrs')) D('cToSrs').onclick = cramToSRS;
+    if (D('cBack')) D('cBack').onclick = () => { cram.pos = 0; cram.revealed = false; render(); };
+    if (D('cRestart')) D('cRestart').onclick = () => { cramStart(true); renderAll(); };
+    return;
+  }
+
+  const c = cramCur();
+  if (!c){ cram.pos++; return renderCram(); }
+
+  wrap.innerHTML = head + cardHTML(c, cram.revealed);
+  wrap.scrollTop = 0;
+
+  let h = navHTML(done, total, cram.pos <= 0, cram.pos >= cram.list.length - 1);
+  if (!cram.revealed){
+    h += '<button class="revealbtn" id="reveal">显示答案</button>';
+  } else {
+    h += '<div class="grades two">'
+      + '<button class="gbtn f" data-g="n">不认识<small>稍后再来</small></button>'
+      + '<button class="gbtn o" data-g="k">认识<small>标记通过</small></button></div>';
+  }
+  bar.innerHTML = h;
+  bindNav();
+  const fn = () => { cram.revealed = true; Sound.unlock(); Sound.flip(); renderCram(); };
+  if (D('reveal')) D('reveal').onclick = fn;
+  bindCard(c, cram.revealed ? null : fn);
+  bar.querySelectorAll('[data-g]').forEach(b => {
+    b.onclick = () => cramGrade(b.dataset.g === 'k' ? 'k' : 'n');
+  });
+}
+
+function bindCard(c, revealFn){
+  selCard = c; hideSelBar();
+  const qc = D('qcard');
+  if (qc) qc.onclick = e => {
+    if (e.target.closest && e.target.closest('.notebox')) return;
+    const r = e.target.closest ? e.target.closest('[data-ref]') : null;
+    if (r){
+      e.stopPropagation();
+      const t = getByCode(r.dataset.ref);
+      if (t) openEditor(t.id); else toast('找不到卡片 ' + r.dataset.ref);
+      return;
+    }
+    if (revealFn) revealFn();
+  };
+  const mb = D('markBtn');
+  if (mb) mb.onclick = e => { e.stopPropagation(); toggleMark(c); };
+  bindNote(c);
+}
+function bindNote(c){
+  const ta = D('noteInput');
+  if (!ta) return;
+  const box = D('notebox'), tag = D('noteTag');
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(240, ta.scrollHeight) + 'px'; };
+  grow();
+  ta.addEventListener('input', () => {
+    if (ta.value.length > LIM_NOTE) ta.value = ta.value.slice(0, LIM_NOTE);
+    const has = !!ta.value.trim();
+    if (has) c.note = ta.value; else delete c.note;
+    if (tag) tag.hidden = !has;
+    if (box) box.classList.toggle('has', has);
+    save(); grow();
+  });
+  ta.addEventListener('blur', flushSave);
+}
+function toggleMark(c){
+  if (!c) return;
+  c.mark = !c.mark;
+  save(); render(); renderHeader();
+  if (navigator.vibrate) navigator.vibrate(10);
+  toast(c.mark ? '已加入个人标记' : '已取消标记');
+}
+function aiSig(an){ return (an.kao||'') + '\u0001' + (an.hook||'') + '\u0001' + (an.mix||''); }
+function aiOf(c){
+  if (!c || !c.code || typeof AI_NOTES === 'undefined') return null;
+  const an = AI_NOTES[c.code];
+  if (!an || !(an.kao || an.hook || an.mix)) return null;
+  if (state.aiMute && state.aiMute[c.code] === aiSig(an)) return null;
+  return an;
+}
+function refreshAiEditor(){
+  const btn = D('edAiToggle'); if (!btn) return;
+  const c = editAiCard;
+  const an = (c && c.code && typeof AI_NOTES !== 'undefined') ? AI_NOTES[c.code] : null;
+  if (!an || !(an.kao || an.hook || an.mix)){
+    btn.textContent = '这张卡没有 AI 讲解';
+    btn.disabled = true; btn.classList.remove('on');
+    return;
+  }
+  btn.disabled = false;
+  const muted = !!(state.aiMute && state.aiMute[c.code] === aiSig(an));
+  btn.textContent = muted ? '恢复显示 AI 讲解' : '隐藏这张的 AI 讲解';
+  btn.classList.toggle('on', muted);
+}
+let editAiCard = null;
+/* ===== 手动高亮 / 下划线 ===== */
+let selCard = null, selState = null, selBarEl = null, selHold = false, selHideT = null;
+function hlNorm(hl, total){
+  const out = [];
+  if (!Array.isArray(hl)) return out;
+  for (const m of hl){
+    if (!m || (m.t !== 'h' && m.t !== 'u')) continue;
+    let s = Math.max(0, Math.floor(Number(m.s) || 0));
+    let e = Math.min(total, Math.floor(Number(m.e) || 0));
+    if (e > s) out.push({ s:s, e:e, t:m.t });
+  }
+  out.sort((a,b) => a.s - b.s || a.e - b.e);
+  return out;
+}
+function ansHTML(aHtml, hl){
+  if (!Array.isArray(hl) || !hl.length) return aHtml;
+  const box = document.createElement('div');
+  box.innerHTML = aHtml;
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let total = 0;
+  while (walker.nextNode()){
+    const n = walker.currentNode;
+    nodes.push({ node:n, start:total, end:total + n.nodeValue.length });
+    total += n.nodeValue.length;
+  }
+  const marks = hlNorm(hl, total);
+  if (!marks.length) return aHtml;
+  for (const it of nodes){
+    const txt = it.node.nodeValue;
+    const segs = [];
+    for (const m of marks){
+      if (m.e <= it.start || m.s >= it.end) continue;
+      segs.push({ a: Math.max(m.s, it.start) - it.start, b: Math.min(m.e, it.end) - it.start, t: m.t });
+    }
+    if (!segs.length) continue;
+    const cuts = new Set([0, txt.length]);
+    for (const g of segs){ cuts.add(g.a); cuts.add(g.b); }
+    const arr = Array.from(cuts).sort((x,y) => x - y);
+    const frag = document.createDocumentFragment();
+    for (let k = 0; k < arr.length - 1; k++){
+      const a = arr[k], b = arr[k+1];
+      if (b <= a) continue;
+      const part = txt.slice(a, b);
+      let h = false, u = false;
+      for (const g of segs){
+        if (g.t === 'h' && g.a <= a && g.b >= b) h = true;
+        if (g.t === 'u' && g.a <= a && g.b >= b) u = true;
+      }
+      if (!h && !u){ frag.appendChild(document.createTextNode(part)); continue; }
+      const sp = document.createElement('span');
+      sp.className = h && u ? 'hl ul' : (h ? 'hl' : 'ul');
+      sp.textContent = part;
+      frag.appendChild(sp);
+    }
+    it.node.parentNode.replaceChild(frag, it.node);
+  }
+  return box.innerHTML;
+}
+function markAdd(c, s, e, t){
+  if (!Array.isArray(c.hl)) c.hl = [];
+  const total = plain(c.a).length;
+  s = Math.max(0, Math.min(total, s));
+  e = Math.max(0, Math.min(total, e));
+  if (e <= s) return false;
+  const arr = hlNorm(c.hl, total).filter(m => m.t !== t || m.e <= s || m.s >= e);
+  arr.push({ s:s, e:e, t:t });
+  arr.sort((a,b) => a.s - b.s || a.e - b.e);
+  c.hl = arr.slice(0, 60);
+  return true;
+}
+function markClear(c, s, e){
+  if (!Array.isArray(c.hl)) return false;
+  const before = c.hl.length;
+  c.hl = c.hl.filter(m => !(m && m.s < e && m.e > s));
+  return c.hl.length !== before;
+}
+function selBar(){
+  if (selBarEl) return selBarEl;
+  const b = document.createElement('div');
+  b.className = 'selbar';
+  b.id = 'selbar';
+  b.hidden = true;
+  b.innerHTML = '<button type="button" data-act="h">高亮</button><button type="button" data-act="u">下划线</button><button type="button" data-act="x">清除</button>';
+  b.addEventListener('pointerdown', e => {
+    selHold = true;
+    clearTimeout(selHideT);
+    e.preventDefault();
+    setTimeout(() => { selHold = false; }, 500);
+  });
+  b.addEventListener('click', e => {
+    const btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn || !selState) return;
+    e.preventDefault(); e.stopPropagation();
+    const st = selState, c = st.card;
+    const act = btn.dataset.act;
+    if (act === 'x') markClear(c, st.s, st.e);
+    else markAdd(c, st.s, st.e, act);
+    save();
+    if (st.atext && st.atext.isConnected) st.atext.innerHTML = ansHTML(c.a, c.hl);
+    hideSelBar();
+    try { window.getSelection().removeAllRanges(); } catch(err){}
+    toast(act === 'x' ? '已清除标记' : (act === 'h' ? '已高亮' : '已加下划线'));
+  });
+  document.body.appendChild(b);
+  selBarEl = b;
+  return b;
+}
+function hideSelBar(){
+  selState = null;
+  if (selBarEl) selBarEl.hidden = true;
+}
+function selOffsets(atext, range){
+  const pre = document.createRange();
+  pre.selectNodeContents(atext);
+  pre.setEnd(range.startContainer, range.startOffset);
+  let s = pre.toString().length;
+  pre.setEnd(range.endContainer, range.endOffset);
+  let e = pre.toString().length;
+  return [s, e];
+}
+function updateSelBar(){
+  if (selHold) return;
+  const sel = window.getSelection ? window.getSelection() : null;
+  if (!sel || !sel.rangeCount || sel.isCollapsed){ hideSelBar(); return; }
+  const range = sel.getRangeAt(0);
+  const atext = document.querySelector('#qcard .atext');
+  if (!atext || !selCard || !selCard.a){ hideSelBar(); return; }
+  if (!atext.contains(range.startContainer) || !atext.contains(range.endContainer)){ hideSelBar(); return; }
+  let off = selOffsets(atext, range);
+  let s = off[0], e = off[1];
+  const txt = atext.textContent || '';
+  while (s < e && /\s/.test(txt.charAt(s))) s++;
+  while (e > s && /\s/.test(txt.charAt(e - 1))) e--;
+  if (e <= s){ hideSelBar(); return; }
+  selState = { card:selCard, atext:atext, s:s, e:e };
+  const bar = selBar();
+  bar.hidden = false;
+  const rect = range.getBoundingClientRect();
+  const bw = bar.offsetWidth, bh = bar.offsetHeight;
+  let left = rect.left + rect.width / 2 - bw / 2;
+  left = Math.max(8, Math.min(window.innerWidth - bw - 8, left));
+  let top = rect.bottom + 14;
+  if (top + bh > window.innerHeight - 8){
+    top = rect.top - bh - 14;
+    if (top < 8) top = Math.max(8, window.innerHeight - bh - 8);
+  }
+  bar.style.left = Math.round(left) + 'px';
+  bar.style.top = Math.round(top) + 'px';
+}
+document.addEventListener('selectionchange', () => {
+  clearTimeout(selHideT);
+  if (selHold) return;
+  selHideT = setTimeout(updateSelBar, 80);
+});
+window.addEventListener('scroll', () => { if (selBarEl) selBarEl.hidden = true; }, true);
+window.addEventListener('resize', hideSelBar);
+
+function cardHTML(c, revealed){
+  let tags = '<div class="tagrow">';
+  if (c.star) tags += '<span class="tag star" style="' + STAR_STYLE[c.star] + '">'
+    + '★★★'.slice(0, c.star) + '</span>';
+  if (c.code) tags += '<span class="tag code">#' + esc(c.code) + '</span>';
+  if (c.tags && c.tags.length){
+    tags += '<span class="tag" style="' + tagStyle(lastTag(c)) + '">' + esc(lastTag(c)) + '</span>';
+    c.tags.slice(0, -1).forEach(t => { tags += '<span class="tag ghost">' + esc(t) + '</span>'; });
+  }
+  if (state.settings.mode === 'srs') tags += '<span class="tag ghost">第 ' + c.stage + ' 阶</span>';
+  tags += '<span class="tag notetag"' + (c.note ? '' : ' hidden') + ' id="noteTag">✎ 已批注</span>';
+  tags += '<button class="markbtn' + (c.mark ? ' on' : '') + '" id="markBtn">⚑</button></div>';
+
+  const idx = (c.idx && c.idx.length === 3)
+    ? '<div class="idxline"><b>' + esc(c.idx[0]) + '</b> › ' + esc(c.idx[1]) + ' › ' + esc(c.idx[2]) + '</div>'
+    : '';
+
+  let h = '<div class="qcard' + (c.mark ? ' marked' : '') + '" id="qcard">'
+    + tags + idx + '<div class="qtext">' + c.q + '</div>';
+  if (revealed){
+    h += '<div class="divider"></div><div class="atext">' + ansHTML(c.a, c.hl) + '</div>';
+    if (c.tip) h += '<div class="tipbox">' + c.tip + '</div>';
+    if (c.refs && c.refs.length){
+      h += '<div class="refbox"><span>关联</span>'
+        + c.refs.map(r => '<button class="refchip" data-ref="' + esc(r) + '">#' + esc(r) + '</button>').join('')
+        + '</div>';
+    }
+    h += '<div class="notebox' + (c.note ? ' has' : '') + '" id="notebox">'
+      + '<div class="notehead"><span>✎ 批注</span><span class="notehint">自动保存</span></div>'
+      + '<textarea class="noteinput" id="noteInput" rows="2" placeholder="疑问、补充、易混点……随手写">'
+      + esc(c.note || '') + '</textarea></div>';
+    const an = aiOf(c);
+    if (an){
+      h += '<div class="aibox"><div class="aihead"><span>✦ AI 讲解</span><em>预生成 · 供参考</em></div>'
+        + (an.kao ? '<div class="airow"><b>考法</b><span>' + esc(an.kao) + '</span></div>' : '')
+        + (an.hook ? '<div class="airow"><b>钩子</b><span>' + esc(an.hook) + '</span></div>' : '')
+        + (an.mix ? '<div class="airow"><b>易混</b><span>' + esc(an.mix) + '</span></div>' : '')
+        + '</div>';
+    }
+  } else {
+    h += '<div class="askhint"><i>◔</i>轻点卡片显示答案</div>';
+  }
+  return h + '</div>';
+}
+function reveal(){
+  if (session.revealed) return;
+  session.revealed = true; Sound.unlock(); Sound.flip(); renderSrs();
+}
+
+/* 卡片库 */
+let filter = { kind:'all', val:null };
+let keyword = '', shown = 50;
+function tagSet(){
+  const s = new Set();
+  for (const c of state.cards){ const t = lastTag(c); if (t) s.add(t); }
+  return Array.from(s);
+}
+function matchIdx(c, path){
+  if (!path || !path.length) return true;
+  const p = c.idx || [];
+  for (let i = 0; i < path.length; i++) if (p[i] !== path[i]) return false;
+  return true;
+}
+function renderChips(){
+  const crumb = D('crumb');
+  if (filter.kind === 'idx' && filter.val && filter.val.length){
+    crumb.hidden = false;
+    crumb.innerHTML = '<span>' + filter.val.map(esc).join(' › ') + '</span><b id="crumbX">清除</b>';
+    D('crumbX').onclick = () => { filter = { kind:'all', val:null }; renderChips(); renderList(); };
+  } else crumb.hidden = true;
+
+  let h = '<button class="chip' + (filter.kind === 'all' ? ' on' : '') + '" data-k="all">全部</button>';
+  const mn = markedCount();
+  if (mn) h += '<button class="chip mark' + (filter.kind === 'mark' ? ' on' : '')
+    + '" data-k="mark">⚑ 标记 ' + mn + '</button>';
+  const nn = notedCount();
+  if (nn) h += '<button class="chip note' + (filter.kind === 'note' ? ' on' : '')
+    + '" data-k="note">✎ 批注 ' + nn + '</button>';
+  if (state.cards.some(c => c.star > 0)){
+    [3,2,1].forEach(n => {
+      h += '<button class="chip' + (filter.kind === 'star' && filter.val === n ? ' on' : '')
+        + '" data-k="star" data-v="' + n + '">' + '★★★'.slice(0, n) + '</button>';
+    });
+  }
+  tagSet().forEach(t => {
+    h += '<button class="chip' + (filter.kind === 'tag' && filter.val === t ? ' on' : '')
+      + '" data-k="tag" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+  });
+  D('chips').innerHTML = h;
+  D('chips').querySelectorAll('[data-k]').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.k;
+      if (k === 'all') filter = { kind:'all', val:null };
+      else if (k === 'mark') filter = { kind:'mark', val:null };
+      else if (k === 'note') filter = { kind:'note', val:null };
+      else if (k === 'star') filter = { kind:'star', val:Number(b.dataset.v) };
+      else filter = { kind:'tag', val:b.dataset.v };
+      shown = 50; renderChips(); renderList();
+    };
+  });
+}
+function filtered(){
+  const kw = keyword.trim().toLowerCase();
+  return state.cards.filter(c => {
+    if (filter.kind === 'mark' && !c.mark) return false;
+    if (filter.kind === 'note' && !(c.note && c.note.trim())) return false;
+    if (filter.kind === 'tag' && lastTag(c) !== filter.val) return false;
+    if (filter.kind === 'star' && c.star !== filter.val) return false;
+    if (filter.kind === 'idx' && !matchIdx(c, filter.val)) return false;
+    if (!kw) return true;
+    const hay = (plain(c.q) + ' ' + plain(c.a) + ' ' + (c.tags||[]).join(' ') + ' '
+      + (c.idx||[]).join(' ') + ' ' + (c.code||'') + ' ' + (c.refs||[]).join(' ')
+      + ' ' + (c.note||'')).toLowerCase();
+    return hay.indexOf(kw) > -1;
+  });
+}
+function filterLabel(){
+  if (filter.kind === 'mark') return '个人标记';
+  if (filter.kind === 'note') return '有批注';
+  if (filter.kind === 'tag') return filter.val || '';
+  if (filter.kind === 'star') return '★★★'.slice(0, filter.val);
+  if (filter.kind === 'idx' && filter.val && filter.val.length) return filter.val[filter.val.length - 1];
+  if (filter.kind === 'all' && keyword.trim()) return '搜索“' + keyword.trim().slice(0, 10) + '”';
+  return '';
+}
+function stageLabel(c){
+  if (c.reps === 0) return { txt:'新卡', cls:'new' };
+  if (c.due <= endOfToday()) return { txt:'到期', cls:'due' };
+  const d = Math.max(1, Math.ceil((c.due - now()) / DAY));
+  return { txt:'+' + d + 'd', cls:'' };
+}
+function renderList(){
+  const list = filtered(), box = D('listwrap');
+  if (!list.length){ box.innerHTML = '<div class="empty">没有匹配的卡片</div>'; return; }
+  let h = '<div class="idxsum" style="margin-bottom:8px">筛选结果 <b>' + list.length
+    + '</b> 张 · 全部 <b>' + state.cards.length + '</b> 张</div>';
+  const fl = filterLabel();
+  if (fl){
+    h += '<button class="more go" id="reviewList">只复习这 ' + list.length + ' 张（' + esc(fl) + '）</button>';
+  }
+  list.slice(0, shown).forEach(c => {
+    const st = stageLabel(c), t = lastTag(c);
+    h += '<div class="litem' + (c.mark ? ' marked' : '') + '" data-id="' + c.id + '">'
+      + '<div class="ldot"' + (t ? ' style="background:' + tagColor(t) + '"' : '') + '></div>'
+      + '<div class="lmain"><div class="lq">' + c.q + '</div><div class="lmeta">'
+      + (c.mark ? '<span class="lflag">⚑</span>' : '')
+      + (c.note ? '<span class="lnotemark">✎</span>' : '')
+      + (c.code ? '<span class="lcode">#' + esc(c.code) + '</span>' : '')
+      + (c.star ? '<span class="tag star" style="' + STAR_STYLE[c.star] + '">'
+          + '★★★'.slice(0, c.star) + '</span>' : '')
+      + '<span>' + esc((c.tags||[]).slice(0,-1).join(' · ') || '未分类') + '</span>'
+      + (c.idx ? '<span class="lidx">' + esc(c.idx[1] + '·' + c.idx[2]) + '</span>' : '')
+      + '<span>' + (c.reps ? '复习 ' + c.reps : '未学') + '</span>'
+      + (c.lapses ? '<span>错 ' + c.lapses + '</span>' : '')
+      + '</div>'
+      + (c.note ? '<div class="lnotetext">' + esc(String(c.note).replace(/\n+/g, ' ')) + '</div>' : '')
+      + '</div>'
+      + '<div class="lright"><span class="stage ' + st.cls + '">' + st.txt + '</span>'
+      + '<span class="ldel" data-del="' + c.id + '">删</span></div></div>';
+  });
+  if (list.length > shown)
+    h += '<button class="more" id="moreBtn">还有 ' + (list.length - shown) + ' 张，点击加载</button>';
+  box.innerHTML = h;
+
+  if (D('reviewList')) D('reviewList').onclick = () => {
+    newSession(list.map(c => c.id));
+    session.custom = true;
+    switchTab('review');
+  };
+  box.querySelectorAll('.litem').forEach(el => {
+    el.onclick = e => { if (e.target.dataset && e.target.dataset.del) return; openEditor(el.dataset.id); };
+  });
+  box.querySelectorAll('[data-del]').forEach(el => {
+    el.onclick = e => { e.stopPropagation(); removeCard(el.dataset.del); };
+  });
+  if (D('moreBtn')) D('moreBtn').onclick = () => { shown += 100; renderList(); };
+}
+function removeCard(id){
+  const i = state.cards.findIndex(c => c.id === id);
+  if (i < 0) return;
+  const back = state.cards[i];
+  state.cards.splice(i,1); save(); renderAll();
+  toast('已删除', '撤销', () => { state.cards.splice(i,0,back); save(); renderAll(); });
+}
+
+/* 索引 */
+const idxOpen = new Set();
+function renderIndex(){
+  const box = D('idxwrap');
+  if (!state.cards.length){ box.innerHTML = '<div class="empty">还没有卡片</div>'; return; }
+  const tree = new Map();
+  for (const c of state.cards){
+    const p = (c.idx && c.idx.length === 3) ? c.idx : ['未分类','未分类','未分类'];
+    if (!tree.has(p[0])) tree.set(p[0], new Map());
+    const m2 = tree.get(p[0]);
+    if (!m2.has(p[1])) m2.set(p[1], new Map());
+    const m3 = m2.get(p[1]);
+    m3.set(p[2], (m3.get(p[2]) || 0) + 1);
+  }
+  const k = counts();
+  const auto = state.cards.filter(c => c.idxAuto).length;
+  let h = '<div class="idxsum">共 <b>' + state.cards.length + '</b> 张 · 未学 <b>' + k.fresh
+    + '</b> · 到期 <b>' + k.due + '</b> · 标记 <b>' + markedCount() + '</b><br>'
+    + tree.size + ' 个学科，' + Array.from(tree.values()).reduce((s,m) => s + m.size, 0) + ' 个科目'
+    + (auto ? '，其中 <b>' + auto + '</b> 张索引自动判断' : '') + '</div>';
+
+  tree.forEach((m2, l1) => {
+    let n1 = 0;
+    m2.forEach(m3 => { m3.forEach(v => { n1 += v; }); });
+    const open1 = idxOpen.has(l1);
+    h += '<div class="idxrow l1" data-nv="1" data-k="' + esc(l1) + '">'
+      + '<span class="idxarrow">' + (open1 ? '▾' : '▸') + '</span>'
+      + '<span class="idxname">' + esc(l1) + '</span><span class="idxcnt">' + n1 + '</span></div>';
+    if (!open1) return;
+    m2.forEach((m3, l2) => {
+      const key2 = l1 + '/' + l2;
+      let n2 = 0;
+      m3.forEach(v => { n2 += v; });
+      const open2 = idxOpen.has(key2);
+      h += '<div class="idxrow l2" data-nv="2" data-v="' + esc(key2) + '">'
+        + '<span class="idxarrow">' + (open2 ? '▾' : '▸') + '</span>'
+        + '<span class="idxname">' + esc(l2) + '</span><span class="idxcnt">' + n2 + '</span></div>';
+      if (!open2) return;
+      m3.forEach((n3, l3) => {
+        h += '<div class="idxrow l3" data-nv="3" data-v=\'' + esc(JSON.stringify([l1, l2, l3])) + '\'>'
+          + '<span class="idxarrow">›</span><span class="idxname">' + esc(l3) + '</span>'
+          + '<span class="idxcnt">' + n3 + '</span></div>';
+      });
+    });
+  });
+  h += '<div class="idxtip">点第三层进入卡片库筛选；<b>长按</b>科目可看该科目全部卡片。</div>';
+  box.innerHTML = h;
+
+  box.querySelectorAll('.idxrow').forEach(el => {
+    const lv = el.dataset.nv;
+    if (lv === '1'){
+      const kk = el.dataset.k;
+      el.onclick = () => { idxOpen.has(kk) ? idxOpen.delete(kk) : idxOpen.add(kk); renderIndex(); };
+    } else if (lv === '2'){
+      const kk = el.dataset.v, path = kk.split('/');
+      let timer = null;
+      el.onclick = () => {
+        if (timer){ clearTimeout(timer); timer = null; return; }
+        idxOpen.has(kk) ? idxOpen.delete(kk) : idxOpen.add(kk); renderIndex();
+      };
+      el.addEventListener('pointerdown', () => {
+        timer = setTimeout(() => {
+          timer = null;
+          filter = { kind:'idx', val:path }; shown = 50;
+          switchTab('cards'); renderChips(); renderList();
+        }, 520);
+      });
+      ['pointerup','pointercancel','pointerleave'].forEach(ev => {
+        el.addEventListener(ev, () => { if (timer){ clearTimeout(timer); timer = null; } });
+      });
+    } else {
+      el.onclick = () => {
+        try { filter = { kind:'idx', val:JSON.parse(el.dataset.v) }; } catch(e){ return; }
+        shown = 50; switchTab('cards'); renderChips(); renderList();
+      };
+    }
+  });
+}
+
+/* 编辑器 */
+let editingId = null, editStar = 0, editMark = false;
+let editIdx = [TOP, SUBJECTS[0], TYPES[0]];
+function renderIdxPick(){
+  const mk = (arr, cur, lv) => arr.map(v =>
+    '<button class="opt' + (v === cur ? ' on' : '') + '" data-lv="' + lv + '" data-v="' + esc(v) + '">'
+    + esc(v) + '</button>').join('');
+  D('edIdx1').innerHTML = mk([TOP], editIdx[0], 0);
+  D('edIdx2').innerHTML = mk(SUBJECTS, editIdx[1], 1);
+  D('edIdx3').innerHTML = mk(TYPES, editIdx[2], 2);
+  D('edIdxHint').textContent = editIdx.join(' › ');
+}
+function paintStar(){
+  D('edStar').querySelectorAll('[data-s]').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.s) === editStar);
+  });
+}
+function paintMark(){
+  D('edMark').querySelectorAll('[data-mk]').forEach(b => {
+    b.classList.toggle('on', (b.dataset.mk === '1') === editMark);
+  });
+}
+function updateCounts(){
+  const set = (el, n, lim) => { el.textContent = n + ' / ' + lim; el.classList.toggle('over', n > lim); };
+  set(D('cntQ'), D('edQ').value.length, LIM_Q);
+  set(D('cntA'), D('edA').value.length, LIM_A);
+  set(D('cntT'), D('edT').value.length, LIM_T);
+}
+function openEditor(id){
+  editingId = id || null;
+  const c = id ? getCard(id) : null;
+  D('edTitle').textContent = c ? '编辑卡片' : '新建卡片';
+  D('edStage').textContent = c ? ('第 ' + c.stage + ' 阶 · 已复习 ' + c.reps + ' 次')
+    : ('剩余可添加 ' + Math.max(0, MAX_CARDS - state.cards.length) + ' 张');
+  D('edQ').value = c ? plain(c.q) : '';
+  D('edA').value = c ? plain(c.a).replace(/<br>/g, '\n') : '';
+  D('edT').value = c ? plain(c.tip) : '';
+  D('edG').value = c ? (c.tags || []).join('::') : (SUBJECTS[0] ? '' : '');
+  D('edCode').value = c ? c.code : '';
+  D('edRefs').value = (c && c.refs) ? c.refs.join(', ') : '';
+  editStar = c ? c.star : 0;
+  editMark = c ? !!c.mark : false;
+  editIdx = (c && c.idx && c.idx.length === 3) ? c.idx.slice() : [TOP, SUBJECTS[0], TYPES[0]];
+  paintStar(); paintMark(); renderIdxPick(); updateCounts();
+  D('edDel').hidden = !c;
+  editAiCard = c;
+  refreshAiEditor();
+  D('edAiField').style.display = c ? '' : 'none';
+  D('maskEdit').hidden = false;
+}
+D('edStar').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-s]') : null;
+  if (!b) return;
+  editStar = Number(b.dataset.s); paintStar();
+};
+D('edMark').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-mk]') : null;
+  if (!b) return;
+  editMark = b.dataset.mk === '1'; paintMark();
+};
+D('edAiToggle').onclick = () => {
+  const c = editAiCard; if (!c || !c.code || typeof AI_NOTES === 'undefined') return;
+  const an = AI_NOTES[c.code]; if (!an) return;
+  if (!state.aiMute || typeof state.aiMute !== 'object') state.aiMute = {};
+  if (state.aiMute[c.code] === aiSig(an)){ delete state.aiMute[c.code]; toast('已恢复这张的 AI 讲解'); }
+  else { state.aiMute[c.code] = aiSig(an); toast('已隐藏这张的 AI 讲解'); }
+  save(); refreshAiEditor(); render();
+};
+['edIdx1','edIdx2','edIdx3'].forEach(id => {
+  D(id).onclick = e => {
+    const b = e.target.closest ? e.target.closest('[data-lv]') : null;
+    if (!b) return;
+    editIdx[Number(b.dataset.lv)] = b.dataset.v; renderIdxPick();
+  };
+});
+D('edIdxGuess').onclick = () => {
+  editIdx = guessIndex(D('edQ').value, D('edA').value, D('edG').value.split('::'));
+  renderIdxPick(); toast('已按内容判断，可再手改');
+};
+['edQ','edA','edT'].forEach(id => { D(id).addEventListener('input', updateCounts); });
+
+D('edSave').onclick = () => {
+  const q = cleanInline(D('edQ').value.replace(/\n/g, '<br>'));
+  const a = cleanInline(D('edA').value.replace(/\n/g, '<br>'));
+  const tip = cleanInline(D('edT').value.replace(/\n/g, '<br>'));
+  const tags = D('edG').value.split('::').map(s => s.trim()).filter(Boolean);
+  const code = D('edCode').value.trim().replace(/^#/, '').toUpperCase().slice(0, 12);
+  const refs = D('edRefs').value.split(/[,，\s]+/)
+    .map(s => s.replace(/^#/,'').toUpperCase()).filter(Boolean).slice(0, 6);
+  if (!plain(q)){ toast('问题不能为空'); return; }
+  if (!plain(a)){ toast('答案不能为空'); return; }
+  if (editingId){
+    const c = getCard(editingId);
+    if (c){
+      if (c.a !== a) c.hl = [];
+      c.q = q; c.a = a; c.tip = tip; c.tags = tags; c.star = editStar; c.mark = editMark;
+      c.code = code; c.refs = refs; c.idx = editIdx.slice(); c.idxAuto = false;
+    }
+  } else {
+    if (state.cards.length >= MAX_CARDS){ toast('已达上限'); return; }
+    state.cards.push(sanitizeCard({ q:q, a:a, tip:tip, tags:tags, star:editStar, mark:editMark,
+      code:code, refs:refs, idx:editIdx.slice(), idxAuto:false, stage:0, due:0, reps:0, created:now() }));
+  }
+  save(); D('maskEdit').hidden = true; newSession([]); renderAll();
+  toast(editingId ? '已保存' : '已添加');
+};
+D('edDel').onclick = () => {
+  if (!editingId) return;
+  const id = editingId;
+  D('maskEdit').hidden = true; removeCard(id);
+};
+D('edCancel').onclick = () => { D('maskEdit').hidden = true; };
+
+function importBackup(text){
+  let o;
+  try { o = JSON.parse(text); } catch(e){ toast('备份不是有效的 JSON'); return; }
+  const arr = Array.isArray(o) ? o : (o && Array.isArray(o.cards) ? o.cards : null);
+  if (!arr){ toast('备份里没有 cards 列表'); return; }
+  const cards = [];
+  for (const it of arr){ const c = sanitizeCard(it); if (c) cards.push(c); }
+  if (!cards.length){ toast('备份里没有有效卡片'); return; }
+  const topSubj = list => {
+    const cnt = {}; let best = '', n = 0;
+    for (const c of list){
+      const s = (c.tags && c.tags[0]) || (c.idx && c.idx[1]) || '';
+      if (!s) continue;
+      cnt[s] = (cnt[s] || 0) + 1;
+      if (cnt[s] > n){ n = cnt[s]; best = s; }
+    }
+    return best;
+  };
+  const deckSubj = topSubj(state.cards), bakSubj = topSubj(cards);
+  if (deckSubj && bakSubj && deckSubj !== bakSubj){
+    if (!confirm('这份备份属于「' + bakSubj + '」，当前卡组是「' + deckSubj + '」。仍要导入吗？')) return;
+  }
+  const byKey = new Map(), byCode = new Map(), byId = new Map();
+  for (const c of state.cards){
+    byKey.set(key(c.q), c);
+    if (c.code) byCode.set(c.code, c);
+    byId.set(c.id, c);
+  }
+  let updated = 0, added = 0;
+  for (const b of cards){
+    let cur = byKey.get(key(b.q));
+    if (!cur && b.code && deckSubj && bakSubj && deckSubj === bakSubj) cur = byCode.get(b.code);
+    if (cur){
+      const keepId = cur.id, keepNote = cur.note;
+      Object.assign(cur, b, { id: keepId });
+      if (!cur.note && keepNote) cur.note = keepNote;
+      updated++;
+    } else {
+      if (byId.has(b.id)) b.id = uid();
+      state.cards.push(b);
+      byId.set(b.id, b);
+      byKey.set(key(b.q), b);
+      if (b.code) byCode.set(b.code, b);
+      added++;
+    }
+  }
+  save(); flushSave(); D('maskImport').hidden = true; newSession([]);
+  if (state.settings.mode === 'cram') cramStart(true);
+  renderAll();
+  toast('已恢复：更新 ' + updated + ' 张，新增 ' + added + ' 张');
+}
+
+/* 导入导出 */
+D('btnImport').onclick = () => { D('impText').value = ''; D('maskImport').hidden = false; };
+D('impCancel').onclick = () => { D('maskImport').hidden = true; };
+D('impOk').onclick = () => {
+  const rawImp = D('impText').value.trim();
+  if (rawImp.charAt(0) === '{' || rawImp.charAt(0) === '['){ importBackup(rawImp); return; }
+  const res = parseSource(rawImp, false);
+  if (!res.cards.length){ toast('没有解析到有效卡片'); return; }
+  const room = Math.max(0, MAX_CARDS - state.cards.length);
+  const take = res.cards.slice(0, room);
+  const have = new Set(state.cards.map(c => key(c.q)));
+  let added = 0, skipped = 0;
+  for (const c of take){
+    const k = key(c.q);
+    if (have.has(k)){ skipped++; continue; }
+    state.cards.push(c); have.add(k); added++;
+  }
+  save(); flushSave(); D('maskImport').hidden = true; newSession([]);
+  if (state.settings.mode === 'cram') cramStart(true);
+  renderAll();
+  toast('导入 ' + added + ' 张' + (skipped ? '，跳过重复 ' + skipped : ''));
+};
+D('btnExport').onclick = () => {
+  D('expCount').textContent = state.cards.length + ' 张'
+    + (notedCount() ? ' · 含批注 ' + notedCount() + ' 条' : '');
+  D('expText').value = JSON.stringify({ v:1, exportedAt:new Date().toISOString(),
+    count:state.cards.length, cards:state.cards }, null, 1);
+  D('maskExport').hidden = false;
+};
+D('expClose').onclick = () => { D('maskExport').hidden = true; };
+D('expCopy').onclick = async () => {
+  const t = D('expText').value;
+  try { await navigator.clipboard.writeText(t); toast('已复制'); return; } catch(e){}
+  try { D('expText').select(); document.execCommand('copy'); toast('已复制'); }
+  catch(e){ toast('复制失败，请长按全选'); }
+};
+D('expFile').onclick = () => {
+  try {
+    const blob = new Blob([D('expText').value], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = APP.name + '-备份-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('已生成备份文件');
+  } catch(e){ toast('下载失败，请改用复制'); }
+};
+
+/* 设置 */
+function openSettings(){
+  D('setStat').textContent = state.cards.length + ' 张';
+  D('optMode').querySelectorAll('[data-m]').forEach(b => {
+    b.classList.toggle('on', b.dataset.m === state.settings.mode);
+  });
+  D('optNew').querySelectorAll('[data-n]').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.n) === state.settings.dailyNew);
+  });
+  const k = counts(), bank = seedParsed().cards.length;
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  let size = 0;
+  try { size = new Blob([JSON.stringify(state.cards)]).size; } catch(e){}
+  D('todayNote').innerHTML =
+      '内置题库 <b>' + bank + '</b> 张（版本 ' + APP.seedVer + '）　本地 <b>'
+      + state.cards.length + '</b> 张<br>'
+    + '重复组 <b>' + groups.length + '</b> 组（多出 <b>' + extra + '</b> 张）<br>'
+    + '未学 <b>' + k.fresh + '</b>　到期 <b>' + k.due + '</b>　标记 <b>' + markedCount() + '</b><br>'
+    + '今日已学新卡 <b>' + state.today.newCount + '</b> / ' + state.settings.dailyNew
+    + '　复习 <b>' + state.today.reviewed + '</b> 次<br>'
+    + '今日时长 <b>' + mmss(state.today.seconds) + '</b>　存储约 <b>'
+    + (size/1024).toFixed(0) + ' KB</b>';
+  D('maskSet').hidden = false;
+}
+D('gear').onclick = openSettings;
+D('setDone').onclick = () => { D('maskSet').hidden = true; renderAll(); };
+D('setToday').onclick = () => {
+  ensureToday(); state.today.seconds = 0; save(); openSettings(); paintTime();
+  toast('今日学时已归零');
+};
+D('setResetToday').onclick = () => {
+  ensureToday(); state.today.newCount = 0; state.today.reviewed = 0;
+  newSession([]); save(); flushSave(); renderAll(); openSettings();
+  toast('已重置今日计数');
+};
+D('setSeed').onclick = () => {
+  const n = mergeSeed();
+  saveDirty = true; flushSave();
+  newSession([]); renderAll(); openSettings();
+  toast(n ? ('已补齐 ' + n + ' 张 · 共 ' + state.cards.length + ' 张')
+          : ('题库已完整 · 共 ' + state.cards.length + ' 张'));
+};
+D('setReindex').onclick = () => {
+  const n = reindexAuto();
+  saveDirty = true; flushSave();
+  renderAll(); openSettings();
+  toast(n ? ('已重算 ' + n + ' 张') : '索引没有需要更新的');
+};
+D('setDup').onclick = () => {
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  if (!extra){ toast('没有发现重复卡片'); return; }
+  const ok = window.confirm('发现 ' + groups.length + ' 组重复（共多出 ' + extra + ' 张）。\n\n'
+    + '清理会保留每组中复习进度最多的那一张，合并标记/星级/编号，其余删除。\n\n确定清理？');
+  if (!ok) return;
+  const n = dedupe();
+  save(); flushSave(); newSession([]); renderAll(); openSettings();
+  toast('已清理 ' + n + ' 张重复 · 共 ' + state.cards.length + ' 张');
+};
+D('setResetAll').onclick = () => {
+  const ok = window.confirm('重置全部复习进度：\n\n'
+    + '所有 ' + state.cards.length + ' 张卡都会变回「新卡」，'
+    + '阶数/到期时间/复习次数清零。\n\n卡片内容、个人标记、星级、编号、索引全部保留。\n\n确定？');
+  if (!ok) return;
+  for (const c of state.cards){
+    c.stage = 0; c.due = 0; c.reps = 0; c.lapses = 0; c.lastAt = 0;
+  }
+  ensureToday();
+  state.today.newCount = 0;
+  state.today.reviewed = 0;
+  newSession([]);
+  save(); flushSave(); renderAll(); openSettings();
+  toast('已重置，全部 ' + state.cards.length + ' 张变成新卡');
+};
+D('setClear').onclick = () => {
+  const ok = window.confirm('清空全部卡片：\n\n'
+    + '本地 ' + state.cards.length + ' 张卡会全部删除（包括自己加的）。\n'
+    + '内置题库不受影响，点「补齐题库」可重新装入。\n\n'
+    + '建议先「卡片库 → ⤒ 导出」备份。\n\n确定清空？');
+  if (!ok) return;
+  state.cards = [];
+  cram.list = []; cram.pos = 0; cram.doneSet = {}; cram.unknownSet = {}; cram.retry = {};
+  cramSave();
+  state.seeded = true;
+  state.seedVer = APP.seedVer;
+  ensureToday();
+  state.today.newCount = 0;
+  state.today.reviewed = 0;
+  newSession([]);
+  save(); flushSave(); renderAll(); openSettings();
+  toast('已清空。点「补齐题库」重新装入 ' + seedParsed().cards.length + ' 张');
+};
+D('optMode').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-m]') : null;
+  if (!b) return;
+  state.settings.mode = b.dataset.m;
+  if (state.settings.mode === 'cram') cramStart(!cram.list.length);
+  save(); flushSave();
+  D('optMode').querySelectorAll('[data-m]').forEach(x => { x.classList.toggle('on', x === b); });
+  renderAll();
+};
+D('optNew').onclick = e => {
+  const b = e.target.closest ? e.target.closest('[data-n]') : null;
+  if (!b) return;
+  state.settings.dailyNew = Number(b.dataset.n);
+  save();
+  D('optNew').querySelectorAll('[data-n]').forEach(x => { x.classList.toggle('on', x === b); });
+  newSession([]); renderAll(); openSettings();
+};
+
+/* 标签页 */
+let curTab = 'review';
+function switchTab(t){
+  curTab = t;
+  D('scrReview').hidden = (t !== 'review');
+  D('scrCards').hidden = (t !== 'cards');
+  D('scrIndex').hidden = (t !== 'index');
+  D('fab').hidden = (t === 'review');
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); });
+  if (t === 'cards'){ renderChips(); renderList(); }
+  else if (t === 'index') renderIndex();
+  else render();
+  paintTime();
+}
+document.querySelectorAll('.tab').forEach(b => {
+  b.onclick = () => { Sound.unlock(); switchTab(b.dataset.tab); };
+});
+D('fab').onclick = () => openEditor(null);
+D('search').addEventListener('input', e => {
+  keyword = e.target.value; shown = 50; renderList();
+});
+
+document.addEventListener('keydown', e => {
+  if (!D('maskEdit').hidden || !D('maskImport').hidden
+      || !D('maskExport').hidden || !D('maskSet').hidden
+      || !D('timerMask').hidden || !D('calMask').hidden) return;
+  if (curTab !== 'review') return;
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); goPrev(); return; }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); goNext(); return; }
+  const isCram = state.settings.mode === 'cram';
+  const rev = isCram ? cram.revealed : session.revealed;
+  if (e.key === ' ' || e.key === 'Enter'){
+    e.preventDefault();
+    if (!rev){
+      if (isCram){ cram.revealed = true; Sound.unlock(); Sound.flip(); renderCram(); }
+      else reveal();
+    }
+    return;
+  }
+  if (e.key.toLowerCase() === 'm' && !isCram){ toggleMark(curCard()); return; }
+  if (!rev) return;
+  if (isCram){
+    if (e.key === '1') cramGrade('n');
+    else if (e.key === '2') cramGrade('k');
+  } else {
+    if (e.key === '1') grade('f');
+    else if (e.key === '2') grade('o');
+    else if (e.key === '3') grade('e');
+  }
+});
+
+/* 提示 */
+let toastTimer = null;
+function toast(msg, actionLabel, onAction){
+  const el = D('toast');
+  if (!el) return;
+  el.innerHTML = ''; el.textContent = msg;
+  if (actionLabel && onAction){
+    const b = document.createElement('b');
+    b.textContent = ' ' + actionLabel;
+    b.style.cssText = 'color:#8FC8FF;margin-left:10px';
+    b.onclick = ev => { ev.stopPropagation(); hideToast(); onAction(); };
+    el.appendChild(b); el.style.pointerEvents = 'auto';
+  } else el.style.pointerEvents = 'none';
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 4200);
+}
+function hideToast(){
+  const el = D('toast');
+  if (el) el.classList.remove('show');
+  clearTimeout(toastTimer);
+}
+function renderAll(){
+  renderHeader(); renderBadge();
+  if (curTab === 'cards'){ renderChips(); renderList(); }
+  else if (curTab === 'index') renderIndex();
+  else render();
+}
+
+/* 启动 */
+function boot(){
+  document.title = APP.name;
+  if (D('appName')) D('appName').textContent = APP.name;
+  ensureToday();
+  if (!load()) state.cards = [];
+
+  const fixed = normalizeAll();
+  const revised = applyContentUpdates();
+  let added = 0;
+  if (!state.seeded || (state.seedVer || 0) < APP.seedVer) added = mergeSeed();
+
+  let idxN = 0;
+  if ((state.idxVer || 0) < 1) idxN = applyIndexMigration();
+
+  saveDirty = true; flushSave();
+
+  cramLoad();
+  if (state.settings.mode === 'cram' && !cram.list.length) cramStart(true);
+  newSession([]);
+  renderHeader(); renderBadge(); switchTab('review');
+  startTimer();
+
+  const groups = findDupes();
+  const extra = groups.reduce((s,g) => s + g.length - 1, 0);
+  const msg = [];
+  if (revised) msg.push('修订 ' + revised + ' 张');
+  if (added) msg.push('装入 ' + added + ' 张');
+  if (fixed) msg.push('修正 ' + fixed + ' 张');
+  if (idxN) msg.push('索引 ' + idxN + ' 张');
+  msg.push('共 ' + state.cards.length + ' 张');
+  setTimeout(() => {
+    toast(msg.join('，') + (extra ? '　⚠有 ' + extra + ' 张重复，去设置清理' : ''));
+  }, 350);
+}
+
+try { boot(); }
+catch (err){
+  const d = document.createElement('div');
+  d.id = 'fatal';
+  d.textContent = '初始化失败\n\n' + (err && err.stack ? err.stack : String(err))
+    + '\n\n把这段发给我。数据没丢，还在浏览器里。';
+  document.body.appendChild(d);
+}
+</script>
+
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}/* ===== 工具：计时 / 日历 ===== */
+function logDay(){
+  try{
+    ensureToday();
+    if (!state.history || typeof state.history !== 'object') state.history = {};
+    state.history[todayKey()] = { s: state.today.seconds || 0, n: state.today.reviewed || 0 };
+    const ks = Object.keys(state.history);
+    if (ks.length > 800){
+      ks.sort();
+      ks.slice(0, ks.length - 800).forEach(k => { delete state.history[k]; });
+    }
+  }catch(e){}
+}
+
+(function(){
+  const $ = id => document.getElementById(id);
+  let calCursor = new Date();
+  let calSel = null;
+
+  function streak(){
+    const d = new Date();
+    const k0 = todayKey(d.getTime());
+    if (!(state.history && state.history[k0] && state.history[k0].s > 0)) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (n < 3650){
+      const k = todayKey(d.getTime());
+      const r = state.history && state.history[k];
+      if (!r || !(r.s > 0)) break;
+      n++;
+      d.setDate(d.getDate() - 1);
+    }
+    return n;
+  }
+
+  function sync(){
+    ensureToday();
+    const sec = state.today.seconds || 0;
+    if ($('timerBtn')) $('timerBtn').classList.toggle('on', !state.timerPaused && curTab === 'review');
+    if ($('tmBig')) $('tmBig').textContent = mmss(sec);
+    if ($('tmStatus')) $('tmStatus').textContent = state.timerPaused ? '已暂停' : '计时中';
+    if ($('tmCount')) $('tmCount').textContent = (state.today.reviewed || 0);
+    if ($('tmStreak')) $('tmStreak').textContent = streak() + ' 天';
+    if ($('tmToggle')) $('tmToggle').textContent = state.timerPaused ? '继续' : '暂停';
+  }
+
+  function openMask(id){ const m = $(id); if (m) m.hidden = false; }
+  function closeMask(id){ const m = $(id); if (m) m.hidden = true; }
+
+  function renderCal(){
+    const y = calCursor.getFullYear(), m = calCursor.getMonth();
+    $('calMonth').textContent = y + ' 年 ' + (m + 1) + ' 月';
+    const first = new Date(y, m, 1).getDay();
+    const days = new Date(y, m + 1, 0).getDate();
+    const tk = todayKey();
+    let h = '';
+    for (let i = 0; i < first; i++) h += '<button class="cal-day blank" tabindex="-1"></button>';
+    for (let d = 1; d <= days; d++){
+      const k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      const r = state.history && state.history[k];
+      const has = r && r.s > 0;
+      const cls = ['cal-day'];
+      if (has) cls.push('has');
+      if (k === tk) cls.push('today');
+      if (k === calSel) cls.push('sel');
+      h += '<button class="' + cls.join(' ') + '" data-d="' + k + '">' + d + (has ? '<i class="d"></i>' : '') + '</button>';
+    }
+    $('calGrid').innerHTML = h;
+  }
+
+  function showDay(k){
+    const r = state.history && state.history[k];
+    const p = k.split('-');
+    const label = p[0] + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日';
+    $('calDetail').innerHTML = '<b>' + label + '</b><br>'
+      + (r && r.s > 0 ? ('学习 ' + mmss(r.s) + ' · 复习 ' + (r.n || 0) + ' 次') : '这天没有记录');
+  }
+
+  if ($('calBtn')) $('calBtn').onclick = () => {
+    const now = new Date();
+    calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+    calSel = todayKey();
+    renderCal(); showDay(calSel); openMask('calMask');
+  };
+  if ($('timerBtn')) $('timerBtn').onclick = () => { sync(); openMask('timerMask'); };
+
+  document.querySelectorAll('[data-close]').forEach(b => {
+    b.onclick = () => closeMask(b.dataset.close);
+  });
+  ['timerMask', 'calMask'].forEach(id => {
+    const m = $(id);
+    if (m) m.addEventListener('click', e => { if (e.target === m) m.hidden = true; });
+  });
+
+  if ($('tmToggle')) $('tmToggle').onclick = () => {
+    state.timerPaused = !state.timerPaused;
+    save(); sync();
+  };
+  if ($('tmReset')) $('tmReset').onclick = () => {
+    if (!window.confirm('重置今天的计时和复习次数？')) return;
+    ensureToday();
+    state.today.seconds = 0;
+    state.today.reviewed = 0;
+    logDay(); save(); flushSave(); sync(); renderAll();
+  };
+
+  if ($('calPrev')) $('calPrev').onclick = () => { calCursor.setMonth(calCursor.getMonth() - 1); renderCal(); };
+  if ($('calNext')) $('calNext').onclick = () => { calCursor.setMonth(calCursor.getMonth() + 1); renderCal(); };
+  if ($('calToday')) $('calToday').onclick = () => {
+    const now = new Date();
+    calCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+    calSel = todayKey(); renderCal(); showDay(calSel);
+  };
+  if ($('calGrid')) $('calGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-d]');
+    if (!b) return;
+    calSel = b.dataset.d; renderCal(); showDay(calSel);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('timerMask') && !$('timerMask').hidden){ $('timerMask').hidden = true; e.stopPropagation(); }
+    if ($('calMask') && !$('calMask').hidden){ $('calMask').hidden = true; e.stopPropagation(); }
+  }, true);
+
+  function flushNow(){ try{ logDay(); saveDirty = true; flushSave(); }catch(e){} }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flushNow(); });
+  window.addEventListener("pagehide", flushNow);
+
+  setInterval(sync, 1000);
+  sync();
+})();
+
+</script>
+</body>
+</html>
